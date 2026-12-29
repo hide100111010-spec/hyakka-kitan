@@ -1,9 +1,9 @@
 // 音。駒音は実際の録音（ShogiHome の piece.mp3、MIT License、全文は license-shogihome.txt）を使い、ほかはその場で合成する
-const SND={on:{se:1,bgm:0},vol:{se:.4,bgm:.35},se:0,song:0};
-(()=>{let C=null,M,SG,KG,BG_,RV,tm=null,st=null;
+const SND={on:{se:1,fx:1,bgm:0},vol:{se:.4,fx:.4,bgm:.35},se:0,song:0};
+(()=>{let C=null,M,SG,KG,EG,BG_,RV,tm=null,st=null;
 const init=()=>{if(C)return C;const A=self.AudioContext||self.webkitAudioContext;if(!A)return null;C=new A();build(C);rec(C);return C;};
-const build=c=>{M=c.createDynamicsCompressor();M.threshold.value=-14;M.ratio.value=4;M.connect(c.destination);SG=c.createGain();SG.connect(M);/* 駒音は、はじけを潰さないようにそのまま出す */KG=c.createGain();KG.connect(c.destination);BG_=c.createGain();BG_.connect(M);RV=c.createConvolver();const n=c.sampleRate*2.4|0,b=c.createBuffer(2,n,c.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);let l=0;for(let i=0;i<n;i++){const w=(Math.random()*2-1)*Math.pow(1-i/n,3.2);l+=(w-l)*.35;d[i]=l;}}RV.buffer=b;const g=c.createGain();g.gain.value=.55;RV.connect(g);g.connect(BG_);lev(c);};
-const lev=c=>{if(!SG)return;SG.gain.value=SND.vol.se;KG.gain.value=Math.min(1,SND.vol.se*1.15);BG_.gain.value=SND.vol.bgm*1.1;};SND.level=()=>lev();
+const build=c=>{M=c.createDynamicsCompressor();M.threshold.value=-14;M.ratio.value=4;M.connect(c.destination);SG=c.createGain();SG.connect(M);EG=c.createGain();EG.connect(M);/* 駒音は、はじけを潰さないようにそのまま出す */KG=c.createGain();KG.connect(c.destination);BG_=c.createGain();BG_.connect(M);RV=c.createConvolver();const n=c.sampleRate*2.4|0,b=c.createBuffer(2,n,c.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);let l=0;for(let i=0;i<n;i++){const w=(Math.random()*2-1)*Math.pow(1-i/n,3.2);l+=(w-l)*.35;d[i]=l;}}RV.buffer=b;const g=c.createGain();g.gain.value=.55;RV.connect(g);g.connect(BG_);lev(c);};
+const lev=c=>{if(!SG)return;SG.gain.value=SND.vol.se;EG.gain.value=SND.vol.fx;KG.gain.value=Math.min(1,SND.vol.se*1.15);BG_.gain.value=SND.vol.bgm*1.1;};SND.level=()=>lev();
 SND.wake=()=>{const c=init();if(c&&c.state=='suspended')c.resume().catch(()=>{});return c;};
 const env=(c,g,t,a,p,d)=>{g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(p,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);};
 let NB=null;const noise=(c,t,d,f,q,p,out,type='bandpass')=>{if(!NB||NB.sampleRate!=c.sampleRate){NB=c.createBuffer(1,c.sampleRate*.5,c.sampleRate);const x=NB.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;}const s=c.createBufferSource();s.buffer=NB;s.loop=true;const F=c.createBiquadFilter();F.type=type;F.frequency.value=f;F.Q.value=q;const g=c.createGain();env(c,g,t,.001,p,d);s.connect(F);F.connect(g);g.connect(out);s.start(t,Math.random()*.3);s.stop(t+d+.05);};
@@ -37,10 +37,25 @@ const smp=(c,k,i)=>{const q=k+'/'+i;if(!SMP[q]){const y=strike(c.sampleRate,k,i+
 const play=(c,k,t,v,r)=>{let i;do i=Math.random()*5|0;while(i==lastV);lastV=i;const s=c.createBufferSource(),g=c.createGain();s.buffer=smp(c,k,i);s.playbackRate.value=r;g.gain.value=v;s.connect(g);g.connect(SG);s.start(t);};
 const drip=(c,t,v,r,o)=>{tone(c,t,560*r,.16,.36*v,o,'sine',1380*r,.003);tone(c,t+.055,930*r,.13,.16*v,o,'sine',1980*r,.003);noise(c,t,.012,3600,1,.05*v,o);};
 SND.koma=(mine=1,cap=0,k=SND.se)=>{if(!SND.on.se)return;const c=SND.wake();if(!c)return;const t=c.currentTime+.004,r=(1+(Math.random()-.5)*.05)*(mine?1:.93),v=mine?1:.80;if(REC&&k<=2){const T=t+(cap?.085:0),z=1+(Math.random()-.5)*.07,w=k==1?.55:1;/* 取るときは、駒どうしが軽く触れる音が先に入る */if(cap)real(c,t,v*.26*w,1.32*z,k==1?3000:9000,900);real(c,T,v*w*(.92+Math.random()*.12),(mine?1:.95)*z*(k==1?.94:1),k==1?3200:0);if(k==2)for(const[f,a,d]of[[1568,.055,.5],[2637,.035,.35],[4186,.015,.2]])tone(c,T+.004,f*z,d,a*v,SG,'sine',0,.004);return;}if(k==3)drip(c,t+(cap?.10:0),v,r,SG);else play(c,KD[k]?k:0,t+(cap?.10:0),v,r);/* 取るときは、相手の駒が触れ合う軽い音が先に入る */if(cap)play(c,k==3||!KD[k]?0:k,t,v*.34,r*1.26);};
-SND.fx=(n)=>{if(!SND.on.se)return;const c=SND.wake();if(!c)return;const t=c.currentTime+.01,o=SG;
- if(n=='ok')[784,1047].forEach((f,i)=>tone(c,t+i*.09,f,.35,.10,o,'sine',0,.006));else if(n=='ng')tone(c,t,233,.28,.10,o,'triangle',196,.01);
+SND.fx=n=>{if(!SND.on.fx)return;const c=SND.wake();if(c)fxp(c,n,c.currentTime+.01,EG);};
+// 太鼓: 低い胴の響きに、スマホの小さなスピーカーでも聞こえる高さの皮の音を重ねる
+const taiko=(c,t,v,o,r=1)=>{tone(c,t,128*r,.55,.55*v,o,'sine',62*r);tone(c,t,236*r,.20,.20*v,o,'triangle',150*r);noise(c,t,.035,900,.6,.22*v,o,'lowpass');};
+// 琴: 曲と同じ弦の音。mは音の高さ（半音）
+const koto=(c,t,m,v,o)=>{const s=c.createBufferSource(),F=c.createBiquadFilter(),g=c.createGain();s.buffer=pluck(c,hz(m));F.type='lowpass';F.frequency.value=3600;g.gain.value=v;s.connect(F);F.connect(g);g.connect(o);s.start(t);};
+const moku=(c,t,f,v,o)=>{tone(c,t,f,.11,.30*v,o,'sine',f*.86);tone(c,t,f*1.52,.05,.10*v,o,'sine');noise(c,t,.008,1600,1,.10*v,o);};
+const fxp=(c,n,t,o)=>{
+ if(n=='start'){taiko(c,t,.75,o);taiko(c,t+.34,1,o);[62,69,74].forEach((m,i)=>koto(c,t+.44+i*.10,m,.34,o));}
+ else if(n=='win'){taiko(c,t,.8,o);[62,64,66,69,71,74,78].forEach((m,i)=>koto(c,t+.05+i*.085,m,.30+i*.02,o));[74,78,81].forEach(m=>koto(c,t+.86,m,.26,o));taiko(c,t+.86,.9,o);[74,81,86].forEach((m,i)=>tone(c,t+.88+i*.03,hz(m),1.3,.05,o,'sine',0,.03));}
+ else if(n=='lose'){[69,66,64].forEach((m,i)=>koto(c,t+i*.24,m,.26,o));koto(c,t+.80,62,.26,o);koto(c,t+.80,57,.20,o);[50,57].forEach(m=>tone(c,t+.80,hz(m+12),1.4,.05,o,'sine',0,.12));}
+ else if(n=='end'){taiko(c,t,.7,o);[62,69].forEach((m,i)=>koto(c,t+.12+i*.12,m,.30,o));}
+ else if(n=='ote'){taiko(c,t,.50,o,2.3);taiko(c,t+.13,.68,o,2.5);}
+ else if(n=='low'){moku(c,t,620,1,o);moku(c,t+.20,620,1,o);}
+ else if(n=='low2'){for(let i=0;i<3;i++)moku(c,t+i*.15,760,1,o);}
+ else if(n=='ok')[784,1047].forEach((f,i)=>tone(c,t+i*.09,f,.35,.10,o,'sine',0,.006));else if(n=='ng')tone(c,t,233,.28,.10,o,'triangle',196,.01);
  else if(n=='don'){tone(c,t,120,.5,.6,o,'sine',55);noise(c,t,.06,300,.7,.25,o,'lowpass');}else if(n=='tap')tone(c,t,660,.06,.06,o);
  else if(/^r/.test(n)){const r=+n[1],N=[[523,659],[587,740,880],[523,659,784,1047],[523,659,784,988,1175,1568]][r];N.forEach((f,i)=>{tone(c,t+i*.085,f,.9,.11,o,'sine',0,.005);tone(c,t+i*.085,f*2.76,.35,.025,o);});if(r>1)for(let i=0;i<10;i++)tone(c,t+.35+i*.06,2000+Math.random()*2600,.3,.018,o);}};
+// 検査用: 効果音をファイルのように書き出す
+SND._f=async(n,sec=2.6)=>{const c=new OfflineAudioContext(1,44100*sec,44100),o=[M,SG,KG,EG,BG_,RV];build(c);EG.gain.value=1;fxp(c,n,.02,EG);const r=await c.startRendering();[M,SG,KG,EG,BG_,RV]=o;return Array.from(r.getChannelData(0));};
 // ---- 曲。音階の度数で書く。. は休み、- は前の音をのばす、^ と , は1オクターブ上と下
 const SC={hira:[0,2,3,7,8],insen:[0,1,5,7,10],yo:[0,2,5,7,9],kumoi:[0,2,3,7,9],ryo:[0,2,4,7,9]};
 const SONG=[
@@ -75,5 +90,5 @@ SND.stop=()=>{if(tm)clearInterval(tm);tm=null;st=null;if(C&&BG_){BG_.gain.cancel
 // 検査用: 曲や駒音をファイルのように書き出す
 SND._p=(m,sr=44100)=>{const b=pluck({sampleRate:sr,createBuffer:(a,n)=>{const x=new Float32Array(n);return{getChannelData:()=>x,x};}},hz(m));return Array.from(b.getChannelData(0));};
 SND._r=async(k,sec,se)=>{const c=new OfflineAudioContext(2,44100*sec,44100),o=[C,M,SG,BG_,RV,st];build(c);if(se!=null){for(let i=0;i<4;i++)KO[se](c,.1+i*.5,i%2?.82:1,1,SG);}else{let t=.1,s=0,b=0;st={pass:0};while(t<sec){t+=bar(c,SONG[k],s,b,t);if(++b==4){b=0;s++;}}}const r=await c.startRendering();[C,M,SG,BG_,RV,st]=o;return[...Array(2)].map((_,i)=>Array.from(r.getChannelData(i)));};
-if(typeof document!='undefined')document.addEventListener('visibilitychange',()=>{if(!C)return;if(document.hidden)C.suspend();else if(st||SND.on.se)C.resume().catch(()=>{});});
+if(typeof document!='undefined')document.addEventListener('visibilitychange',()=>{if(!C)return;if(document.hidden)C.suspend();else if(st||SND.on.se||SND.on.fx)C.resume().catch(()=>{});});
 })();
