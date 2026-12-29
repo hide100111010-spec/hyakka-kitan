@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <title>百花棋譚</title>
 <meta name="x-search" content="将棋の対局と感想戦のアプリ。強さが自動で変わるAIと指し、終局後に良い手と悪い手の理由を言葉で読み、局面ごとにほかの候補手も調べられる。和装のアニメ調キャラクター4人から対戦相手を選び、詰将棋・次の一手・定跡・形勢判断の稽古、段位の目安、棋風やセンスの診断ができる。1台の画面での二人対局も可能。感想戦では局面について質問でき、エンジンの読みから答える。AIは人間の棋譜から手の選び方を学び、持ち時間つきでも指せる。夜桜や道場の背景、立体アイコン、金の縁のカードを使ったゲーム風の画面で、石を集めて弟子や衣装のガチャも引ける。旧題は棋力道場。Shogi game with AI opponent, game review and trainer.">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="百花棋譚"><meta name="theme-color" content="#2c1733"><meta name="description" content="AIと指して、終わったら一緒に振り返る将棋アプリ"><link rel="icon" href="icon.webp" type="image/webp"><link rel="apple-touch-icon" href="icon-180.png"><link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#160e19);--ink:light-dark(#1d1320,#f3ebf4);--sub:light-dark(#66596a,#b7a8bb);--line:light-dark(#e2d9e5,#3a2b3f);--soft:light-dark(#f5f0f7,#241829);--plum:light-dark(#43254c,#2c1733);--on:#fdf6ff;--wood:#e6b75c;--pc:#f8e2ab;--bad:light-dark(#c81e37,#ff7285);--good:light-dark(#1557c0,#84b4ff);--act:light-dark(#43254c,#dcb6e8);--acti:light-dark(#fff,#2a1430)}
@@ -133,7 +133,7 @@ details summary{min-height:44px;display:flex;align-items:center;font-weight:700;
 <div id="bd"><div id="cx"></div><div id="cy"></div><div id="sq"></div><svg id="ar" viewBox="0 0 900 900" preserveAspectRatio="none"></svg><div id="fx" hidden></div><div id="ask" hidden></div></div>
 <div class="seat" id="s0"><b></b><div class="hand"></div></div></div>
 <div id="pan"><p id="boot" class="sub">将棋エンジンを読み込んでいます…</p></div></main></div>
-<div id="rb" hidden></div><div id="nx" hidden></div><div id="nw" hidden></div><div id="vs" hidden></div><div id="cf" role="alertdialog" aria-label="指し手の確認" hidden></div><nav id="nav"></nav><div id="ga" role="dialog" aria-label="ガチャの結果" hidden></div><div id="toast" role="status" hidden></div>
+<div id="rb" hidden></div><div id="nx" hidden></div><div id="nw" hidden></div><div id="vs" hidden></div><div id="cf" role="alertdialog" aria-label="指し手の確認" hidden></div><nav id="nav"></nav><div id="yoko" role="alert"><p><b>縦向きでお使いください</b>スマホを縦に戻すと、続きから使えます。</p></div><div id="ga" role="dialog" aria-label="ガチャの結果" hidden></div><div id="toast" role="status" hidden></div>
 <script>
 // 部品の1つが読めなかったときは自動で1回だけ開き直し、だめなら知らせる
 {let n=0;const show=m=>{const p=document.getElementById('pan');if(!p||self.__S?.ok)return;p.innerHTML='<h2>読み込みが途中で止まりました</h2><p>通信が切れたか、更新の途中だった可能性があります。対局の記録は消えていません。</p><button type="button" class="btn p wide">もう一度読み込む</button><p class="sub"></p>';p.querySelector('.sub').textContent=m;p.querySelector('button').onclick=()=>location.reload();};
