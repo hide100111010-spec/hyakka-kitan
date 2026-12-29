@@ -1,0 +1,4 @@
+// 木の全部の手をエンジンで評価する。node ev.js 番号 全体数
+const W='/home/claude/shogi/web/',fs=require('fs');Object.assign(globalThis,require(W+'core.js'));const{makeEngine}=require(W+'eng.js');const P=JSON.parse(fs.readFileSync('tree.json')),[a,b]=process.argv.slice(2).map(Number),C=fs.existsSync('evc.json')?JSON.parse(fs.readFileSync('evc.json')):{};
+(async()=>{const E=await makeEngine(fs.readFileSync('/tmp/keep/engine.wasm'),fs.readFileSync('/tmp/keep/nn.bin')),S=Pos.sfen(START),O={};let c=0;const t=Date.now();for(const[k,p]of Object.entries(P)){if(c++%b!=a)continue;const pre=p.pre.map(unusi),r=[];for(const m of p.m){const id=k+m[0];if(C[id]){O[id]=C[id];continue;}E.set(S,[...pre,unusi(m[0])]);const z=E.go(22000,1)[0];O[id]=z?[Math.round(100*(1-wp(z.sc))),z.pv.slice(0,8).map(usi).join(' ')]:[100,''];}}
+fs.writeFileSync(`ev${a}.json`,JSON.stringify(O));console.log(Object.keys(O).length,(Date.now()-t)/1000);})();

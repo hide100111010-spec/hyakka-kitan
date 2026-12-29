@@ -17,6 +17,7 @@ function tesuOf(p,m,o={}){const u=p.s,e=u^1,to=TO(m),fr=FR(m),D=DROP(m),t=p.piec
  if(t==4&&!D&&!PRO(m)&&(r<3||rk(u,fr)<3))add('銀の不成');
  if(D&&p.check()){const k=p.king(u);if(k>=0&&Math.max(Math.abs(fl(k)-f),Math.abs(k%9-to%9))>1)add('中合い');}
  if(t==6&&D&&r>=6)add('自陣飛車');if(t==13&&!D&&r>=6&&rk(u,fr)<5&&!cap)add('馬の引きつけ');
+ if(t==8&&!cap&&!p.check()){const k0=p.king(u),k1=to,z=(q,k)=>{let n=0;const f=fl(k),r0=k%9;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const F=f+a,R=r0+b;if(F<0||F>8||R<0||R>8)continue;if(q.attackers(F*9+R,e).length)n++;}return n;},n0=z(p,k0),n1=z(p1,k1);if(n0>=2&&n1<n0)add('玉の早逃げ');}
  if(t==5&&D&&r>=5&&!chk){const h=p1.reach(to).filter(s=>p1.b[s]&&C(p1.b[s])==e&&Math.abs(fl(s)-f)>=4&&T(p1.b[s])!=1);if(h.length)add('遠見の角');}
  if(!D&&t!=8&&(cap||PRO(m))&&r<4){const a=p.attackers(to,u).length,b=p.attackers(to,e).length;if(a>=3&&b>=2&&a>b)add('数の攻め');}
  const hg=YM.hung(p,u).filter(s=>[5,6,13,14].includes(T(p.b[s])));if(hg.length&&!hg.includes(fr)&&hg.some(s=>p1.b[s]&&C(p1.b[s])==u&&see(p1,s,e)>250)&&!p.check())add('切り返し');

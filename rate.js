@@ -6,7 +6,8 @@ const rLv=R=>{if(R<=LVR[0])return 0;for(let i=0;i<17;i++)if(R<LVR[i+1])return i+
 const winP=(a,b)=>1/(1+10**((b-a)/400));
 // Glicko方式で1局ぶん更新する。rd は点数のあいまいさ、s は 1勝・0負・0.5引き分け、w は対局の重み
 function rtNext(r,o,s,w=1){const q=Math.log(10)/400,g=1/Math.sqrt(1+3*q*q*60*60/Math.PI**2),e=1/(1+10**(-g*(r.R-o)/400)),v=1/(1/r.rd**2+w*q*q*g*g*e*(1-e));return{R:Math.max(0,Math.min(3200,r.R+q*v*g*(s-e)*w)),rd:Math.max(70,Math.sqrt(v))};}
-const rtUse=g=>g.src=='ai'&&!g.nostat&&!g.re&&!g.from&&g.lv!=null;
+// 練習対局（pr）は数えない。古い対局は、分ける前の決まりのまま数える
+const rtUse=g=>g.src=='ai'&&!g.pr&&!g.nostat&&!g.re&&!g.from&&g.lv!=null;
 function rtAdd(rt,g){const o=lvR(g.lv),b=rt.R,n=rtNext(rt,o,(g.res+1)/2,g.help||g.warn?.5:1);rt.R=n.R;rt.rd=n.rd;rt.n++;rt.w+=g.res>0?1:0;rt.l+=g.res<0?1:0;rt.h.push([g.t,Math.round(n.R),Math.round(o),g.res]);if(rt.h.length>200)rt.h=rt.h.slice(-200);return{b,a:n.R,o};}
 const rtNew=(R=1000,rd=300)=>({R,rd,n:0,w:0,l:0,h:[]});
 function rtAll(games,R0){const rt=rtNew(R0);for(const g of[...games].sort((a,b)=>a.t-b.t))if(rtUse(g))rtAdd(rt,g);return rt;}

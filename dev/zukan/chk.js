@@ -1,0 +1,3 @@
+const W='/home/claude/shogi/web/',fs=require('fs');Object.assign(globalThis,require(W+'core.js'));const{senpo}=require(W+'senpo.js');const R={};for(const f of fs.readdirSync('.').filter(f=>/^[of]\d\.json$/.test(f)).sort((a,b)=>(a=='o9.json')-(b=='o9.json')||(a[0]=='f')-(b[0]=='f')))for(const x of JSON.parse(fs.readFileSync(f)))R[x.n]=x;
+const Q=JSON.parse(fs.readFileSync('q.json'));let ok=0;for(const q of Q){const x=R[q.n];if(!x){console.log('なし',q.n);continue;}const t=senpo(x.mv.map(unusi)).filter(y=>y.c==q.s),h=t.find(y=>y.n==q.n);if(h){ok++;x.h=h.i+1;}else console.log('出ない',q.n,x.mv.length,x.e,'|',t.map(y=>y.i+1+y.n).join(' '),'|',x.mv.join(' '));}
+console.log(ok,'/',Q.length);fs.writeFileSync('lines.json',JSON.stringify(R));
