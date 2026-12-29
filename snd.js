@@ -4,7 +4,14 @@ const SND={on:{se:1,fx:1,bgm:0},vol:{se:.4,fx:.4,bgm:.35},se:0,song:0};
 const init=()=>{if(C)return C;const A=self.AudioContext||self.webkitAudioContext;if(!A)return null;C=new A();build(C);rec(C);return C;};
 const build=c=>{M=c.createDynamicsCompressor();M.threshold.value=-14;M.ratio.value=4;M.connect(c.destination);SG=c.createGain();SG.connect(M);EG=c.createGain();EG.connect(M);/* 駒音は、はじけを潰さないようにそのまま出す */KG=c.createGain();KG.connect(c.destination);BG_=c.createGain();BG_.connect(M);RV=c.createConvolver();const n=c.sampleRate*2.4|0,b=c.createBuffer(2,n,c.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);let l=0;for(let i=0;i<n;i++){const w=(Math.random()*2-1)*Math.pow(1-i/n,3.2);l+=(w-l)*.35;d[i]=l;}}RV.buffer=b;const g=c.createGain();g.gain.value=.55;RV.connect(g);g.connect(BG_);lev(c);};
 const lev=c=>{if(!SG)return;SG.gain.value=SND.vol.se;EG.gain.value=SND.vol.fx;KG.gain.value=Math.min(1,SND.vol.se*1.15);BG_.gain.value=SND.vol.bgm*1.1;};SND.level=()=>lev();
-SND.wake=()=>{const c=init();if(c&&c.state=='suspended')c.resume().catch(()=>{});return c;};
+// iPhoneでは、アプリを離れると状態が suspended ではなく interrupted になる。running 以外はすべて再開を試みる
+const go=c=>{if(c&&c.state!='running'&&c.state!='closed')try{c.resume()?.catch?.(()=>{});}catch(e){}return c;};
+SND.wake=()=>go(init());SND._c=()=>C;
+// 画面に戻ったあと、音の出口が壊れたままになることがある。次に画面へ触れたときに作り直し、曲は同じところから続ける
+let stale=0;const IOS=typeof navigator!='undefined'&&(/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1);
+const renew=()=>{const o=C;stale=0;C=null;try{o?.close()?.catch?.(()=>{});}catch(e){}const c=go(init());if(c&&st)st.t=c.currentTime+.25;return c;};
+SND.touch=()=>{if(stale&&C)renew();else SND.wake();};
+const back=()=>{const c=C;if(!c||document.hidden)return;if(IOS)stale=1;go(c);const t=c.currentTime;setTimeout(()=>{if(C==c&&!document.hidden&&(c.state!='running'||c.currentTime<=t))stale=1;},700);};
 const env=(c,g,t,a,p,d)=>{g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(p,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);};
 let NB=null;const noise=(c,t,d,f,q,p,out,type='bandpass')=>{if(!NB||NB.sampleRate!=c.sampleRate){NB=c.createBuffer(1,c.sampleRate*.5,c.sampleRate);const x=NB.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;}const s=c.createBufferSource();s.buffer=NB;s.loop=true;const F=c.createBiquadFilter();F.type=type;F.frequency.value=f;F.Q.value=q;const g=c.createGain();env(c,g,t,.001,p,d);s.connect(F);F.connect(g);g.connect(out);s.start(t,Math.random()*.3);s.stop(t+d+.05);};
 const tone=(c,t,f,d,p,out,ty='sine',f2=0,a=.002)=>{const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d*.6);env(c,g,t,a,p,d);o.connect(g);g.connect(out);o.start(t);o.stop(t+a+d+.05);};
@@ -84,11 +91,13 @@ const bar=(c,S,sec,bi,t)=>{const e=60/S.bpm/2,M_=parse(S.mel[sec%2]),b=M_[bi],B=
  if(S.pad){const r=deg(S,B.find(x=>x!='.'));INS.pad(c,t,r,8*e,S.pad);INS.pad(c,t,r+7,8*e,S.pad*.7);}
  if(S.dr){INS.drum(c,t,S.dr);INS.drum(c,t+3*e,S.dr*.45);INS.drum(c,t+4*e,S.dr*.75);if(bi==3)for(const k of[6,6.5,7])INS.drum(c,t+k*e,S.dr*.4);}
  return 8*e;};
-const tick=()=>{const c=C;if(!st||!c)return;while(st.t<c.currentTime+1.4){const S=SONG[st.k];st.t+=bar(c,S,st.sec,st.bi,st.t);if(++st.bi==4){st.bi=0;st.sec++;if(st.sec%4==0){st.pass++;st.t+=60/S.bpm;}}}};
-SND.play=(k=SND.song)=>{const c=SND.wake();if(!c)return;SND.song=k;if(tm)clearInterval(tm);BG_.gain.cancelScheduledValues(c.currentTime);BG_.gain.setValueAtTime(0,c.currentTime);BG_.gain.linearRampToValueAtTime(SND.vol.bgm*1.1,c.currentTime+1.6);st={k,sec:0,bi:0,t:c.currentTime+.25,pass:0};tick();tm=setInterval(tick,350);};
+const tick=()=>{const c=C;if(!st||!c||c.state!='running')return;if(st.t<c.currentTime-.3)st.t=c.currentTime+.1;while(st.t<c.currentTime+1.4){const S=SONG[st.k];st.t+=bar(c,S,st.sec,st.bi,st.t);if(++st.bi==4){st.bi=0;st.sec++;if(st.sec%4==0){st.pass++;st.t+=60/S.bpm;}}}};
+SND.play=(k=SND.song)=>{const c=SND.wake();if(!c)return;SND.song=k;if(tm)clearInterval(tm);BG_.gain.cancelScheduledValues(c.currentTime);BG_.gain.setValueAtTime(0,c.currentTime);BG_.gain.linearRampToValueAtTime(SND.vol.bgm*1.1,c.currentTime+1.6);st={k,sec:0,bi:0,t:c.currentTime+.25,pass:0};tick();tm=setInterval(tick,350);if(c.state!='running')setTimeout(tick,120);};
 SND.stop=()=>{if(tm)clearInterval(tm);tm=null;st=null;if(C&&BG_){BG_.gain.cancelScheduledValues(C.currentTime);BG_.gain.setTargetAtTime(0,C.currentTime,.25);}};SND.playing=()=>!!st;
 // 検査用: 曲や駒音をファイルのように書き出す
 SND._p=(m,sr=44100)=>{const b=pluck({sampleRate:sr,createBuffer:(a,n)=>{const x=new Float32Array(n);return{getChannelData:()=>x,x};}},hz(m));return Array.from(b.getChannelData(0));};
 SND._r=async(k,sec,se)=>{const c=new OfflineAudioContext(2,44100*sec,44100),o=[C,M,SG,BG_,RV,st];build(c);if(se!=null){for(let i=0;i<4;i++)KO[se](c,.1+i*.5,i%2?.82:1,1,SG);}else{let t=.1,s=0,b=0;st={pass:0};while(t<sec){t+=bar(c,SONG[k],s,b,t);if(++b==4){b=0;s++;}}}const r=await c.startRendering();[C,M,SG,BG_,RV,st]=o;return[...Array(2)].map((_,i)=>Array.from(r.getChannelData(i)));};
-if(typeof document!='undefined')document.addEventListener('visibilitychange',()=>{if(!C)return;if(document.hidden)C.suspend();else if(st||SND.on.se||SND.on.fx)C.resume().catch(()=>{});});
+if(typeof document!='undefined'){document.addEventListener('visibilitychange',()=>{if(!C)return;if(document.hidden){if(C.state=='running')C.suspend().catch(()=>{});}else back();});addEventListener('pageshow',e=>{if(e.persisted)back();});
+ // 音の再開は、指を離したときの操作でないと許されない端末がある。アプリの処理より先に受け取る
+ for(const k of['pointerup','touchend','click','keydown'])addEventListener(k,()=>{if(C&&(stale||C.state!='running'))SND.touch();},{capture:true,passive:true});}
 })();
