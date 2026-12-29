@@ -41,6 +41,44 @@ def cat(z):
     for k,n in(('yoko','横歩取り'),('kaku','角換わり'),('ai','相掛かり'),('ibi','雁木・右玉など'),('yagura','矢倉')):
         if k in(a,b):return n
     return'その他'
+# 「最新の定跡で指すAI」（天宮ミライ）が使う手順。直近の強いAIの対局で8局以上あった局面だけを、局面の番号→[手,重み,…] で書き出す
+def sfen(b,h,u):
+    o=[]
+    for r in range(9):
+        e=0;x=''
+        for f in range(8,-1,-1):
+            p=b[f*9+r]
+            if not p:e+=1;continue
+            if e:x+=str(e);e=0
+            t=p&15;c='?PLNSBRGK'[t-8 if t>8 else t];x+=('+'if t>8 else'')+(c.lower()if p>>4 else c)
+        o.append(x+(str(e)if e else''))
+    H=''.join((str(h[w][t])if h[w][t]>1 else'')+(c.lower()if w else c)for w in(0,1)for t,c in((6,'R'),(5,'B'),(7,'G'),(4,'S'),(3,'N'),(2,'L'),(1,'P'))if h[w][t])
+    return'/'.join(o)+' '+'bw'[u]+' '+(H or'-')
+def b36(n):
+    s=''
+    while 1:
+        n,r=divmod(n,36);s='0123456789abcdefghijklmnopqrstuvwxyz'[r]+s
+        if not n:return s
+def jhash(s):
+    a,e=0x811c9dc5,5381
+    for c in s.encode():a=((a^c)*0x1000193)&0xffffffff;e=((e*33)&0xffffffff)^c
+    return b36(a)+'.'+b36(e)
+def saishin(S,d,fn,cut=8,ply=44):
+    P={};A=collections.defaultdict(lambda:collections.defaultdict(lambda:[0,0.]))
+    for g in S:
+        b=ST[:];h=[[0]*9,[0]*9]
+        for i,m in enumerate(g[3][:ply]):
+            k=key(b,h,i&1)
+            if k not in P:P[k]=sfen(b,h,i&1)
+            a=A[k][m];a[0]+=1;a[1]+=g[1]if i%2==0 else 1-g[1];step(b,h,i&1,m)
+    K={}
+    for k,a in A.items():
+        n=sum(x[0]for x in a.values())
+        if n<cut:continue
+        W=max((x[1]+1)/(x[0]+2)for x in a.values()if x[0]>=max(4,n*.1))if any(x[0]>=max(4,n*.1)for x in a.values())else 0
+        o=[(m,x[0]*max(0,1+4*((x[1]+1)/(x[0]+2)-W)))for m,x in a.items()if x[0]>=max(4,n*.1)];o=sorted((x for x in o if x[1]>0),key=lambda x:-x[1])[:4]
+        if o:K[jhash(P[k])]=[v for m,w in o for v in(usi(m),max(1,round(100*w/sum(x[1]for x in o))))]
+    json.dump(dict(d=d,n=len(S),k=K),open(fn,'w'),separators=(',',':'));print('最新の手順',len(K),'局面')
 def main():
     L=glob.glob('/home/claude/fg/x/20*/**/*.csa',recursive=True)
     with Pool(4)as P:R=[x for x in P.imap_unordered(one,L,200)if x]
@@ -90,5 +128,5 @@ def main():
         print('\n■',name,len(G),'局 %.1f%%（前 %.1f%%） 先手勝率%d%% 既存の定跡と同じなのは'%(new[-1]['share'],new[-1]['before'],new[-1]['sente']),same);print(' '.join(f"{i+1}:{m}({s['p']}%/{s['w']}/{s['e']}種)"for i,(m,s)in enumerate(zip(mv,st))))
     json.dump(dict(until=datetime.date.fromordinal(last).isoformat(),games=tot,nt=nt,new=new),open('/home/claude/fg/jo.json','w'),ensure_ascii=False)
     if '--write' in sys.argv:
-        T['nt']=nt;T['ju']=dict(d=datetime.date.fromordinal(last).isoformat(),n=tot,days=DAYS);json.dump(T,open(APP+'/trend.json','w'),ensure_ascii=False,separators=(',',':'));print('trend.json に書き込みました')
+        T['nt']=nt;T['ju']=dict(d=datetime.date.fromordinal(last).isoformat(),n=tot,days=DAYS);json.dump(T,open(APP+'/trend.json','w'),ensure_ascii=False,separators=(',',':'));print('trend.json に書き込みました');saishin(S,T['ju']['d'],APP+'/saishin.json')
 if __name__=='__main__':main()

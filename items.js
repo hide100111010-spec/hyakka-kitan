@@ -52,6 +52,9 @@ D('aoi2','月代 葵','つきしろ あおい',2,'a',1.2,{h:'s',hc:'s',ec:'u',c:
 D('ginga','天河 銀','あまのがわ ぎん',3,'c',1.8,{h:'w',hc:'v',ec:'g',c:'k_ginga',a:'halo',b:'yoru'},'星の並びから次の一手を読むという伝説の指し手。','その手も、星は知っていました。','k_ginga');
 D('ouka','桜花院 千代','おうかいん ちよ',3,'a',1.9,{h:'v',hc:'p',ec:'p',c:'h_kin',a:'hana',b:'kin'},'道場の創設者の再来と呼ばれる。微笑みながら全部受ける。','まあ、よくここまで。','h_kin');
 D('raijin','鳴神 雷牙','なるかみ らいが',3,'m',2,{h:'f',hc:'g',ec:'v',c:'a_kin',a:'oni',b:'niji'},'一手ごとに雷が鳴ると言われる最強の攻め将棋。','轟け、大駒！','a_kin');
+D('mirai','天宮 ミライ','あまみや みらい',2,'c',.8,{h:'a',hc:'w',ec:'u',c:'g_kidou',a:'head',b:'yoru'},'いまの強いAIの指し手を覚えている研究AI。毎月、新しい定跡を読み込んで強くなる。','最新の定跡を、読み込みました。','g_kidou');
+D('mei','小豆沢 メイ','あずさわ めい',1,'a',-.1,{h:'y',hc:'k',ec:'r',c:'g_maid',a:'ribbon',b:'pink'},'道場でお茶をいれてくれる見習いメイド。メイドシステムしか指さない、と決めている。','お茶と銀を、お運びします。','g_maid');
+IT.ds.mirai.fr=IT.ds.mei.fr=1; // 最初から相手に選べる
 }
 const ITL=Object.values(IT).flatMap(o=>Object.values(o)),itk=e=>e.k+'.'+e.id;
 if(typeof module!='undefined')module.exports={IT,ITL,RAR,ITN};

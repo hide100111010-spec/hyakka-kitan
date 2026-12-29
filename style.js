@@ -3,7 +3,7 @@ if(typeof module!='undefined')Object.assign(globalThis,require('./core.js'));
 const STYLE={
  a:{o:-.6,n:'受けの振り飛車',d:'四間飛車・三間飛車・向かい飛車などを使い分け、美濃囲いや穴熊に組みます。攻めを受け止めて、反撃をねらうのが得意です。',g:'固い玉の攻め方と、攻めを切らさない力の稽古になります。',bk:['shiken','sanken','mukai','shikenana','kakko','sankenana','ukenaka','tateishi','fujii','yonsan','kaze','tsuno'],w:{def:1.2,king:1.3,ret:.3,dnear:1.3,big:.5,trade:-.3,sac:-.9,chk:-.4,near:-.4,adv:-.2}},
  s:{o:-.5,n:'鋭い速攻',d:'棒銀・早繰り銀・右四間飛車などを使い分け、早くから攻めます。切れ味のよい寄せが持ち味です。',g:'相手のねらいを察知して、正しく受ける力の稽古になります。',bk:['bou','haya','migi','koshi','sode','ureshino','suzume','kani','ikken','genbou'],w:{chk:.9,near:1,adv:.7,att:1,kn:.7,sac:.2,def:-.5,ret:-.7,dnear:-.4,king:-.1}},
- c:{n:'重厚な居飛車',d:'矢倉・雁木・居飛車穴熊・右玉などを使い分け、手厚く押さえ込みます。無理をせず、少しずつ良くする本格派です。',g:'駒組みと、じっくりした中盤の戦い方の稽古になります。',bk:['yagura','gangi','ibiana','hidari','migigyoku','koshi','chika','yagnaka','san7'],w:{thick:1.3,def:.6,king:.6,trade:-.5,sac:-1.1,att:.4,chk:-.4,ret:.1,dnear:.5,adv:-.2}},
+ c:{n:'重厚な居飛車',d:'矢倉・雁木・居飛車穴熊・右玉などを使い分け、手厚く押さえ込みます。無理をせず、少しずつ良くする本格派です。',g:'駒組みと、じっくりした中盤の戦い方の稽古になります。',bk:['yagura','sugar','gangi','ibiana','hidari','migigyoku','koshi','chika','yagnaka','san7'],w:{thick:1.3,def:.6,king:.6,trade:-.5,sac:-1.1,att:.4,chk:-.4,ret:.1,dnear:.5,adv:-.2}},
  m:{o:-.4,n:'豪快なさばき',d:'中飛車・石田流・角交換四間飛車などを使い分け、大駒を交換して一気に攻め合います。激しい乱戦が大好きです。',g:'駒の損得の計算と、終盤の速度勝負の稽古になります。',bk:['naka','ishida','gokigen','kakko','nakaana','honishida','mukai','hashi','toma','youdou','gennaka'],w:{trade:1.2,cap:.6,big:.8,drop:.6,sac:.6,adv:.6,chk:.5,near:.4,def:-.5,ret:-.6,dnear:-.4}}};
 const kdist=(a,b)=>Math.max(Math.abs((a/9|0)-(b/9|0)),Math.abs(a%9-b%9));
 function mvFeat(p,m,ply=99){const u=p.s,q=p.play(m),to=TO(m),t=p.piece(m),b=base(t),cap=p.b[to],ek=q.king(u^1),mk=p.king(u),r=rk(u,to),D=DROP(m),fr=FR(m),f={};
@@ -44,25 +44,27 @@ Object.assign(BOOKS,{tateishi:'7g7f 6g6f 2h6h 5i4h 6f6e 4h3h 7f7e 3h2h 3i3h 6h6f
  ibiana:'7g7f 5i6h 6h7h 6g6f 8h7g 7h8h 9i9h 8h9i 7i8h 6i7i 4i5h 2g2f 2f2e 3i4h 5h6h',hidari:'7g7f 6g6f 5i6h 7i7h 8h7g 6h7i 7i8h 2g2f 4i5h 3i4h 5g5f 4h5g 2f2e',migigyoku:'7g7f 4g4f 3i4h 4h4g 3g3f 2i3g 6i7h 5i4h 2g2f 4i3h 2h2i 6g6f 7i6h 6h6g 1g1f 9g9f',
  gokigen:'7g7f 5g5f 2h5h 5f5e 5i4h 4h3h 3h2h 3i3h 7i6h 6h5g 1g1f 6i5h 5g5f',nakaana:'7g7f 5g5f 2h5h 5i4h 4h3h 3h2h 1i1h 2h1i 3i2h 4i3i 7i6h 6h5g 6i5i 5i4i',honishida:'7g7f 6g6f 2h7h 5i4h 7f7e 4h3h 7h7f 9g9f 8h9g 8i7g 3h2h 3i3h 7i7h 6i5h 1g1f'});
 Object.assign(BOOKS,{aigakari:'2g2f 2f2e 6i7h 2e2d 2h2d 2d2f 4i3h 5i6h 9g9f 7g7f 3g3f 2i3g 7i6h',kakugawari:'7g7f 2g2f 2f2e 6i7h 8h2b+ 7i8h 8h7g 3i3h 4g4f 3h4g 5i6h 4i5h 4g5f 1g1f 9g9f',elmo:'7g7f 2g2f 2f2e 5i6h 6h7h 7i6h 6i7i 3i4h 5g5f 9g9f 3g3f 4h3g 3g4f'});
-const BKN={aigakari:'相掛かり',kakugawari:'角換わり',elmo:'エルモ急戦',tateishi:'立石流四間飛車',fujii:'藤井システム',yonsan:'4→3戦法',kaze:'風車',tsuno:'ツノ銀中飛車',suzume:'雀刺し',kani:'カニカニ銀',ikken:'一間飛車',genbou:'原始棒銀',chika:'地下鉄飛車',yagnaka:'矢倉中飛車',san7:'矢倉3七銀戦法',hashi:'端角中飛車',toma:'トマホーク',youdou:'陽動振り飛車',gennaka:'原始中飛車',yagura:'矢倉',gangi:'雁木',bou:'棒銀',haya:'早繰り銀',koshi:'腰掛け銀',migi:'右四間飛車',sode:'袖飛車',ureshino:'嬉野流',ibiana:'居飛車穴熊',hidari:'左美濃',migigyoku:'右玉',shiken:'四間飛車',shikenana:'四間飛車穴熊',kakko:'角交換四間飛車',sanken:'三間飛車',sankenana:'三間飛車穴熊',ishida:'石田流',honishida:'石田流本組み',naka:'中飛車',gokigen:'ゴキゲン中飛車',ukenaka:'受けの中飛車',nakaana:'中飛車穴熊',mukai:'向かい飛車'};
+// 動画投稿者が広めた戦法
+Object.assign(BOOKS,{sugar:'7g7f 6g6f 7i6h 6h6g 6i7h 3i4h 5g5f 4g4f 4h4g 8h7i 7i5g 5i6h 4i5h 2g2f 3g3f 2i3g 8i7g 2h2i 2f2e 4f4e',maid:'7i7h 8h7i 5g5f 3i4h 4i5h 2g2f 7i5g 5i6h 6h7i 4h5g 3g3f 2f2e',maidmuk:'7i7h 8h7i 8g8f 7h8g 2h8h 5i4h 4h3h 3h2h 3i3h 6i5h 5g5f 8f8e',hena:'2g2f 2f2e 7g7f 3i4h 5i6h 6h7h 4i5h 3g3f 9g9f 4g4f 2i3g 4f4e'});
+const BKN={sugar:'Sugarシステム',maid:'メイドシステム',maidmuk:'メイド流向かい飛車',hena:'へなちょこ急戦',aigakari:'相掛かり',kakugawari:'角換わり',elmo:'エルモ急戦',tateishi:'立石流四間飛車',fujii:'藤井システム',yonsan:'4→3戦法',kaze:'風車',tsuno:'ツノ銀中飛車',suzume:'雀刺し',kani:'カニカニ銀',ikken:'一間飛車',genbou:'原始棒銀',chika:'地下鉄飛車',yagnaka:'矢倉中飛車',san7:'矢倉3七銀戦法',hashi:'端角中飛車',toma:'トマホーク',youdou:'陽動振り飛車',gennaka:'原始中飛車',yagura:'矢倉',gangi:'雁木',bou:'棒銀',haya:'早繰り銀',koshi:'腰掛け銀',migi:'右四間飛車',sode:'袖飛車',ureshino:'嬉野流',ibiana:'居飛車穴熊',hidari:'左美濃',migigyoku:'右玉',shiken:'四間飛車',shikenana:'四間飛車穴熊',kakko:'角交換四間飛車',sanken:'三間飛車',sankenana:'三間飛車穴熊',ishida:'石田流',honishida:'石田流本組み',naka:'中飛車',gokigen:'ゴキゲン中飛車',ukenaka:'受けの中飛車',nakaana:'中飛車穴熊',mukai:'向かい飛車'};
 // 戦法の手順のうち、まだ指していない手。飛車先の歩と銀のように同じ表記が2回出る場合は、回数で区別する。ai=1 なら後手側に直す
 const flipM=m=>{const t=80-TO(m),f=FR(m);return t|(f<81?80-f:f)<<7|(m&1<<14);};
 function bookMoves(k,ai,mv,lg){const cnt={},own={};for(let i=ai;i<mv.length;i+=2)own[mv[i]]=(own[mv[i]]||0)+1;return BOOKS[k].map(u=>ai?flipM(unusi(u)):unusi(u)).filter(m=>{cnt[m]=(cnt[m]||0)+1;return lg.has(m)&&(own[m]||0)<cnt[m];});}
 // 人ごとの得意戦法。i:相手が居飛車のとき f:相手が振り飛車のとき（数字は選ばれやすさ） st:こだわりの強さ（1なら同じ戦法を続けてもかまわない）
 const REP={
  a:{i:{shiken:5,fujii:2,sanken:2,mukai:1,kakko:1,yonsan:1,shikenana:1},f:{mukai:3,sanken:3,shiken:1},st:.2},
- s:{i:{haya:3,koshi:3,kakugawari:3,migi:2,bou:2,sode:1},f:{migi:4,bou:3,elmo:3,haya:2},st:.2},
- c:{i:{yagura:4,kakugawari:3,aigakari:2,gangi:2,san7:2},f:{ibiana:5,hidari:3},st:.2},
+ s:{i:{haya:3,koshi:3,kakugawari:3,migi:2,bou:2,sode:1},f:{migi:4,bou:3,elmo:3,haya:2,hena:3},st:.2},
+ c:{i:{yagura:4,kakugawari:3,aigakari:2,gangi:2,san7:2,sugar:2},f:{ibiana:5,hidari:3},st:.2},
  m:{i:{gokigen:4,ishida:3,kakko:2,honishida:2,naka:1,nakaana:1,toma:1},f:{ishida:3,mukai:3,sanken:2,naka:1},st:.2},
  kohaku:{i:{shiken:4,bou:3,genbou:2,naka:2},f:{bou:4,sanken:2},st:.3},
  ritsu:{i:{yagura:4,kakugawari:3,aigakari:2,san7:1},f:{hidari:3,ibiana:2,bou:2},st:.3},
  mio:{i:{sanken:4,shiken:3,ishida:2,mukai:1},f:{sanken:3,mukai:3},st:.4},
  dai:{i:{naka:4,gennaka:3,ishida:2,shiken:1},f:{ishida:3,gennaka:2,mukai:2},st:.4},
- suzu:{i:{haya:4,sode:2,ureshino:2,migi:2},f:{bou:3,migi:3,elmo:2},st:.3},
+ suzu:{i:{haya:4,sode:2,ureshino:2,migi:2},f:{bou:3,migi:3,elmo:2,hena:3},st:.3},
  souta2:{i:{yagura:7,san7:3,suzume:1,yagnaka:1},f:{hidari:4,migi:2,ibiana:1},st:.7},
  nene:{i:{shikenana:4,sankenana:3,nakaana:3},f:{ibiana:5,sankenana:2},st:.6},
  kaito:{i:{sanken:3,tateishi:3,yonsan:2,gokigen:2},f:{mukai:3,sanken:3},st:.3},
- shiori:{i:{gangi:4,yagura:3,migigyoku:2},f:{hidari:4,ibiana:3},st:.4},
+ shiori:{i:{gangi:4,yagura:3,sugar:3,migigyoku:2},f:{hidari:4,ibiana:3},st:.4},
  taiga2:{i:{bou:8,genbou:3},f:{bou:8},st:1},
  ayame:{i:{gangi:7,yagura:2},f:{hidari:4,gangi:3},st:.7},
  ren:{i:{kakugawari:4,koshi:3,haya:3,migi:1},f:{migi:4,elmo:3,bou:2},st:.3},
@@ -70,18 +72,20 @@ const REP={
  yukine:{i:{ukenaka:4,tsuno:3,shiken:2,kaze:1},f:{mukai:3,sanken:2,tsuno:1},st:.4},
  kagari:{i:{ureshino:3,hashi:3,youdou:2,kani:2,gennaka:1},f:{toma:2,hashi:2,migi:2,ishida:2},st:.3},
  chitose:{i:{aigakari:4,kakugawari:3,haya:2},f:{elmo:4,hidari:2,bou:1},st:.4},
- goro2:{i:{migigyoku:7,chika:3,gangi:1},f:{migigyoku:4,hidari:3},st:.8},
+ goro2:{i:{migigyoku:7,chika:3,sugar:3,gangi:1},f:{migigyoku:4,hidari:3},st:.8},
  luna:{i:{honishida:5,ishida:4,toma:1},f:{ishida:4,honishida:3,mukai:1},st:.7},
  ibuki:{i:{sode:3,suzume:3,migi:3,ikken:2},f:{migi:4,bou:2,ikken:1},st:.3},
  kurenai:{i:{migi:3,kani:3,haya:2,genbou:2,gennaka:2},f:{migi:4,bou:3,elmo:1},st:.3},
  shizuku:{i:{shiken:4,mukai:3,fujii:2,tsuno:2},f:{mukai:4,shiken:2},st:.4},
  genbu:{i:{ibiana:5,yagura:4,san7:1},f:{ibiana:8},st:.7},
- kitsune:{i:{toma:3,ureshino:3,hashi:2,genbou:2,youdou:2,kani:2,suzume:1},f:{toma:3,hashi:2,ikken:2,ureshino:2},st:.2},
+ kitsune:{i:{toma:3,ureshino:3,maid:2,hashi:2,genbou:2,youdou:2,kani:2,suzume:1},f:{toma:3,hashi:2,ikken:2,ureshino:2},st:.2},
  aoi2:{i:{kaze:3,fujii:3,kakko:2,yonsan:2},f:{mukai:3,sanken:2,kaze:1},st:.4},
  ginga:{i:{aigakari:3,kakugawari:3,yagura:3,gangi:2,chika:1},f:{ibiana:4,hidari:3,elmo:2},st:.2},
  ouka:{i:{shiken:3,ukenaka:3,migigyoku:2,fujii:2},f:{mukai:3,ibiana:2,sanken:2},st:.3},
+ mirai:{i:{kakugawari:4,aigakari:4,koshi:2,yagura:1},f:{hena:3,elmo:3,hidari:2},st:.3},
+ mei:{i:{maid:5,maidmuk:5},f:{maid:4,hidari:1},st:1},
  raijin:{i:{gokigen:4,kakko:3,ishida:3,hashi:1},f:{mukai:4,ishida:3,gokigen:1},st:.3}};
-const RFU=new Set('shiken naka sanken ishida tateishi fujii yonsan tsuno hashi toma youdou gennaka mukai shikenana sankenana kakko ukenaka gokigen nakaana honishida'.split(' '));
+const RFU=new Set('maidmuk shiken naka sanken ishida tateishi fujii yonsan tsuno hashi toma youdou gennaka mukai shikenana sankenana kakko ukenaka gokigen nakaana honishida'.split(' '));
 // その側の飛車が左（5筋より左）へ回っているか
 function isFuri(p,c){for(let s=0;s<81;s++){const x=p.b[s];if(x&&C(x)==c&&T(x)==6)return(c?8-(s/9|0):s/9|0)>=4;}return false;}
 const repTop=(id,f,n=3)=>Object.entries((REP[id]||REP.a)[f?'f':'i']).sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>BKN[x[0]]);
