@@ -10,7 +10,7 @@ const CASTLE=[
  ['雁木囲い','S67 G78 P66',{any:'S57 S47',no:'K88'}],['中住まい','K58 G78 G38'],['中原囲い','K69 S68 G59 G78'],['右玉','S47 N37',{any:'K48 K38 K28',rook:2,also:'R29'}],
  ['総矢倉','K88 S77 G78 G67 S57',{f:'yagura',r:4}],['菱矢倉','K88 S77 G78 G67 S66',{f:'yagura',r:5}],['銀立ち矢倉','K88 S76 G78 G67'],['土居矢倉','K78 S77 G67 G58'],['矢倉穴熊','K99 L98 S77 G67'],['菊水矢倉','K89 S88 G78 N77'],
  ['串カツ囲い','K98 S88 L99'],['米長玉','K98 S87 L99'],['ビッグ4','K99 L98 S88 S87 G78 G77'],['金美濃','K28 G38 S48'],['銀美濃','K28 S38 S58 G49'],['銀冠穴熊','K19 S27 G28'],['いちご囲い','K68 G78 G58'],['無敵囲い','K59 R58 S68 S48 G69 G49'],
- ['ちょんまげ美濃','K28 S38 G49 P26'],['坊主美濃','K28 S38 G49',{bald:2,r:2}],['四枚美濃','K87 S78 S77 G69'],['端玉銀冠','K98 S87 G78 L99'],['右矢倉','K28 S37 G38 G47'],['アヒル囲い','K58 S48 S68 G39 G79'],['花筏囲い','K68 S78 G69 G59'],['花笠囲い','K78 S87 G68']
+ ['ちょんまげ美濃','K28 S38 G49 P26'],['坊主美濃','K28 S38 G49',{bald:2,r:2}],['四枚美濃','K87 S78 S77 G69'],['端玉銀冠','K98 S87 G78 L99'],['右矢倉','K28 S37 G38 G47'],['アヒル囲い','K58 S48 S68 G39 G79'],['花笠囲い','K78 S87 G68'],['岩戸囲い','K68 G87 S79'],['盾囲い','K88 S77 G78',{any:'G58 G48'}]
 ];
 const PT={P:1,L:2,N:3,S:4,B:5,R:6,G:7,K:8};
 const at=t=>[PT[t[0]],(+t[1]-1)*9+(+t[2]-1)];
@@ -21,17 +21,18 @@ function senpo(mv){const out=[],seen=[new Set(),new Set()],fam=[{},{}];let p=Pos
  for(let i=0;i<mv.length;i++){const m=mv[i],c=p.s,cap=p.b[TO(m)],pt=p.piece(m),q=s=>c?80-s:s,to=q(TO(m)),fr=DROP(m)?-1:q(FR(m)),np=p.play(m);
   const V=x=>c?[...Array(81).keys()].map(s=>{const v=x.b[80-s];return v?v^16:0;}):x.b;const b=V(np);const g=(t,f,r)=>b[(f-1)*9+r-1]===t,o=(t,f,r)=>b[(f-1)*9+r-1]===(t|16);const has=([t,s])=>b[s]===t;
   const my=np.h[c],op=np.h[c^1],ply=i+1,rook=b.indexOf(6),rf=rook<0?0:fl(rook)+1,rr=rook<0?0:rook%9+1,orook=b.indexOf(22),of=orook<0?0:fl(orook)+1;
-  const S=n=>{if(!war&&ply<=50)add(i,c,'戦法',n);};
+  const S=n=>{if(!war&&ply<=44)add(i,c,'戦法',n);};
   const sw0=swing[c],f1=fl(to)+1,r1=to%9+1,oh=(t,f,r)=>o(t,f,r);
+  const kick=pt==1&&!DROP(m)&&(f1==3&&r1==5&&o(1,3,4)||f1==4&&r1==5&&o(1,4,4)||f1==5&&r1==5&&o(1,5,4)),own2=()=>g(1,2,5)||g(1,2,4)||![4,5,6,7,8].some(z=>g(1,2,z)),from=(f,z)=>fr==(f-1)*9+z-1;
   if(!first[c])first[c]=[pt,to];
   if(cap&&T(cap)==5&&ply<40)ex.trade=ex.trade||np.h[0][5]+np.h[1][5]>=1&&ply<40;
   const traded=my[5]>=1&&op[5]>=1&&!b.some(x=>T(x)==5||T(x)==13);
   // 飛車を振る戦法（28から振った最初の筋。相手の駒組み中に限る）
   if(pt==6&&!DROP(m)&&!cap&&to%9+1==8&&fr%9+1==8&&ply<=30){const f=fl(to)+1;if(f==9)S('九間飛車');if(f>=5&&f<9&&ply<=24&&!(f==5&&g(4,7,7))&&!['角換わり','相掛かり','横歩取り','相横歩取り','腰掛け銀'].some(n=>seen[c].has(n))){swing[c]=f;if(!g(1,2,7)&&ply>=9)S('陽動振り飛車');if(swing[c^1])S('相振り飛車');if(ply==1&&f==7)S('猫だまし戦法');if(ply==2&&f==7)S('2手目△3二飛戦法');const open=g(1,7,6)&&!g(1,6,6);
     if(f==5)S(c==1&&open&&(g(1,5,6)||g(1,5,5))&&ply<=14?'ゴキゲン中飛車':'中飛車');if(f==6)S(open&&traded?'角交換四間飛車':'四間飛車');if(f==7)S('三間飛車');if(f==8)S(traded?'ダイレクト向かい飛車':'向かい飛車');}
-   else if(f==4&&!swing[c])ex['r4'+c]=1;else if(f==3&&!swing[c])S('袖飛車');else if(f==1&&!g(2,1,8)&&!g(2,1,7))S('一間飛車');}
+   else if(f==4&&!swing[c])ex['r4'+c]=1;else if(f==3&&!swing[c]&&!swing[c^1]&&ply<=26&&(g(1,3,6)||g(1,3,5)))S('袖飛車');else if(f==1&&!g(2,1,8)&&!g(2,1,7))S('一間飛車');}
   if(swing[c]==6&&traded&&ply<44&&rf==6&&!g(1,6,6))S('角交換四間飛車');
-  if(!swing[c]&&rf==4&&rr==8&&g(1,4,5)&&(g(4,5,6)||g(4,4,7)))S('右四間飛車');
+  if(!swing[c]&&rf==4&&rr==8&&(g(4,5,6)&&(g(1,4,6)||g(1,4,5))||g(4,4,7)&&g(1,4,5)))S('右四間飛車');
   if(swing[c]&&rf==7&&rr==6&&g(1,7,5))S(g(3,7,7)&&g(5,9,7)?'石田流本組み':'石田流');
   if(rf==7&&rr==8&&g(1,7,5)&&ply<=9)S('早石田');
   if(!swing[c]&&!swing[c^1]&&rf==2){ // 相居飛車
@@ -40,14 +41,14 @@ function senpo(mv){const out=[],seen=[new Set(),new Set()],fam=[{},{}];let p=Pos
   if(pt==6&&cap&&T(cap)==1&&to==at('R34')[1]&&ply<=30&&!swing[c^1]){ex.yoko[c]=1;S(c&&ex.yoko[0]?'相横歩取り':'横歩取り');}
   if(ex.yoko[c]&&rf==3&&rr==4&&g(1,3,6)&&ply<=40&&(g(3,3,7)||g(8,5,8)))S('青野流');
   if(!swing[c]&&rf<=4&&rf){
-   if(pt==4&&!DROP(m)&&ply<=60){const f=fl(to)+1,r=to%9+1;if((f==2&&r==6||f==1&&r==5||f==2&&r==5)&&rf==2)S('棒銀');
-     if(f==4&&r==6&&rf<=3&&(g(1,3,6)||g(1,3,5))){S(swing[c^1]==5?'超速銀':'早繰り銀');}
-     if(f==5&&r==6&&g(1,5,7)&&!swing[c^1])S('腰掛け銀');}
-   if(g(4,7,7)&&g(1,7,6)&&!traded&&!swing[c^1]&&g(5,8,8)+g(5,7,9)+g(5,6,8)&&ply<=30)S('矢倉');
-   if(g(4,6,7)&&g(1,6,6)&&(g(4,5,7)||g(4,4,7)||g(4,4,8))&&!swing[c^1]&&ply<=44&&!g(4,7,7))S('雁木');
-   if(swing[c^1]&&g(8,7,8)&&(pt==1&&(to==at('P35')[1]||to==at('P45')[1]))&&ply<=50)S('対振り急戦');}
+   if(pt==4&&!DROP(m)&&ply<=40){const f=fl(to)+1,r=to%9+1;if(f==2&&r==6&&from(2,7)&&rf==2&&rr==8&&own2())S('棒銀');
+     if(f==4&&r==6&&from(3,7)&&rf<=3&&(g(1,3,6)||g(1,3,5))){if(swing[c^1]==5&&ply<=30)S('超速銀');else if(!swing[c^1]&&!seen[c].has('矢倉')&&!seen[c].has('雁木')&&!seen[c].has('矢倉3七銀戦法'))S('早繰り銀');}
+     if(f==5&&r==6&&from(4,7)&&g(1,5,7)&&traded&&!swing[c^1]&&!ex.yoko[0]&&!ex.yoko[1]&&rf==2)S('腰掛け銀');}
+   if(g(4,7,7)&&g(1,7,6)&&!traded&&!swing[c^1]&&g(5,8,8)+g(5,7,9)+g(5,6,8)&&ply<=30&&(o(1,8,4)||o(1,8,5)||o(4,3,3))&&!o(6,4,2)&&!o(6,3,2))S('矢倉');
+   if(g(4,6,7)&&g(1,6,6)&&(g(4,5,7)||g(4,4,7)||g(4,4,8))&&!swing[c^1]&&!traded&&g(7,7,8)&&ply<=40&&!g(4,7,7))S('雁木');
+   if(swing[c^1]&&(g(8,7,8)||g(8,6,8))&&kick&&(g(4,4,6)||g(4,5,7)||g(4,4,7)||g(4,2,6)||g(4,5,6))&&ply<=40)S('対振り急戦');}
   if(pt==3&&to==at('N65')[1]&&ply<=9&&g(1,7,6))S('鬼殺し');
-  if(DROP(m)&&pt==5&&to==at('B45')[1]&&ply<=13)S('筋違い角');
+  if(DROP(m)&&pt==5&&to==at('B45')[1]&&ply<=13&&!ex.yoko[0]&&!ex.yoko[1])S('筋違い角');
   if(pt==5&&!DROP(m)&&to==at('B79')[1]&&first[c][0]==4&&first[c][1]==at('S68')[1]&&ply<=7)S('嬉野流');
   if(ply==2&&pt==1&&to==at('P66')[1])S('パックマン戦法');
   if(DROP(m)&&c==0&&ex.take&&pt==5&&f1==7&&r1==7&&ply<=26)add(i,c,'戦法','竹部スペシャル');
@@ -57,7 +58,7 @@ function senpo(mv){const out=[],seen=[new Set(),new Set()],fam=[{},{}];let p=Pos
    if(pt==5&&mvd&&!cap)ex['bm'+c]=(ex['bm'+c]||0)+1;
    // 相矢倉・相居飛車
    if(!sw&&!so&&!traded){const oy=o(4,3,3);
-    if(g(4,7,7)&&rf==2&&(at1(4,2,6)||at1(4,1,5))&&mvd)S('矢倉棒銀');
+    if(g(4,7,7)&&rf==2&&at1(4,2,6)&&from(2,7)&&mvd)S('矢倉棒銀');
     if(g(4,7,7)&&g(4,4,8)&&g(5,6,8)&&g(7,6,7)&&g(7,7,8)&&g(1,3,6)&&rf==2&&(K(6,9)||K(7,9)))S('森下システム');
     if(oy&&rf==2&&g(3,3,7)&&g(4,4,7)&&g(5,8,8)&&!g(1,7,7)&&at1(1,4,5)&&!g(4,7,8)&&ply<=40)S('米長流急戦矢倉');
     if(pt==5&&cap&&T(cap)==1&&f1==5&&r1==5&&oy)ex['b5'+c]=1;
@@ -71,13 +72,13 @@ function senpo(mv){const out=[],seen=[new Set(),new Set()],fam=[{},{}];let p=Pos
    if(!sw&&!so&&traded&&g(7,4,8)&&rf==2&&rr==9&&g(3,3,7))S('角換わり ▲4八金・▲2九飛型');
    if(!sw&&!so&&traded&&pt==3&&mvd&&f1==4&&r1==5&&g(1,4,7)&&ply<=30)S('角換わり桂ポン');
    if(ai&&!sw){
-    if(at1(4,2,6)||at1(4,1,5))S('相掛かり棒銀');
+    if(at1(4,2,6)&&from(2,7))S('相掛かり棒銀');
     if(rr==4&&rf==2&&pt==6&&ex['uk'+c]&&ply<=36)S('塚田スペシャル');if(pt==6&&f1==2&&r1==6)ex['uk'+c]=1;
     if(rf==2&&rr==6&&at1(4,4,6)&&mvd&&!g(1,3,6)&&!g(1,3,7))S('中原流相掛かり');
     if(at1(6,5,6)&&ply<=30)S('中原飛車');
     if(at1(4,4,5)&&mvd&&fl(fr)+1==3&&fr%9+1==6)S('鎖鎌銀');
     if(at1(4,3,6)&&mvd&&fl(fr)+1==2)S('UFO銀');
-    if(at1(4,5,6)&&g(1,5,7))S('相掛かり腰掛け銀');}
+    if(at1(4,5,6)&&from(4,7)&&g(1,5,7)&&!traded)S('相掛かり腰掛け銀');}
    if(yo&&ply<=30){if(g(5,7,7)&&rf==2&&rr==6)S('横歩取り3三角型空中戦');if(at1(3,7,7)&&g(5,8,8))S('横歩取り3三桂戦法');if(DROP(m)&&at1(5,8,5)&&g(1,8,7))S('横歩取り2三歩戦法');}
    if(ex.yoko[c]&&c==0&&pt==6&&PRO(m)&&f1==3&&r1==3&&cap&&T(cap)==5&&ply<=24)ex.take=1;
    if(c==1&&at1(7,7,9)&&g(4,7,8)&&g(5,8,8)&&ply<=12)S('都成流');
@@ -86,15 +87,15 @@ function senpo(mv){const out=[],seen=[new Set(),new Set()],fam=[{},{}];let p=Pos
    if(ply>=13&&[1,2,3,4,5,6,7,8,9].every(f=>g(1,f,7)))S('稲庭戦法');
    if(rf==1&&!sw&&K(9,9))S('一間飛車穴熊');
    // 対振り飛車
-   if(!sw&&so&&ply<=60){const p35=at1(1,3,5)||at1(1,4,5),s48=g(4,4,8);
+   if(!sw&&so&&ply<=44){const p35=kick,s48=g(4,4,8);
     if(g(7,7,9)&&g(4,6,8)&&K(7,8)&&p35)S('エルモ囲い急戦');
     if(so==6&&mvd&&g(4,4,6)&&p35){if(s48)S('4六銀左急戦');else if(g(4,7,9)||g(4,6,8))S('4六銀右急戦');}
-    if(so==6&&at1(1,4,5)&&g(4,5,7)&&s48&&rf==2&&K(7,8))S('4五歩早仕掛け');
+    if(so==6&&p35&&f1==4&&g(4,5,7)&&s48&&rf==2&&K(7,8))S('4五歩早仕掛け');
     if(so==6&&rf==3&&rr==8&&s48&&g(4,5,7))S('鷺宮定跡');
-    if(rf==2&&(at1(4,2,6)||at1(4,1,5)))S('対振り飛車 棒銀');
-    if((K(8,8)||K(7,9))&&g(4,7,8)&&p35&&rf==2)S('左美濃急戦');
-    if(rf==4&&rr==8&&at1(1,4,5))S('対振り飛車 右四間飛車');
-    if(g(1,7,7)&&(g(5,7,9)||g(5,6,8))&&p35)S('鳥刺し');
+    if(rf==2&&at1(4,2,6)&&(from(2,7)||from(3,7))&&own2())S('対振り飛車 棒銀');
+    if((K(8,8)||K(7,9))&&g(4,7,8)&&p35&&rf==2&&(g(4,5,7)||g(4,4,6)||g(4,4,7)||g(3,3,7))&&ply<=40)S('左美濃急戦');
+    if(rf==4&&rr==8&&at1(1,4,5)&&(g(4,5,6)||g(4,4,7)))S('対振り飛車 右四間飛車');
+    if(g(1,7,7)&&(g(5,7,9)||g(5,6,8))&&p35&&ply<=36)S('鳥刺し');
     if(rf==2&&pt==7&&mvd&&(f1==2||f1==3)&&(r1==6||r1==7)&&so==7)S('棒金');
     if(g(5,7,7)&&K(8,8)&&ply>=15)S('対振り飛車 持久戦');
     if(so==7&&rf==3&&rr==8&&pt==6&&(g(7,5,8)||g(4,5,7)))S('7二飛亜急戦');
@@ -124,8 +125,8 @@ function senpo(mv){const out=[],seen=[new Set(),new Set()],fam=[{},{}];let p=Pos
     if(rf==7&&g(1,8,6)&&g(1,7,5)&&g(5,8,8)&&ply<=16)S('つくつくぼうし戦法');}
    if(c==1&&ply==4&&at1(6,3,8))S('羽生式袖飛車');
    // このアプリ独自の戦法
-   if(!sw&&!so&&rf==2&&rr==9&&g(7,6,9)&&g(7,5,9)&&g(3,3,7)&&g(4,7,8))S('地走り');
-   if(!sw&&so&&g(4,8,7)&&K(7,8)&&g(7,6,8)&&(at1(1,3,5)||at1(1,4,5)))S('花笠急戦');
+   if(!sw&&!so&&rf==2&&g(7,8,7)&&K(6,8)&&g(4,7,9)&&g(4,4,7)&&g(1,8,6))S('岩戸金');
+   if(!sw&&so&&g(4,8,7)&&K(7,8)&&g(7,6,8)&&g(4,5,7)&&rf==2)S('花笠五七銀');
    // 動画投稿者が広めた戦法
    if(pt==5&&!DROP(m)&&to==at('B79')[1]&&g(4,7,8)&&g(1,7,7)&&K(5,9)&&ply<=12)S('メイドシステム');
    if(pt==6&&!DROP(m)&&f1==8&&r1==8&&(seen[c].has('メイドシステム')||g(5,7,9)&&(g(4,8,7)||g(4,7,8)))&&ply<=36)S('メイド流向かい飛車');
@@ -156,11 +157,11 @@ function senpo(mv){const out=[],seen=[new Set(),new Set()],fam=[{},{}];let p=Pos
    if(c==1&&ex.yoko[0]&&DROP(m)&&pt==5&&f1==6&&r1==5&&ply<=24)S('横歩取り4五角');
    if(c==1&&pt==5&&cap&&T(cap)==5&&f1==2&&r1==2&&ply<=12&&!swing[0]&&!swing[1])ex.itte=1;if(c==1&&ex.itte&&!swing[0]&&!swing[1]&&(g(1,2,6)||g(1,2,5))&&g(4,8,8)&&ply<=24)S('一手損角換わり');
    if(ply==2&&pt==1&&f1==3&&r1==6&&g(1,7,7))S('2手目△7四歩戦法');
-   if(!swing[c]&&traded&&!swing[c^1]&&pt==4&&!DROP(m)){if((f1==2&&r1==6||f1==1&&r1==5)&&rf==2)S('角換わり棒銀');if(f1==4&&r1==6&&(g(1,3,6)||g(1,3,5)))S(K(5,9)?'極限早繰り銀':'角換わり早繰り銀');}
+   if(!swing[c]&&traded&&!swing[c^1]&&pt==4&&!DROP(m)){if(f1==2&&r1==6&&from(2,7)&&rf==2)S('角換わり棒銀');if(f1==4&&r1==6&&from(3,7)&&(g(1,3,6)||g(1,3,5)))S(K(5,9)?'極限早繰り銀':'角換わり早繰り銀');}
    if(!swing[c]&&pt==4&&!DROP(m)&&f1==2&&r1==6&&rf==2&&K(5,9)&&ply<=16)S('原始棒銀');
-   if(!swing[c]&&swing[c^1]){if(g(4,7,6)&&g(1,7,5))S('玉頭位取り');if(g(4,5,6)&&g(1,5,5))S('5筋位取り');if(pt==3&&!DROP(m)&&f1==4&&r1==5&&ply<=34)S('富沢キック（ポンポン桂）');if(g(5,7,9)&&g(1,7,7)&&g(8,7,8)&&ply<=24)S('飯島流引き角');}
+   if(!swing[c]&&swing[c^1]&&ply<=44){if(g(4,7,6)&&g(1,7,5))S('玉頭位取り');if(g(4,5,6)&&g(1,5,5))S('5筋位取り');if(pt==3&&!DROP(m)&&f1==4&&r1==5&&ply<=34)S('富沢キック（ポンポン桂）');if(g(5,7,9)&&g(1,7,7)&&g(8,7,8)&&ply<=24)S('飯島流引き角');}
   }
-  if(ply>=7&&!war&&ply<=72&&[1,2,3,4,6,7,8].includes(pt)&&!DROP(m)){let hit=null;for(const x of CP){if(seen[c].has(x.n)||!x.q.every(has)||x.no.some(has)||(x.any.length&&!x.any.some(has))||!x.also.every(has)||!x.q.concat(x.any,x.also).some(z=>z[1]==to))continue;if(x.n=='銀美濃'&&!swing[c])continue;if(x.n=='ボナンザ囲い'&&!traded||x.n=='矢倉早囲い'&&traded)continue;if(x.bald&&(b.some((v,i)=>v==1&&fl(i)+1==x.bald)||!swing[c]))continue;if(x.n=='ちょんまげ美濃'&&!swing[c])continue;if(['金美濃','銀冠穴熊'].includes(x.n)&&!swing[c])continue;if(x.n=='いちご囲い'&&(swing[c]||swing[c^1]))continue;if(x.n=='雁木囲い'&&(swing[c]||swing[c^1]))continue;if(x.n=='中住まい'&&swing[c])continue;if((x.n=='舟囲い'||x.n=='エルモ囲い'||x.n=='箱入り娘')&&!swing[c^1])continue;if(x.f){if((fam[c][x.f]||0)>=x.r)continue;}
+  if(ply>=7&&!war&&ply<=64&&[1,2,3,4,6,7,8].includes(pt)&&!DROP(m)){let hit=null;for(const x of CP){if(seen[c].has(x.n)||!x.q.every(has)||x.no.some(has)||(x.any.length&&!x.any.some(has))||!x.also.every(has)||!x.q.concat(x.any,x.also).some(z=>z[1]==to))continue;if(x.n=='銀美濃'&&!swing[c])continue;if(x.n=='ボナンザ囲い'&&!traded||x.n=='矢倉早囲い'&&traded)continue;if(x.bald&&(b.some((v,i)=>v==1&&fl(i)+1==x.bald)||!swing[c]))continue;if(x.n=='ちょんまげ美濃'&&!swing[c])continue;if(['金美濃','銀冠穴熊'].includes(x.n)&&!swing[c])continue;if(x.n=='いちご囲い'&&(swing[c]||swing[c^1]))continue;if(x.n=='雁木囲い'&&(swing[c]||swing[c^1]))continue;if((x.n=='中住まい'||x.n=='中原囲い'||x.n=='岩戸囲い')&&(swing[c]||swing[c^1]))continue;if(x.n=='盾囲い'&&(swing[c]||!swing[c^1]))continue;if((x.f=='mino'||['木村美濃','右矢倉','金無双','振り飛車ミレニアム'].includes(x.n))&&!swing[c])continue;if(x.n=='右玉'&&swing[c])continue;if(['左美濃','天守閣美濃','居飛車穴熊','居飛車銀冠','四枚美濃','端玉銀冠'].includes(x.n)&&swing[c]&&rf>=6)continue;if((x.n=='舟囲い'||x.n=='エルモ囲い'||x.n=='箱入り娘')&&!swing[c^1])continue;if(x.f){if((fam[c][x.f]||0)>=x.r)continue;}
      if(!hit||x.q.length>hit.q.length||x.r>hit.r)hit=x;}
    if(hit){if(hit.f)fam[c][hit.f]=hit.r;add(i,c,'囲い',hit.n);}}
   // 金銀桂香飛の取り合い、成り駒が盤に残る、のどちらかで駒組みは終わり

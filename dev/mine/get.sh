@@ -1,0 +1,1 @@
+for y in 2026 2025 2024 2023 2022 2021 2020; do rm -rf x; mkdir x; if [ $y = 2026 ]; then cp /home/claude/fg/wdoor2026.7z a.7z; else curl -fsS -m 900 -o a.7z https://wdoor.c.u-tokyo.ac.jp/shogi/archive/wdoor$y.7z || { echo fail $y; continue; }; fi; python3 -c "import py7zr;py7zr.SevenZipFile('a.7z').extractall('x')" && python3 get.py $y; rm -rf x a.7z; done; echo done

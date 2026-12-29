@@ -1,0 +1,8 @@
+// 人らしいAI（Lv.12どうし）で、その形ができた互角の局面から最後まで指して勝率を見る
+const W='/home/claude/shogi/web/',fs=require('fs');Object.assign(globalThis,require(W+'core.js'));const{makeEngine}=require(W+'eng.js'),{makeHum,humPick}=require(W+'hum.js');const J=f=>JSON.parse(fs.readFileSync(W+f)),B=f=>Buffer.from(J(f),'base64');const pi=+process.argv[2],SEC=+process.argv[3];
+(async()=>{const E=await makeEngine(B('engine.json'),new Uint8Array(B('nn.json'))),H=await makeHum(B('humw.json'),J('hum.json'));const P0=Pos.sfen(START),S=JSON.parse(fs.readFileSync('samp.json')),PAR=[1350,6000,8,2.61,34.0,95.2];
+const want=S.map(s=>s.d);
+const X=want.map(w=>{const x=S.find(s=>s.d.join()==w.join());const P=[];for(const[u,i,z,mv]of x.g){const m=mv.split(' ').map(unusi).slice(0,i+1);E.set(P0,m);const r=E.go(100000,1);if(!r.length)continue;let v=wp(r[0].sc);v=(m.length&1)==u?v:1-v;if(v>.46&&v<.54)P.push([m,u,v]);}return{w,P,n:0,s:0,e:0};});
+const Z=J('zukan.json');for(const n of['地走り','花笠急戦']){const e=Z.find(e=>e.n==n);X.push({w:[n],P:[[e.mv.map(unusi),0,.5]],n:0,s:0,e:0});}
+console.log(X.map(x=>x.w.join(' ')+':'+x.P.length).join(' | '));const T=Date.now();let k=pi;while(Date.now()-T<SEC*1000){for(const x of X){if(!x.P.length)continue;const[m0,u,v]=x.P[k%x.P.length];let mv=m0.slice(),r=null,low=[0,0];for(let i=mv.length;i<260;i++){const s=i&1,R=humPick(E,H,P0,mv,PAR);if(!R.r.length){r=s^1;break;}if(R.b<-2000){if(++low[s]>=3){r=s^1;break;}}else low[s]=0;const mx=R.r[0][2],w=R.r.map(a=>Math.exp(a[2]-mx));let q=Math.random()*w.reduce((a,b)=>a+b,0),j=0;for(;j<w.length-1;j++)if((q-=w[j])<0)break;mv.push(R.r[j][0]);}
+x.n++;x.s+=r==null?.5:r==u?1:0;x.e+=v;}k+=2;fs.writeFileSync(`hp${pi}.json`,JSON.stringify(X.map(x=>[x.w.join(' '),x.n,x.s,+(x.e/x.n).toFixed(3)])));}})();
