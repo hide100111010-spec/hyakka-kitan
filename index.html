@@ -8,8 +8,9 @@
 <script>
 // ホーム画面のアイコンから開いたときは、そのままアプリへ移る
 const APP='https://claude.ai/artifact/PjEvgHKWvpT1FJF856u6kw';
-if(new URLSearchParams(location.search).has('app')||navigator.standalone||matchMedia('(display-mode: standalone)').matches)location.replace(APP);
-else history.replaceState(null,'','?app=1');// この住所がホーム画面に記録される
+// このブラウザで案内を一度も見ていない人や、読み込み直した人には、移らずに案内を見せる（途中で移ると、別のアイコンが追加されてしまう）
+{const q=new URLSearchParams(location.search).has('app'),alone=navigator.standalone||matchMedia('(display-mode: standalone)').matches,nav=performance.getEntriesByType('navigation')[0]?.type;let seen=0;try{seen=localStorage.getItem('seen');localStorage.setItem('seen','1');}catch(e){}
+if(alone||q&&seen&&nav=='navigate')location.replace(APP);else history.replaceState(null,'','?app=1');}// この住所がホーム画面に記録される
 </script>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#1b0f36 radial-gradient(120% 60% at 50% 0,#7a3796,#1b0f36 75%) no-repeat;color:#fff;font:500 16px/1.7 "Hiragino Sans","Noto Sans JP",sans-serif;padding:calc(28px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom))}
