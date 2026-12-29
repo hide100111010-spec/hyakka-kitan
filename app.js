@@ -166,11 +166,14 @@ const ease=()=>{if(!calm())return 0;const k=streak();return(D.prof.set.off==0?-.
 const opLv=()=>clamp((D.prof.x??3)+D.prof.set.off+ease(),0,MAXL);
 const myWp=(g,i)=>{const a=g.an?.[i];return a&&a[0]?wp(a[0][1]):null;};
 // 指す前に確認するか。自分の失敗の直後か、終盤にかけて早指しが続いたときだけ
-function needPause(c,n,dt){if(!calm()||c.test||n<16||dt>6000||n-(c.lp??-99)<4||(c.np||0)>=6||S.lg.length<3)return'';const w=myWp(c,n);if(w!=null&&(w<.06||w>.96))return'';
+// 早指しの持ち時間では出さない。王手を受ける手・取り返す手・いちばん良い手のときも、止めずに指させる
+const fastCk=c=>['m3','m5','s10'].includes(c.ck);
+function needPause(c,n,dt,m){if(!calm()||D.prof.set.iki===0||c.ni||fastCk(c)||c.test||n<16||dt>(c.ck=='s30'?3000:5000)||n-(c.lp??-99)<10||(c.np||0)>=3||S.lg.length<5)return'';const w=myWp(c,n);if(w!=null&&(w<.06||w>.96))return'';
+ if(posAt(c.mv).check()||n&&TO(m)==TO(c.mv[n-1])||c.an?.[n]?.[0]?.[0]===m)return'';
  for(const i of[n-2,n-4])if(i>=(c.from||0)&&lossAt(c,i)>=.08)return'a';
  if(n>=24&&n-(c.lp??-99)>=12&&dt<2000&&[2,4,6].every(k=>c.tm?.[n-k]<2))return'r';return'';}
-const CKQ=['相手の次の手で、ただで取られる駒はありませんか？','この手のあと、相手がいちばん指したい手は何ですか？','相手から王手や両取りをかけられる場所はありませんか？'];
-function sheet(){const e=$('#cf'),on=S.view=='play'&&D.cur&&(S.cf||S.warn);e.hidden=!on;if(!on)return;e.innerHTML=S.cf?`<b>ひと呼吸</b><p>${CKQ[((D.cur.np||1)-1)%3]}</p><div class="row">${btn('cfn','考え直す')}${btn('cfy','この手で指す','p')}</div>`:`<b>${calm()?'指し直せます':'この手には大きな問題があります'}</b><p>${S.warn.s}</p><div class="row">${btn('force','このまま指す')}${btn('back','指し直す','p')}</div>`;}
+const CKQ=['ただで取られる駒はありませんか？','相手がいちばん指したい手は何ですか？','王手や両取りをかけられませんか？'];
+function sheet(){const e=$('#cf'),on=S.view=='play'&&D.cur&&(S.cf||S.warn);e.hidden=!on;if(!on)return;e.innerHTML=S.cf?`<div class="cft"><b>ひと呼吸</b><button type="button" class="cfx" data-a="cfx">この対局では出さない</button></div><p>${mname(posAt(D.cur.mv),S.cf.m,D.cur.mv[D.cur.mv.length-1])}のあと、<span>${CKQ[((D.cur.np||1)-1)%3]}</span></p><div class="row">${btn('cfn','考え直す')}${btn('cfy','この手で指す','p')}</div>`:`<b>${calm()?'指し直せます':'この手には大きな問題があります'}</b><p>${S.warn.s}</p><div class="row">${btn('force','このまま指す')}${btn('back','指し直す','p')}</div>`;}
 $('#cf').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)ACT[b.dataset.a]();});
 // 負けた対局の分かれ目（まだ戦えていた局面での、いちばん大きな失敗）
 function turnPly(g){const b=(g.sum?.bad||[]).filter(x=>x[1]>=.1&&x[0]>=(g.from||0));return(b.find(x=>(myWp(g,x[0])??0)>=.35)||b[0])?.[0]??null;}
@@ -304,12 +307,12 @@ ${btn('start',`対局開始<small>あなたは${S.nx?'後手':'先手'}${s.ck?`�
 <div class="mv"><h2 style="font-size:17px">${last==null?(my?'あなたの番です。駒を選んでください':'相手が考えています'):`${c.mv.length}手目　${mname(posAt(c.mv,c.mv.length-1),last,c.mv[c.mv.length-2])}`}</h2>${p.check()?'<span class="tag b">王手</span>':''}</div>
 ${lostCause(c)?`<div class="les"><p>形勢が大きく離れました。ここで終えて、分かれ目の局面から指し直すこともできます。</p>${btn('gu','投了して分かれ目を見る','wide')}</div>`:''}<div class="row"${S.warn||S.cf?" hidden":""}>${c.test?'':btn('undo',ic('undo')+'待った')+btn('hint',ic('hint')+(S.hint?.n==2?'答え':S.hint?'もう少し':'ヒント'))}${declare(p,c.me)&&my?btn('nyu','入玉宣言'):''}${S.rs?btn('resign','本当に投了'):btn('ask',ic('flag')+'投了')}</div>
 ${c.test?'<p class="sub">棋力の測定局です。相手はとても強いAIなので、負けて当たり前です。互角に近い形勢でどれだけ正確に指せたかを測ります。形勢がはっきりしたら投了してかまいません。</p>':''}${c.help?`<p class="sub">待った・ヒントを使った対局は、棋力の計算への影響を半分にします。</p>`:''}`);if(!my&&!c.test)$('[data-a=undo]').disabled=$('[data-a=hint]').disabled=true;}
-$('#pan').addEventListener('change',e=>{const s=D.prof.set,t=e.target,m={fsty:['style',t.value],ffix:['fix',t.value],fgd:['guard',t.checked],fcalm:['calm',t.checked],flrn:['learn',t.checked],fmood:['mood',t.checked],fspd:['spd',t.value],fkai:['kai',t.value],fev:['ev',t.checked],ffx:['fx',t.checked],pclk:['pclk',t.value],pdir:['pdir',t.value],pme:['pme',t.value],pn0:['pn0',t.value],pn1:['pn1',t.value]}[t.id];if(m){s[m[0]]=m[1];save('prof',D.prof);if(t.id=='fcalm'||t.id=='fmood')draw();if(t.id=='ffix'){draw();}}});
+$('#pan').addEventListener('change',e=>{const s=D.prof.set,t=e.target,m={fsty:['style',t.value],ffix:['fix',t.value],fgd:['guard',t.checked],fcalm:['calm',t.checked],fiki:['iki',+t.checked],flrn:['learn',t.checked],fmood:['mood',t.checked],fspd:['spd',t.value],fkai:['kai',t.value],fev:['ev',t.checked],ffx:['fx',t.checked],pclk:['pclk',t.value],pdir:['pdir',t.value],pme:['pme',t.value],pn0:['pn0',t.value],pn1:['pn1',t.value]}[t.id];if(m){s[m[0]]=m[1];save('prof',D.prof);if(t.id=='fcalm'||t.id=='fmood')draw();if(t.id=='ffix'){draw();}}});
 // 27点法の入玉宣言
 function declare(p,c){const k=p.king(c);if(k<0||rk(c,k)>2||p.check(c)||p.s!=c)return false;let n=0,v=0;for(let s=0;s<81;s++){const x=p.b[s];if(x&&C(x)==c&&T(x)!=8&&rk(c,s)<3){n++;v+=[5,6,13,14].includes(T(x))?5:1;}}for(let t=1;t<8;t++)v+=p.h[c][t]*(t==5||t==6?5:1);return n>=10&&v>=(c?27:28);}
-ACT.cfy=()=>{const f=S.cf;S.cf=null;if(f)userMove(f.m,f.dt);};ACT.cfn=()=>{S.cf=null;D.cur.rc=(D.cur.rc||0)+1;draw();};
+ACT.cfy=()=>{const f=S.cf;S.cf=null;if(f)userMove(f.m,f.dt);};ACT.cfx=()=>{D.cur.ni=1;save();ACT.cfy();};ACT.cfn=()=>{S.cf=null;D.cur.rc=(D.cur.rc||0)+1;draw();};
 async function userMove(m,ok){const c=D.cur,g=gen,before=c.mv.slice(),n0=before.length,dt=ok??now()-(S.t0||0);S.rs=0;
- if(!isP(c)){if(ok==null){const k=needPause(c,n0,dt);if(k){c.lp=n0;c.np=(c.np||0)+1;S.cf={m,k,dt};draw();return;}}if(dt<6e5)(c.tm=c.tm||{})[n0]=+(dt/1000).toFixed(1);$('#cf').hidden=true;}
+ if(!isP(c)){if(ok==null){const k=needPause(c,n0,dt,m);if(k){c.lp=n0;c.np=(c.np||0)+1;S.cf={m,k,dt};draw();return;}}if(dt<6e5)(c.tm=c.tm||{})[n0]=+(dt/1000).toFixed(1);$('#cf').hidden=true;}
  S.hint=null;c.mv=[...before,m];if(isP(c)){if(c.clk[0]=='s')c.left[before.length&1]=+c.clk.slice(1)*1000;commit();return;}if(c.ck?.[0]=='s')c.left[c.me]=+c.ck.slice(1)*1000;const p=posAt(c.mv);S.flip=c.me;show(p,m,null);
  const gd=D.prof.set.guard,cg=!gd&&calm()&&c.warn<2&&n0>=12;if((gd||cg)&&!c.test&&before.length>4){const r=await W[1].run('chk',[P0,before,[m],25000],9);if(g!=gen||D.cur!==c)return;const l=wp(r.A0[0].sc)-wp(r.o[m]);if(l>.2&&wp(r.A0[0].sc)>(gd?.1:.2)){c.warn++;c.lp=n0;const f=await W[1].run('facts',[P0,c.mv,before.length,25000],9);if(g!=gen||D.cur!==c)return;const pr=before[before.length-1]??null,q=posAt(before),x=explain({pos:q,m,prev:pr,pcap:pcapAt(before),ply:before.length,...f});S.warn={s:x.tag?`${FT[x.tag]||'相手の応手'}に注意して、もう一度考えてみましょう。`:'相手の次の手をもう一度考えてみましょう。',m,l,before};draw();return;}}
  commit();}
@@ -411,7 +414,7 @@ ACT.sfx=k=>{if(!SND.on.fx){toast('効果音が切れています');return;}SND.f
 ACT.ck=v=>{D.prof.set.ck=v;save('prof',D.prof);const y=scrollY;draw();scrollTo(0,y);};
 // 自分の残り時間が30秒と10秒になったときに1回ずつ知らせる（1手30秒・60秒では10秒前だけ）
 function lowSe(c,s,d){const k=c.clk||c.ck||'',a=c.left[s]+d,b=c.left[s];if(k=='s10')return;if(a>1e4&&b<=1e4)SND.fx('low2');else if(k[0]=='m'&&a>3e4&&b<=3e4)SND.fx('low');}
-let tk=performance.now();setInterval(()=>{const n=performance.now(),d=n-tk;tk=n;const c=D.cur;if(!c?.left||c.net||!S.ok||S.view!='play'||document.hidden||!isP(c)&&(S.warn||S.hint&&S.hint.n==0)||!c.mv.length||d>3000)return;const s=c.mv.length&1;c.left[s]-=d;if(isP(c)||s==c.me)lowSe(c,s,d);if(c.left[s]<=0){{c.left[s]=0;finish(s==c.me?-1:1,'時間切れ');return;}}isP(c)?pseat():ckShow(c,s);},200);
+let tk=performance.now();setInterval(()=>{const n=performance.now(),d=n-tk;tk=n;const c=D.cur;if(!c?.left||c.net||!S.ok||S.view!='play'||document.hidden||!isP(c)&&(S.warn||S.cf||S.hint&&S.hint.n==0)||!c.mv.length||d>3000)return;const s=c.mv.length&1;c.left[s]-=d;if(isP(c)||s==c.me)lowSe(c,s,d);if(c.left[s]<=0){{c.left[s]=0;finish(s==c.me?-1:1,'時間切れ');return;}}isP(c)?pseat():ckShow(c,s);},200);
 function drawPvp(){if(isN(D.cur))return drawNet();const c=D.cur,p=posAt(c.mv),last=c.mv[c.mv.length-1]??null;S.flip=c.dir=='turn'?p.s:c.nostat?0:c.me;show(p,last,userMove);$('#ask').className=c.dir=='fix'&&p.s!=S.flip?'r':'';pseat();
  pan(`<div class="mv"><h2 style="font-size:18px">${c.mv.length}手目${last!=null?'まで　'+mname(posAt(c.mv,c.mv.length-1),last,c.mv[c.mv.length-2]):''}</h2>${p.check()?'<span class="tag b">王手</span>':''}</div><p><b>${esc(c.names[p.s])}</b>の番です。${c.left&&!c.mv.length?'時計は、初手を指すと動き始めます。':''}</p>
 <div class="row">${btn('undo','待った')}${declare(p,p.s)?btn('nyu','入玉宣言'):''}${S.rs?btn('resign',`${esc(c.names[p.s])}が投了`,'p'):btn('ask',ic('flag')+'投了')}</div>${S.rs?btn('noask','投了しない','wide'):''}`);$('[data-a=undo]').disabled=!c.mv.length;}
@@ -994,7 +997,7 @@ $('#pan').addEventListener('change',async e=>{if(e.target.id=='mvff'&&e.target.f
 $('#pan').addEventListener('toggle',e=>{if(e.target.id=='mv'&&e.target.open)mvPrep();},true);
 ACT.mvgo=()=>{S.mvo=1;go('set');$('#mv')?.scrollIntoView({block:'start'});mvPrep();};
 function drawSet(){const p=D.prof,s=p.set;pan(`<h2>設定</h2>
-${sndSet()}<section><h3>対局のしやすさ</h3><label class="sw"><input type="checkbox" id="fcalm"${calm()?' checked':''}>落ち着きモード</label><p class="sub" style="margin-top:-6px">失敗の直後に急いで指そうとすると一度確認し、大きな悪手は1局に2回まで指し直せます。連敗すると相手を弱めます。</p>
+${sndSet()}<section><h3>対局のしやすさ</h3><label class="sw"><input type="checkbox" id="fcalm"${calm()?' checked':''}>落ち着きモード</label><p class="sub" style="margin-top:-6px">大きな悪手は1局に2回まで指し直せます。連敗すると相手を弱めます。</p><label class="sw"><input type="checkbox" id="fiki"${D.prof.set.iki===0?'':' checked'}${calm()?'':' disabled'}>ひと呼吸の確認</label><p class="sub" style="margin-top:-6px">失敗の直後や早指しが続いたときに、指す前に一度たずねます。1局に3回までで、3分・5分・1手10秒の対局では出しません。確認中は時計が止まります。</p>
 <label class="sw"><input type="checkbox" id="fgd"${s.guard?' checked':''}>大きな悪手を指したら、その場で知らせる</label>
 <label class="sw"><input type="checkbox" id="fev"${s.ev?' checked':''}>対局中に勝率を表示する</label>
 <label class="sw"><input type="checkbox" id="ffx"${s.fx===false?'':' checked'}>戦法・囲いができたらエフェクトを出す</label></section>
