@@ -1,5 +1,5 @@
 // 新しい駒組みを探す。自分は12手ぶん、相手も実戦の12手ぶん組んだ局面をエンジンで評価し、平均の勝率が高い配置を山登りで探す。node inv.js 種類 種 秒
-const W='/home/claude/shogi/web/',fs=require('fs');Object.assign(globalThis,require(W+'core.js'));const{makeEngine}=require(W+'eng.js');const kind=process.argv[2],SEC=+process.argv[4];let sd=+process.argv[3];const rnd=()=>(sd=(sd*1103515245+12345)&0x7fffffff)/0x7fffffff,pick=a=>a[rnd()*a.length|0];
+const W='/home/claude/shogi/web/',fs=require('fs');Object.assign(globalThis,require(W+'core.js'));const{makeEngine}=require(W+'eng.js');const kind=process.argv[2],SEC=+process.argv[4];let sd=+process.argv[3];const rnd=Math.random,pick=a=>a[rnd()*a.length|0];
 const S=(f,r)=>(f-1)*9+r-1,OPP=JSON.parse(fs.readFileSync('opp.json'))[kind=='furi'?'ibi':kind=='anti'?'furi':'ibi'],SEEN=JSON.parse(fs.readFileSync('seen.json'));
 const D={sr:{39:0,48:1,38:1,47:2,57:2,37:2,28:kind=='furi'?2:9,27:2,58:2,46:3,56:3,36:3},sl:{79:0,68:1,78:1,88:9,77:2,67:2,87:2,57:2,66:3,76:3,56:3},gl:{69:0,78:1,68:1,58:1,79:1,59:1,77:2,67:2,88:2},gr:{49:0,58:1,48:1,38:1,59:1,39:1,47:2,57:2,68:2,28:kind=='furi'?2:9},k:{59:0,68:1,48:1,58:1,69:1,49:1,78:2,38:2,79:2,39:2,28:kind=='furi'?3:9,88:9,29:9}};
 if(kind=='ibi')D.k={59:0,68:1,48:1,58:1,69:1,49:1,78:2,38:2,79:2,39:2};
