@@ -259,3 +259,4 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100
 
 .gfr{margin:6px 0 2px;display:flex;align-items:center;justify-content:center;gap:10px}.gfr span{font-size:12.5px}
 /* ガチャの結果。解説グラフの .gr と名前が重なるので、ここで決め直す */#ga{align-content:safe center}#ga .gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;height:auto;touch-action:pan-y;cursor:default}#ga .gin>.btn{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:2;min-width:180px}
+#ga .gnx .sk,.gnx .sk{color:#fff;background:linear-gradient(#6a4bb8,#43288a);border:1.5px solid #cdb8ff;box-shadow:0 4px 0 #1c0f44,inset 0 1.5px 0 #ffffff50;text-shadow:0 1px 2px #1a0b38;font-weight:900}
