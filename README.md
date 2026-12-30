@@ -2,7 +2,7 @@
 
 AIと指して、終わったら一緒に振り返る将棋アプリです。ログインなしで遊べます。
 
-https://hide100111010-spec.github.io/hyakka-kitan/
+https://hyakkakitan.github.io/
 
 ## ライセンス
 
