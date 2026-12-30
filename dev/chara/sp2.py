@@ -49,3 +49,14 @@ S2={
 'm_09':ha(['#4a3a7c','#1a1238'],'tsuki','#fff','#fff4d8','#f0c850','#c88a2a','#ffffff'),
 'm_10':ki(['#a8281c','#4a0c10'],'momiji','#ffc04a','#ffe9b0','#2a4a3a','#ffd040'),
 'm_11':ki(['#fff0c8','#e8b048'],'kiku','#ffffff','#7a1f3a','#5a2a5a','#ffffff',f1='#ffffff',f2='#f0a020',lf='#4a7a4a')}
+S2.update({
+'x_tenshi':ge('g_kishi',BASE='#fff8ec',PLATE='#ffffff',GOLD='#f2c24a',OBI='#8ac8f0',LIN='#8ac8f0',GLOW='#8ae8ff',HAO='#ffffff'),
+'t_tenshi':ge('g_madou',{0:('hoshi',['#ffffff','#fff0d0'],'#f0c050',{})},BASE='#fff6e4',HAO='#ffffff',LIN='#ffd27a',OBI='#6ab8f0',ERI='#e8b84a',GLOW='#7ae0ff',GOLD='#f6cc4a'),
+'t_koakuma':ge('g_stage',BASE='#f8e4f0',OBI='#3a1030',TIE='#ff3a8a',ERI='#3a1030',GLOW='#ff7ac0',GOLD='#e8a0c8'),
+'x_koakuma':ki(['#6a0a3a','#14040e'],'kiku','#ffb0d8','#ff5aa0','#1a0a18','#ff9ad0',f1='#ff4a8a',f2='#ffd0e4',lf='#3a1a4a'),
+'t_usagi':ki(['#ffdcea','#ff9cc2'],'sakura','#ffffff','#fffafc','#c83a6a','#ffe070',f1='#ffffff'),
+'x_usagi':ha(['#3a3a80','#12103a'],'tsuki','#ffffff','#fff0f6','#ffb4d2','#e86a9a','#ffffff'),
+'t_ryu':ha(['#1a5ab0','#081c50'],'uroko','#8af0ff50','#f0fbff','#e8c050','#0c2a5c','#ffe070'),
+'x_ryu':ar('#1c62b0','#c8f6ff','#0a1a34','#e8f6ff'),
+'t_karasu':ni('#24202e','#6a3ae0','#4a4460','#5a2ad0','#3a2a6a'),
+'x_karasu':ha(['#4a2a90','#0c0818'],'inazuma','#d8b8ff','#e8dcff','#c8a040','#8a1a3a','#ffe9a0',f1='#a87aff')})
