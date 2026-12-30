@@ -1,13 +1,13 @@
 {
- "job": "ex-BC",
- "at": "2026-12-30T04:58:21.902Z",
+ "job": "ex-DG",
+ "at": "2026-12-30T05:01:10.994Z",
  "asked": 8,
  "log": [
   {
-   "id": "B-joy",
-   "ok": 1894190,
+   "id": "D-joy",
+   "ok": 1970192,
    "usage": {
-    "total_tokens": 3525,
+    "total_tokens": 3323,
     "total_input_tokens": 1197,
     "input_tokens_by_modality": [
      {
@@ -20,7 +20,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2035,
+    "total_output_tokens": 2054,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -28,15 +28,15 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 293,
+    "total_thought_tokens": 72,
     "initial_input_tokens": 1197
    }
   },
   {
-   "id": "B-think",
-   "ok": 1886149,
+   "id": "D-think",
+   "ok": 1966255,
    "usage": {
-    "total_tokens": 4050,
+    "total_tokens": 3680,
     "total_input_tokens": 1201,
     "input_tokens_by_modality": [
      {
@@ -49,7 +49,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2075,
+    "total_output_tokens": 2123,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -57,15 +57,15 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 774,
+    "total_thought_tokens": 356,
     "initial_input_tokens": 1201
    }
   },
   {
-   "id": "B-shock",
-   "ok": 1885659,
+   "id": "D-shock",
+   "ok": 1890939,
    "usage": {
-    "total_tokens": 3314,
+    "total_tokens": 3265,
     "total_input_tokens": 1198,
     "input_tokens_by_modality": [
      {
@@ -78,7 +78,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2036,
+    "total_output_tokens": 1954,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -86,15 +86,15 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 80,
+    "total_thought_tokens": 113,
     "initial_input_tokens": 1198
    }
   },
   {
-   "id": "B-sad",
-   "ok": 1837370,
+   "id": "D-sad",
+   "ok": 1954545,
    "usage": {
-    "total_tokens": 3696,
+    "total_tokens": 3904,
     "total_input_tokens": 1205,
     "input_tokens_by_modality": [
      {
@@ -107,7 +107,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2063,
+    "total_output_tokens": 2014,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -115,15 +115,15 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 428,
+    "total_thought_tokens": 685,
     "initial_input_tokens": 1205
    }
   },
   {
-   "id": "C-joy",
-   "ok": 2380418,
+   "id": "G-joy",
+   "ok": 1605855,
    "usage": {
-    "total_tokens": 3172,
+    "total_tokens": 3343,
     "total_input_tokens": 1197,
     "input_tokens_by_modality": [
      {
@@ -136,7 +136,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 1880,
+    "total_output_tokens": 1991,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -144,28 +144,28 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 95,
+    "total_thought_tokens": 155,
     "initial_input_tokens": 1197
    }
   },
   {
-   "id": "C-think",
-   "ok": 2403877,
+   "id": "G-think",
+   "ok": 1668146,
    "usage": {
-    "total_tokens": 3357,
+    "total_tokens": 3416,
     "total_input_tokens": 1201,
     "input_tokens_by_modality": [
      {
-      "modality": "text",
-      "tokens": 81
-     },
-     {
       "modality": "image",
       "tokens": 1120
+     },
+     {
+      "modality": "text",
+      "tokens": 81
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2028,
+    "total_output_tokens": 1971,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -173,15 +173,15 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 128,
+    "total_thought_tokens": 244,
     "initial_input_tokens": 1201
    }
   },
   {
-   "id": "C-shock",
-   "ok": 2413787,
+   "id": "G-shock",
+   "ok": 1618624,
    "usage": {
-    "total_tokens": 3652,
+    "total_tokens": 3379,
     "total_input_tokens": 1198,
     "input_tokens_by_modality": [
      {
@@ -194,7 +194,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2063,
+    "total_output_tokens": 2026,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -202,15 +202,15 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 391,
+    "total_thought_tokens": 155,
     "initial_input_tokens": 1198
    }
   },
   {
-   "id": "C-sad",
-   "ok": 2403095,
+   "id": "G-sad",
+   "ok": 1596305,
    "usage": {
-    "total_tokens": 3887,
+    "total_tokens": 3334,
     "total_input_tokens": 1205,
     "input_tokens_by_modality": [
      {
@@ -223,7 +223,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2579,
+    "total_output_tokens": 1987,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -231,7 +231,7 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 103,
+    "total_thought_tokens": 142,
     "initial_input_tokens": 1205
    }
   }
