@@ -1,6 +1,6 @@
 // jobs/now.json の内容を Gemini に描いてもらい、out/ に置く。1回の上限は MAX 枚。すでにある絵は描かない
 import fs from 'node:fs';
-const MAX=10,J=JSON.parse(fs.readFileSync('jobs/now.json','utf8')),KEY=process.env.GEMINI_API_KEY,log=[];
+const MAX=12,J=JSON.parse(fs.readFileSync('jobs/now.json','utf8')),KEY=process.env.GEMINI_API_KEY,log=[];
 const clean=s=>String(s).split(KEY||'\0').join('***').slice(0,600);
 const mt=b=>b[0]==0x89?'image/png':b[0]==0xff?'image/jpeg':'image/webp';
 const find=o=>{let r=null;const go=x=>{if(!x||typeof x!='object')return;if(x.type=='image'&&typeof x.data=='string')r=x;for(const v of Object.values(x))go(v);};go(o.steps||o);return r;};
