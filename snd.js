@@ -9,7 +9,7 @@ const go=c=>{if(c&&c.state!='running'&&c.state!='closed')try{c.resume()?.catch?.
 SND.wake=()=>go(init());SND._c=()=>C;
 // 画面に戻ったあと、音の出口が壊れたままになることがある。次に画面へ触れたときに作り直し、曲は同じところから続ける
 let stale=0;const IOS=typeof navigator!='undefined'&&(/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1);
-const renew=()=>{const o=C;stale=0;C=null;try{o?.close()?.catch?.(()=>{});}catch(e){}const c=go(init());if(c&&st)st.t=c.currentTime+.25;return c;};
+const renew=()=>{const o=C;stale=0;if(st?.m&&MB&&!st.go){st.off=Math.max(0,o.currentTime-st.t0)%ML[st.k];st.go=1;}SR_=[];C=null;try{o?.close()?.catch?.(()=>{});}catch(e){}const c=go(init());if(c&&st){if(!st.m)st.t=c.currentTime+.25;else{BG_.gain.value=SND.vol.bgm*1.1;setTimeout(mtick,150);}}return c;};
 SND.touch=()=>{if(stale&&C)renew();else SND.wake();};
 const back=()=>{const c=C;if(!c||document.hidden)return;if(IOS)stale=1;go(c);const t=c.currentTime;setTimeout(()=>{if(C==c&&!document.hidden&&(c.state!='running'||c.currentTime<=t))stale=1;},700);};
 const env=(c,g,t,a,p,d)=>{g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(p,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);};
@@ -92,8 +92,17 @@ const bar=(c,S,sec,bi,t)=>{const e=60/S.bpm/2,M_=parse(S.mel[sec%2]),b=M_[bi],B=
  if(S.dr){INS.drum(c,t,S.dr);INS.drum(c,t+3*e,S.dr*.45);INS.drum(c,t+4*e,S.dr*.75);if(bi==3)for(const k of[6,6.5,7])INS.drum(c,t+k*e,S.dr*.4);}
  return 8*e;};
 const tick=()=>{const c=C;if(!st||!c||c.state!='running')return;if(st.t<c.currentTime-.3)st.t=c.currentTime+.1;while(st.t<c.currentTime+1.4){const S=SONG[st.k];st.t+=bar(c,S,st.sec,st.bi,st.t);if(++st.bi==4){st.bi=0;st.sec++;if(st.sec%4==0){st.pass++;st.t+=60/S.bpm;}}}};
-SND.play=(k=SND.song)=>{const c=SND.wake();if(!c)return;SND.song=k;if(tm)clearInterval(tm);BG_.gain.cancelScheduledValues(c.currentTime);BG_.gain.setValueAtTime(0,c.currentTime);BG_.gain.linearRampToValueAtTime(SND.vol.bgm*1.1,c.currentTime+1.6);st={k,sec:0,bi:0,t:c.currentTime+.25,pass:0};tick();tm=setInterval(tick,350);if(c.state!='running')setTimeout(tick,120);};
-SND.stop=()=>{if(tm)clearInterval(tm);tm=null;st=null;if(C&&BG_){BG_.gain.cancelScheduledValues(C.currentTime);BG_.gain.setTargetAtTime(0,C.currentTime,.25);}};SND.playing=()=>!!st;
+// 曲は録音したファイル（m-*.json）を流す。読み込めないときだけ、その場の合成音で代わりに鳴らす
+const MF=["engawa", "asagiri", "seseragi", "tsukiyo", "matsuri", "yuki", "kessen", "hoshi", "harukaze", "tabidachi", "hanafubuki", "ame", "yozakura", "ryunoma"],ML=[88.4211, 104.0, 110.7692, 76.3636, 91.4286, 99.0476, 87.2727, 84.0, 102.8571, 117.551, 83.4783, 84.0, 90.0, 76.3636];let MB=null,SR_=[];
+const mkill=(d=0)=>{for(const x of SR_)try{x.stop(C.currentTime+d);}catch(e){}SR_=[];};
+const msrc=(t,off=0)=>{const s=C.createBufferSource(),g=C.createGain();s.buffer=MB.b;g.gain.value=1.5;s.connect(g);g.connect(BG_);s.start(t,off);SR_.push(s);s.onended=()=>{SR_=SR_.filter(x=>x!=s);};};
+// 終わりの余韻に、次の周の頭を重ねてつなぐ
+const mrun=off=>{const t=C.currentTime+.08;msrc(t,off);st.nx=t+ML[st.k]-off;st.t0=t-off;};
+const mtick=()=>{if(!st?.m||!C||C.state!='running'||!MB||MB.k!=st.k)return;if(st.go){st.go=0;mrun(st.off||0);st.off=0;}else if(st.nx<C.currentTime-.5)mrun(0);else if(st.nx-C.currentTime<1.5){msrc(st.nx);st.t0=st.nx;st.nx+=ML[st.k];}};
+const dec=(c,a)=>new Promise((ok,no)=>{const p=c.decodeAudioData(a,ok,no);p?.then?.(ok,no);});
+SND.play=(k=SND.song)=>{const c=SND.wake();if(!c)return;SND.song=k;if(tm)clearInterval(tm);mkill();BG_.gain.cancelScheduledValues(c.currentTime);BG_.gain.setValueAtTime(0,c.currentTime);const up=()=>{const n=C.currentTime;BG_.gain.cancelScheduledValues(n);BG_.gain.setValueAtTime(0,n);BG_.gain.linearRampToValueAtTime(SND.vol.bgm*1.1,n+1.2);},me=st={k,m:1,go:1};tm=setInterval(mtick,300);
+ if(MB?.k==k){up();mtick();return;}MB=null;(async()=>{try{const r=await fetch(`m-${MF[k]}.json`);if(!r.ok)throw 0;const x=atob(await r.json()),a=new Uint8Array(x.length);for(let i=0;i<x.length;i++)a[i]=x.charCodeAt(i);const b=await dec(C,a.buffer);if(st!==me)return;MB={k,b};up();mtick();}catch(e){if(st!==me)return;if(!SONG[k]){SND.stop();return;}clearInterval(tm);st={k,sec:0,bi:0,t:C.currentTime+.25,pass:0};up();tick();tm=setInterval(tick,350);}})();};
+SND.stop=()=>{if(tm)clearInterval(tm);tm=null;st=null;if(C&&BG_){BG_.gain.cancelScheduledValues(C.currentTime);BG_.gain.setTargetAtTime(0,C.currentTime,.25);mkill(1);}};SND._m=()=>({st,n:SR_.length,k:MB?.k});SND.playing=()=>!!st;
 // 検査用: 曲や駒音をファイルのように書き出す
 SND._p=(m,sr=44100)=>{const b=pluck({sampleRate:sr,createBuffer:(a,n)=>{const x=new Float32Array(n);return{getChannelData:()=>x,x};}},hz(m));return Array.from(b.getChannelData(0));};
 SND._r=async(k,sec,se)=>{const c=new OfflineAudioContext(2,44100*sec,44100),o=[C,M,SG,BG_,RV,st];build(c);if(se!=null){for(let i=0;i<4;i++)KO[se](c,.1+i*.5,i%2?.82:1,1,SG);}else{let t=.1,s=0,b=0;st={pass:0};while(t<sec){t+=bar(c,SONG[k],s,b,t);if(++b==4){b=0;s++;}}}const r=await c.startRendering();[C,M,SG,BG_,RV,st]=o;return[...Array(2)].map((_,i)=>Array.from(r.getChannelData(i)));};

@@ -238,7 +238,7 @@ i.pc.pi{display:block;width:100%;height:100%;background:var(--ks) 0 0/800% 400% 
 .hm.vs .sd button{height:38px;padding-bottom:3px}.hm.vs .sd{gap:4px;top:6px}.hm.vs .sd .ic{width:23px;height:23px}[data-a=ksd] small{display:block;font-size:12px;font-weight:500}
 .cs[hidden]{display:none}.rnd{margin:0 0 8px;font-size:13px;line-height:1.55;color:var(--sub)}.rnd b{color:var(--ink);margin-right:8px}
 .ttn{font-size:22px;font-weight:800;margin:4px 0 8px}.les.ttb{border-left:4px solid var(--bad)}.les.ttg{border-left:4px solid var(--good)}
-.xch .cb,#rb.xrb .xch .cb{border-color:#c0453a;color:light-dark(#a3271c,#ff9b8f)}.xt.xb0{background:#b3392f;color:#fff}.xst .btn{min-width:0;overflow-wrap:anywhere}
+.xch .cb,#rb.xrb .xch .cb{border-color:#8a8290;border-style:dashed}.xch .cr,#rb.xrb .xch .cr{border:3px solid #e0202e}.xch .cr small{color:light-dark(#b0121f,#ff8f96);font-weight:700}.xr.rd{outline:3px solid #e0202e;outline-offset:-3px;border-radius:12px}.xt.xr{background:#d31c2a;display:inline;border:0;min-height:0}.xt.xb0{background:#6b6470;color:#fff}.xst .btn{min-width:0;overflow-wrap:anywhere}
 
 /* ホーム: 対局の種類 */
 .hmn{display:grid!important;gap:10px;padding:14px 12px!important}.hme{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--line);border-radius:15px;background:linear-gradient(var(--bs1),var(--bs2));box-shadow:0 3px 0 var(--bsh);color:var(--ink);font:inherit;padding:9px 14px 9px 11px;min-height:66px}.hme .ic{width:46px;height:46px}.hme b{display:block;font-size:17.5px;line-height:1.35}.hme small{font-size:13px;line-height:1.45;color:var(--sub);display:block}.hme>i:last-child{font-style:normal;font-size:24px;color:var(--sub)}.hme.p{background:linear-gradient(#8a45cf,#4b1d92);color:#fff;border-color:var(--gold);box-shadow:0 4px 0 #2a0f58}.hme.p small,.hme.p>i:last-child{color:#eadcff}.hme:active{transform:translateY(2px)}
@@ -256,3 +256,5 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100
 .gdt details+details{border-top:1px solid var(--line)}.gdt summary{min-height:44px;display:flex;align-items:center;font-weight:800}.hbb.hb2{left:92px!important}#pan>.zq{background:var(--bg);border:1.5px solid var(--rim);border-radius:14px;padding:10px 12px}
 .mdm{list-style:none;margin:6px 0;padding:0}.mdm li{padding:4px 0 4px 12px;border-left:3px solid var(--line);color:var(--sub);line-height:1.5}.mdm li.on{border-color:var(--bad);color:var(--ink);font-weight:700}
 .mdn{font-size:18px;font-weight:800;min-height:56px;margin:4px 0;color:var(--ink)}.pips i{display:grid!important;place-items:center;text-align:center;padding:0!important}
+
+.gfr{margin:6px 0 2px;display:flex;align-items:center;justify-content:center;gap:10px}.gfr span{font-size:12.5px}
