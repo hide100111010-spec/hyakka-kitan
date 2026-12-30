@@ -1086,7 +1086,7 @@ const tlN=id=>TLS.find(x=>x[0]==id)?.[1]||'';
 // ---- 見た目
 const CHL={a:{h:'a',b:'taikyoku'},s:{h:'s',b:'yukidera'},c:{h:'c',b:'yozakura'},m:{h:'m',b:'shoko'}};
 const full=l=>{const o={...l};if(o.c=='aw'&&/^x[mf]$/.test(o.h))o.im=o.h+'-aw';if(!o.im)delete o.im;return o;};
-const lookOf=k=>{const G=GZ();if(k=='me')return full(G.me);if(k.startsWith('ds:')&&IT.ds[k.slice(3)])return dsL(k.slice(3));return full(CHL[k]||CHL.a);};
+const lookOf=k=>{const G=GZ();if(k=='me')return full(G.me);if(k=='ds:kagami')return{...dsL('kagami'),im:G.me.h=='xf'?'xf-aw':'xm-aw'};if(k.startsWith('ds:')&&IT.ds[k.slice(3)])return dsL(k.slice(3));return full(CHL[k]||CHL.a);};
 const dsOf=id=>id&&IT.ds[id]||null,oppK=()=>{const id=opDs();return dsOf(id)?'ds:'+id:chr();};
 // ---- 盤と駒の着せ替え
 const TWO={1:'歩兵',2:'香車',3:'桂馬',4:'銀将',5:'角行',6:'飛車',7:'金将',8:'玉将',9:'と金',10:'成香',11:'成桂',12:'成銀',13:'龍馬',14:'龍王'},ABC={1:'P',2:'L',3:'N',4:'S',5:'B',6:'R',7:'G',8:'K',9:'+P',10:'+L',11:'+N',12:'+S',13:'+B',14:'+R'};
@@ -1202,7 +1202,7 @@ function drawTw(){if(S.tws)return drawTwS();const w=twG(),G=GZ(),cur=twF(w.f),to
  pan(`<section class="twh"><button type="button" class="hbb" data-a="hs" data-x="">‹ 対局の種類へ</button><h2>百花の塔</h2><div class="twc"><span><small>いまの階</small><b>${twPl(w.f)}</b></span><span><small>★</small><b>${n}</b></span><span><small>塔の印</small><b>${INN(G.ts||0)}</b></span><span><small>覚醒の玉</small><b>${OBI(G.tm||0)}</b></span></div><button type="button" class="twx" data-a="tws" data-x="1"><span class="twf">${['ayane','ryu','tatsuomi'].map(k=>pic(full(IT.ds[k].d.l),2,220)).join('')}</span><span><b>塔の交換所</b><small>ここだけの弟子・オーラ・背景</small></span><i aria-hidden="true">›</i></button></section><section class="twn">${live(lookOf('ds:'+cur.id),11,'nb sm')}<div><small>${twPl(w.f)}${cur.boss?'　主':''}</small><b>${IT.ds[cur.id].n}</b><p>${rank(cur.lv)}　${cur.z?'あなたは'+(cur.me?'後手':'先手'):''}</p><p class="tq">★ ${cur.t}</p>${cur.z?btn('zj','手順を見る','lk2',cur.z):''}</div>${btn('twgo',`${twPl(w.f)}に挑む<small>突破で印${twI(cur)}・石${cur.boss?40:10}${cur.boss?'・玉2':''}　★で印5・玉1</small>`,'p wide go',w.f)}</section><div class="twl">${h}</div>${lo>1?btn('twd','下の階を見る','wide',Math.max(1,lo-10)):''}`);fillPic();}
 ACT.tw=()=>{if(D.cur){toast('対局中です。先に今の対局を終えてください');return;}S.res=S.fin=S.kw=null;S.pm='tw';S.tws=0;S.twl=null;S.view='play';enter();draw();scrollTo(0,0);fillPic();};
 ACT.twd=f=>{S.twl=+f;const y=scrollY;draw();scrollTo(0,y);};
-ACT.twgo=f=>{if(!zk.L.length||!gzOk){toast('読み込んでいます。少し待ってください');return;}const t=twF(+f);if(t.id=='kagami'){const c=myStyle()?.near?.[0]?.[0]||'c';IT.ds.kagami.d.p=c;REP.kagami=REP[c];IT.ds.kagami.d.l.im=GZ().me.h=='xf'?'xf-aw':'kagami';}stGo(t.id,t.lv,{tw:t.f,...(t.me!=null?{me:t.me}:{})});};
+ACT.twgo=f=>{if(!zk.L.length||!gzOk){toast('読み込んでいます。少し待ってください');return;}const t=twF(+f);if(t.id=='kagami'){const c=myStyle()?.near?.[0]?.[0]||'c';IT.ds.kagami.d.p=c;REP.kagami=REP[c];}stGo(t.id,t.lv,{tw:t.f,...(t.me!=null?{me:t.me}:{})});};
 function twEnd(g){const w=twG(),G=GZ(),t=twF(g.tw),win=g.res>0,o=[];if(!win)return`${twPl(t.f)}は突破ならず。何度でも挑めます。`;if(t.f==w.f){w.f++;setTimeout(meAw,1800);G.ts=(G.ts||0)+twI(t);give(t.boss?40:10,twPl(t.f)+'を突破');if(t.boss){G.tm=(G.tm||0)+2;o.push('覚醒の玉を2個もらいました。');}o.unshift(`${twPl(t.f)}を突破！ 塔の印を${twI(t)}個もらいました。`);}if(!w.st[t.f]){if(twOk(t,g)){w.st[t.f]=1;G.tm=(G.tm||0)+1;G.ts+=5;o.push(`★「${t.t}」を達成！ 印5個と覚醒の玉をもらいました。`);}else o.push(`★「${t.t}」は、まだです。`);}return o.join('');}
 // 塔の交換所
 const twL=()=>['ds','wng','bg','fx'].map(k=>[k,Object.values(IT[k]).filter(e=>e.tw).sort((a,b)=>a.tw-b.tw)]);
