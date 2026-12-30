@@ -52,6 +52,17 @@ const flipM=m=>{const t=80-TO(m),f=FR(m);return t|(f<81?80-f:f)<<7|(m&1<<14);};
 function bookMoves(k,ai,mv,lg){const cnt={},own={};for(let i=ai;i<mv.length;i+=2)own[mv[i]]=(own[mv[i]]||0)+1;return BOOKS[k].map(u=>ai?flipM(unusi(u)):unusi(u)).filter(m=>{cnt[m]=(cnt[m]||0)+1;return lg.has(m)&&(own[m]||0)<cnt[m];});}
 // 人ごとの得意戦法。i:相手が居飛車のとき f:相手が振り飛車のとき（数字は選ばれやすさ） st:こだわりの強さ（1なら同じ戦法を続けてもかまわない）
 const REP={
+ akari:{i:{shiken:3,yagura:3,kakugawari:2},f:{bou:3,hidari:2},st:.3},
+ youta:{i:{bou:3,naka:3,genbou:2},f:{bou:3,ishida:2},st:.3},
+ komari:{i:{shiken:3,mukai:2,sanken:2},f:{mukai:3,sanken:2},st:.2},
+ mao:{i:{sanken:3,ishida:2,yonsan:1},f:{sanken:2,mukai:2},st:.3},
+ homura:{i:{haya:3,koshi:3,bou:2},f:{migi:3,haya:2},st:.3},
+ nagisa:{i:{gokigen:4,ishida:3,kakko:1},f:{ishida:3,mukai:2},st:.3},
+ erika:{i:{yagura:3,aigakari:3,gangi:2},f:{hidari:3,ibiana:2},st:.3},
+ shion:{i:{kakugawari:4,aigakari:3,koshi:1},f:{elmo:3,ibiana:3},st:.3},
+ tokin:{i:{shiken:2,gangi:2,bou:1,naka:1},f:{bou:2,sanken:2},st:.1},
+ ayane:{i:{kakugawari:3,yagura:3,gangi:2},f:{ibiana:4,hidari:2},st:.4},
+ tatsuomi:{i:{aigakari:4,kakugawari:3,gokigen:2},f:{migi:3,elmo:3},st:.4},
  a:{i:{shiken:5,fujii:2,sanken:2,mukai:1,kakko:1,yonsan:1,shikenana:1},f:{mukai:3,sanken:3,shiken:1},st:.2},
  s:{i:{haya:3,koshi:3,kakugawari:3,migi:2,bou:2,sode:1},f:{migi:4,bou:3,elmo:3,haya:2,hena:3},st:.2},
  c:{i:{yagura:4,kakugawari:3,aigakari:2,gangi:2,san7:2,sugar:2},f:{ibiana:5,hidari:3},st:.2},
