@@ -1,335 +1,210 @@
 {
- "job": "kakusei-koe3",
- "asked": 27,
+ "job": "ichimaie",
+ "at": "2026-12-30T11:17:08.169Z",
+ "asked": 7,
  "log": [
   {
-   "id": "akari-k",
-   "skip": 1
-  },
-  {
-   "id": "aoi2-k",
-   "skip": 1
-  },
-  {
-   "id": "c-k",
-   "skip": 1
-  },
-  {
-   "id": "chitose-k",
-   "skip": 1
-  },
-  {
-   "id": "erika-k",
-   "skip": 1
-  },
-  {
-   "id": "genbu-k",
-   "skip": 1
-  },
-  {
-   "id": "ginga-k",
-   "skip": 1
-  },
-  {
-   "id": "goro2-k",
-   "skip": 1
-  },
-  {
-   "id": "hinata2-k",
-   "skip": 1
-  },
-  {
-   "id": "homura-k",
-   "skip": 1
-  },
-  {
-   "id": "ibuki-k",
-   "skip": 1
-  },
-  {
-   "id": "karasu-k",
-   "skip": 1
-  },
-  {
-   "id": "kitsune-k",
-   "ok": 551600,
-   "mime": "audio/wav",
+   "id": "cg-mon",
+   "ok": 2603903,
    "usage": {
-    "total_tokens": 324,
-    "total_input_tokens": 40,
+    "total_tokens": 7299,
+    "total_input_tokens": 2592,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 40
+      "tokens": 352
+     },
+     {
+      "modality": "image",
+      "tokens": 2240
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 284,
+    "total_output_tokens": 3133,
     "output_tokens_by_modality": [
      {
-      "modality": "audio",
-      "tokens": 284
+      "modality": "image",
+      "tokens": 1680
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 0,
-    "initial_input_tokens": 40
+    "total_thought_tokens": 1574,
+    "initial_input_tokens": 2592
    }
   },
   {
-   "id": "koakuma-k",
-   "ok": 557840,
-   "mime": "audio/wav",
+   "id": "cg-matsuri",
+   "ok": 2964852,
    "usage": {
-    "total_tokens": 328,
-    "total_input_tokens": 41,
+    "total_tokens": 6456,
+    "total_input_tokens": 2580,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 41
+      "tokens": 340
+     },
+     {
+      "modality": "image",
+      "tokens": 2240
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 287,
+    "total_output_tokens": 2457,
     "output_tokens_by_modality": [
      {
-      "modality": "audio",
-      "tokens": 287
+      "modality": "image",
+      "tokens": 1680
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 0,
-    "initial_input_tokens": 41
+    "total_thought_tokens": 1419,
+    "initial_input_tokens": 2580
    }
   },
   {
-   "id": "kurenai-k",
-   "ok": 390800,
-   "mime": "audio/wav",
+   "id": "cg-tobira",
+   "ok": 2138482,
    "usage": {
-    "total_tokens": 234,
-    "total_input_tokens": 34,
+    "total_tokens": 5145,
+    "total_input_tokens": 1478,
     "input_tokens_by_modality": [
      {
+      "modality": "image",
+      "tokens": 1120
+     },
+     {
       "modality": "text",
-      "tokens": 34
+      "tokens": 358
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 200,
+    "total_output_tokens": 3043,
     "output_tokens_by_modality": [
      {
-      "modality": "audio",
-      "tokens": 200
+      "modality": "image",
+      "tokens": 1680
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 0,
-    "initial_input_tokens": 34
+    "total_thought_tokens": 624,
+    "initial_input_tokens": 1478
    }
   },
   {
-   "id": "m-k",
-   "note": "次のモデル gemini-3.8-flash-tts"
-  },
-  {
-   "id": "m-k",
-   "ok": 424880,
-   "mime": "audio/wav",
+   "id": "cg-tsugi",
+   "ok": 2808052,
    "usage": {
-    "total_tokens": 251,
-    "total_input_tokens": 33,
+    "total_tokens": 4730,
+    "total_input_tokens": 1443,
     "input_tokens_by_modality": [
      {
+      "modality": "image",
+      "tokens": 1120
+     },
+     {
       "modality": "text",
-      "tokens": 33
+      "tokens": 323
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 218,
+    "total_output_tokens": 2420,
     "output_tokens_by_modality": [
      {
-      "modality": "audio",
-      "tokens": 218
+      "modality": "image",
+      "tokens": 1680
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 0,
-    "initial_input_tokens": 33
+    "total_thought_tokens": 867,
+    "initial_input_tokens": 1443
    }
   },
   {
-   "id": "mao-k",
-   "ok": 503600,
-   "mime": "audio/wav",
+   "id": "cg-yoru",
+   "ok": 2446933,
    "usage": {
-    "total_tokens": 288,
-    "total_input_tokens": 29,
+    "total_tokens": 7694,
+    "total_input_tokens": 2626,
     "input_tokens_by_modality": [
      {
+      "modality": "image",
+      "tokens": 2240
+     },
+     {
       "modality": "text",
-      "tokens": 29
+      "tokens": 386
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 259,
+    "total_output_tokens": 3267,
     "output_tokens_by_modality": [
      {
-      "modality": "audio",
-      "tokens": 259
+      "modality": "image",
+      "tokens": 1680
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 0,
-    "initial_input_tokens": 29
+    "total_thought_tokens": 1801,
+    "initial_input_tokens": 2626
    }
   },
   {
-   "id": "mei-k",
-   "status": 429,
-   "err": "1日の上限"
-  },
-  {
-   "id": "nagisa-k",
-   "status": 429,
-   "err": "1日の上限"
-  },
-  {
-   "id": "nene-k",
-   "status": 429,
-   "err": "1日の上限"
-  },
-  {
-   "id": "ouka-k",
-   "status": 429,
-   "err": "1日の上限"
-  },
-  {
-   "id": "raijin-k",
-   "status": 429,
-   "err": "1日の上限"
-  },
-  {
-   "id": "ren-k",
-   "status": 429,
-   "err": "1日の上限"
-  },
-  {
-   "id": "ritsu-k",
-   "status": 429,
-   "err": "1日の上限"
-  },
-  {
-   "id": "ryu-k",
-   "status": 429,
-   "err": "1日の上限"
-  },
-  {
-   "id": "s-k",
-   "status": 429,
-   "err": "1日の上限"
-  },
-  {
-   "id": "shion-k",
-   "ok": 499760,
-   "mime": "audio/wav",
+   "id": "cg-saikai",
+   "ok": 2585693,
    "usage": {
-    "total_tokens": 289,
-    "total_input_tokens": 32,
+    "total_tokens": 6931,
+    "total_input_tokens": 2583,
     "input_tokens_by_modality": [
      {
+      "modality": "image",
+      "tokens": 2240
+     },
+     {
       "modality": "text",
-      "tokens": 32
+      "tokens": 343
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 257,
+    "total_output_tokens": 2479,
     "output_tokens_by_modality": [
      {
-      "modality": "audio",
-      "tokens": 257
+      "modality": "image",
+      "tokens": 1680
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 0,
-    "initial_input_tokens": 32
+    "total_thought_tokens": 1869,
+    "initial_input_tokens": 2583
    }
   },
   {
-   "id": "taiga2-k",
-   "ok": 354800,
-   "mime": "audio/wav",
+   "id": "cg-sakura",
+   "ok": 3262662,
    "usage": {
-    "total_tokens": 213,
-    "total_input_tokens": 32,
+    "total_tokens": 8079,
+    "total_input_tokens": 3700,
     "input_tokens_by_modality": [
      {
+      "modality": "image",
+      "tokens": 3360
+     },
+     {
       "modality": "text",
-      "tokens": 32
+      "tokens": 340
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 181,
+    "total_output_tokens": 2361,
     "output_tokens_by_modality": [
      {
-      "modality": "audio",
-      "tokens": 181
+      "modality": "image",
+      "tokens": 1680
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 0,
-    "initial_input_tokens": 32
+    "total_thought_tokens": 2018,
+    "initial_input_tokens": 3700
    }
-  },
-  {
-   "id": "tatsuomi-k",
-   "status": 429,
-   "err": "1日の上限"
-  },
-  {
-   "id": "tenshi-k",
-   "status": 429,
-   "err": "1日の上限"
-  },
-  {
-   "id": "tokin-k",
-   "status": 429,
-   "err": "1日の上限"
-  },
-  {
-   "id": "usagi-k",
-   "status": 429,
-   "err": "1日の上限"
-  },
-  {
-   "id": "youta-k",
-   "status": 429,
-   "err": "1日の上限"
-  },
-  {
-   "id": "a-k",
-   "status": 429,
-   "err": "1日の上限"
-  },
-  {
-   "id": "mirai-k",
-   "status": 429,
-   "err": "1日の上限"
-  },
-  {
-   "id": "kohaku-k",
-   "status": 429,
-   "err": "1日の上限"
-  },
-  {
-   "id": "komari-k",
-   "status": 429,
-   "err": "1日の上限"
-  },
-  {
-   "id": "ayane-k",
-   "status": 429,
-   "err": "1日の上限"
   }
  ]
 }
