@@ -1,0 +1,23 @@
+name: draw
+on:
+  push:
+    branches: [art]
+    paths: ['jobs/**']
+permissions:
+  contents: write
+concurrency: draw
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tool/draw.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - run: |
+          git config user.name art-bot
+          git config user.email art-bot@users.noreply.github.com
+          git add out && git commit -m "絵を追加" && git push || true
