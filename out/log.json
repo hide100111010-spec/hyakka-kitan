@@ -1,14 +1,14 @@
 {
- "job": "kami-4",
- "at": "2026-12-30T05:26:15.084Z",
+ "job": "title-ban",
+ "at": "2026-12-30T05:28:53.802Z",
  "asked": 4,
  "log": [
   {
-   "id": "ouka-norm",
-   "ok": 2200707,
+   "id": "ouka-aw2",
+   "ok": 3036876,
    "usage": {
-    "total_tokens": 5985,
-    "total_input_tokens": 1479,
+    "total_tokens": 5339,
+    "total_input_tokens": 1561,
     "input_tokens_by_modality": [
      {
       "modality": "image",
@@ -16,11 +16,11 @@
      },
      {
       "modality": "text",
-      "tokens": 359
+      "tokens": 441
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2949,
+    "total_output_tokens": 3114,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -28,28 +28,28 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1557,
-    "initial_input_tokens": 1479
+    "total_thought_tokens": 664,
+    "initial_input_tokens": 1561
    }
   },
   {
-   "id": "ouka-aw",
-   "ok": 3057716,
+   "id": "title",
+   "ok": 2428383,
    "usage": {
-    "total_tokens": 6293,
-    "total_input_tokens": 1540,
+    "total_tokens": 5182,
+    "total_input_tokens": 1401,
     "input_tokens_by_modality": [
-     {
-      "modality": "text",
-      "tokens": 420
-     },
      {
       "modality": "image",
       "tokens": 1120
+     },
+     {
+      "modality": "text",
+      "tokens": 281
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 3171,
+    "total_output_tokens": 2625,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -57,28 +57,24 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1582,
-    "initial_input_tokens": 1540
+    "total_thought_tokens": 1156,
+    "initial_input_tokens": 1401
    }
   },
   {
-   "id": "C-aw",
-   "ok": 3080201,
+   "id": "ban-kaya",
+   "ok": 3346214,
    "usage": {
-    "total_tokens": 5719,
-    "total_input_tokens": 1553,
+    "total_tokens": 3135,
+    "total_input_tokens": 142,
     "input_tokens_by_modality": [
      {
-      "modality": "image",
-      "tokens": 1120
-     },
-     {
       "modality": "text",
-      "tokens": 433
+      "tokens": 142
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 3547,
+    "total_output_tokens": 2218,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -86,28 +82,24 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 619,
-    "initial_input_tokens": 1553
+    "total_thought_tokens": 775,
+    "initial_input_tokens": 142
    }
   },
   {
-   "id": "A-aw",
-   "ok": 2808030,
+   "id": "koma-4",
+   "ok": 2157882,
    "usage": {
-    "total_tokens": 6075,
-    "total_input_tokens": 1536,
+    "total_tokens": 4054,
+    "total_input_tokens": 232,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 416
-     },
-     {
-      "modality": "image",
-      "tokens": 1120
+      "tokens": 232
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 3264,
+    "total_output_tokens": 2573,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -115,8 +107,8 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1275,
-    "initial_input_tokens": 1536
+    "total_thought_tokens": 1249,
+    "initial_input_tokens": 232
    }
   }
  ]
