@@ -1,26 +1,26 @@
 {
- "job": "bob",
- "at": "2026-12-30T08:47:51.181Z",
- "asked": 1,
+ "job": "hyoujou2",
+ "at": "2026-12-30T09:35:35.208Z",
+ "asked": 8,
  "log": [
   {
-   "id": "you-f-bob5",
-   "ok": 2944304,
+   "id": "hx-f-long",
+   "ok": 2326888,
    "usage": {
-    "total_tokens": 8535,
-    "total_input_tokens": 4776,
+    "total_tokens": 4322,
+    "total_input_tokens": 1319,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 296
+      "tokens": 199
      },
      {
       "modality": "image",
-      "tokens": 4480
+      "tokens": 1120
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 3759,
+    "total_output_tokens": 2572,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -28,8 +28,211 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 0,
-    "initial_input_tokens": 4776
+    "total_thought_tokens": 431,
+    "initial_input_tokens": 1319
+   }
+  },
+  {
+   "id": "hx-f-wave",
+   "ok": 2410101,
+   "usage": {
+    "total_tokens": 4463,
+    "total_input_tokens": 1319,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 199
+     },
+     {
+      "modality": "image",
+      "tokens": 1120
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2220,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 924,
+    "initial_input_tokens": 1319
+   }
+  },
+  {
+   "id": "hx-f-twin",
+   "ok": 2402093,
+   "usage": {
+    "total_tokens": 3920,
+    "total_input_tokens": 1319,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 199
+     },
+     {
+      "modality": "image",
+      "tokens": 1120
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2209,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 392,
+    "initial_input_tokens": 1319
+   }
+  },
+  {
+   "id": "hx-f-bob",
+   "ok": 2389546,
+   "usage": {
+    "total_tokens": 4176,
+    "total_input_tokens": 1319,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 199
+     },
+     {
+      "modality": "image",
+      "tokens": 1120
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2286,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 571,
+    "initial_input_tokens": 1319
+   }
+  },
+  {
+   "id": "hx-m-wolf",
+   "ok": 2109023,
+   "usage": {
+    "total_tokens": 4161,
+    "total_input_tokens": 1319,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 199
+     },
+     {
+      "modality": "image",
+      "tokens": 1120
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2104,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 738,
+    "initial_input_tokens": 1319
+   }
+  },
+  {
+   "id": "hx-m-part",
+   "ok": 2307589,
+   "usage": {
+    "total_tokens": 4467,
+    "total_input_tokens": 1319,
+    "input_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1120
+     },
+     {
+      "modality": "text",
+      "tokens": 199
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2164,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 984,
+    "initial_input_tokens": 1319
+   }
+  },
+  {
+   "id": "hx-m-tail",
+   "ok": 2337528,
+   "usage": {
+    "total_tokens": 3746,
+    "total_input_tokens": 1319,
+    "input_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1120
+     },
+     {
+      "modality": "text",
+      "tokens": 199
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2106,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 321,
+    "initial_input_tokens": 1319
+   }
+  },
+  {
+   "id": "hx-m-up",
+   "ok": 2140962,
+   "usage": {
+    "total_tokens": 4144,
+    "total_input_tokens": 1319,
+    "input_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1120
+     },
+     {
+      "modality": "text",
+      "tokens": 199
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2561,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 264,
+    "initial_input_tokens": 1319
    }
   }
  ]
