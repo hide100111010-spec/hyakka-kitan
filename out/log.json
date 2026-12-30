@@ -1,26 +1,26 @@
 {
- "job": "norm-7",
- "at": "2026-12-30T04:51:29.080Z",
- "asked": 7,
+ "job": "ex-BC",
+ "at": "2026-12-30T04:58:21.902Z",
+ "asked": 8,
  "log": [
   {
-   "id": "B-norm",
-   "ok": 1882504,
+   "id": "B-joy",
+   "ok": 1894190,
    "usage": {
-    "total_tokens": 5990,
-    "total_input_tokens": 2566,
+    "total_tokens": 3525,
+    "total_input_tokens": 1197,
     "input_tokens_by_modality": [
      {
       "modality": "image",
-      "tokens": 2240
+      "tokens": 1120
      },
      {
       "modality": "text",
-      "tokens": 326
+      "tokens": 77
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2354,
+    "total_output_tokens": 2035,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -28,28 +28,28 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1070,
-    "initial_input_tokens": 2566
+    "total_thought_tokens": 293,
+    "initial_input_tokens": 1197
    }
   },
   {
-   "id": "C-norm",
-   "ok": 2402182,
+   "id": "B-think",
+   "ok": 1886149,
    "usage": {
-    "total_tokens": 6598,
-    "total_input_tokens": 2549,
+    "total_tokens": 4050,
+    "total_input_tokens": 1201,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 309
+      "tokens": 81
      },
      {
       "modality": "image",
-      "tokens": 2240
+      "tokens": 1120
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2439,
+    "total_output_tokens": 2075,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -57,28 +57,28 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1610,
-    "initial_input_tokens": 2549
+    "total_thought_tokens": 774,
+    "initial_input_tokens": 1201
    }
   },
   {
-   "id": "D-norm",
-   "ok": 1948979,
+   "id": "B-shock",
+   "ok": 1885659,
    "usage": {
-    "total_tokens": 5840,
-    "total_input_tokens": 2536,
+    "total_tokens": 3314,
+    "total_input_tokens": 1198,
     "input_tokens_by_modality": [
      {
       "modality": "image",
-      "tokens": 2240
+      "tokens": 1120
      },
      {
       "modality": "text",
-      "tokens": 296
+      "tokens": 78
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2257,
+    "total_output_tokens": 2036,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -86,28 +86,28 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1047,
-    "initial_input_tokens": 2536
+    "total_thought_tokens": 80,
+    "initial_input_tokens": 1198
    }
   },
   {
-   "id": "G-norm",
-   "ok": 1646434,
+   "id": "B-sad",
+   "ok": 1837370,
    "usage": {
-    "total_tokens": 6682,
-    "total_input_tokens": 2529,
+    "total_tokens": 3696,
+    "total_input_tokens": 1205,
     "input_tokens_by_modality": [
      {
-      "modality": "image",
-      "tokens": 2240
+      "modality": "text",
+      "tokens": 85
      },
      {
-      "modality": "text",
-      "tokens": 289
+      "modality": "image",
+      "tokens": 1120
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2817,
+    "total_output_tokens": 2063,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -115,28 +115,28 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1336,
-    "initial_input_tokens": 2529
+    "total_thought_tokens": 428,
+    "initial_input_tokens": 1205
    }
   },
   {
-   "id": "H-norm",
-   "ok": 1915094,
+   "id": "C-joy",
+   "ok": 2380418,
    "usage": {
-    "total_tokens": 5506,
-    "total_input_tokens": 2532,
+    "total_tokens": 3172,
+    "total_input_tokens": 1197,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 292
+      "tokens": 77
      },
      {
       "modality": "image",
-      "tokens": 2240
+      "tokens": 1120
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2338,
+    "total_output_tokens": 1880,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -144,28 +144,28 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 636,
-    "initial_input_tokens": 2532
+    "total_thought_tokens": 95,
+    "initial_input_tokens": 1197
    }
   },
   {
-   "id": "I-norm",
-   "ok": 1834886,
+   "id": "C-think",
+   "ok": 2403877,
    "usage": {
-    "total_tokens": 5516,
-    "total_input_tokens": 2520,
+    "total_tokens": 3357,
+    "total_input_tokens": 1201,
     "input_tokens_by_modality": [
      {
-      "modality": "image",
-      "tokens": 2240
+      "modality": "text",
+      "tokens": 81
      },
      {
-      "modality": "text",
-      "tokens": 280
+      "modality": "image",
+      "tokens": 1120
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2317,
+    "total_output_tokens": 2028,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -173,28 +173,28 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 679,
-    "initial_input_tokens": 2520
+    "total_thought_tokens": 128,
+    "initial_input_tokens": 1201
    }
   },
   {
-   "id": "J-norm",
-   "ok": 1766607,
+   "id": "C-shock",
+   "ok": 2413787,
    "usage": {
-    "total_tokens": 5009,
-    "total_input_tokens": 2517,
+    "total_tokens": 3652,
+    "total_input_tokens": 1198,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 277
+      "tokens": 78
      },
      {
       "modality": "image",
-      "tokens": 2240
+      "tokens": 1120
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2084,
+    "total_output_tokens": 2063,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -202,8 +202,37 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 408,
-    "initial_input_tokens": 2517
+    "total_thought_tokens": 391,
+    "initial_input_tokens": 1198
+   }
+  },
+  {
+   "id": "C-sad",
+   "ok": 2403095,
+   "usage": {
+    "total_tokens": 3887,
+    "total_input_tokens": 1205,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 85
+     },
+     {
+      "modality": "image",
+      "tokens": 1120
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2579,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 103,
+    "initial_input_tokens": 1205
    }
   }
  ]
