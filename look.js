@@ -10,7 +10,9 @@ const th=l=>TH[l.h]||['j0','k0'];
 async function glow(x,n){if(!n)return;const i=await img(`fx-${n}.webp`);if(n[0]=='j')x.drawImage(i,0,-70,800,800);else x.drawImage(i,0,-20,800,1020);}
 async function back(x,l){const w=l.w&&IT.wng[l.w]?.d.s;if(l.au>1){const t=th(l);await glow(x,t[0]);if(l.au>3||!t[0])await glow(x,t[1]);}else if(w)for(const n of w)await glow(x,n);}
 async function fig(x,l,q){const i=await img(`p-${pid(l)}.webp`);await back(x,l);x.drawImage(i,0,6,800,1071);const e=EX[q],m=LKM[l.h];if(e!=null&&!l.im&&m){const s=await img(`x-${l.h}.webp`),[a,b,w,h]=m.x,z=800/900;x.drawImage(s,e*w,0,w,h,a*z,6+b*z,w*z,h*z);}}
-const bgs=async(x,l,b)=>{const i=await img(`bk-${IT.bg[l.b]?l.b:'none'}.webp`);x.save();const s=Math.max(b[2]/800,b[3]/1000);x.drawImage(i,b[0]+(b[2]-800*s)/2,b[1],800*s,1000*s);x.restore();};
+// 人物には、その人に合う場所がある（あなただけは、選んだ背景）
+const BZ=new Set(["a", "akari", "aoi2", "ayane", "c", "chitose", "erika", "genbu", "ginga", "goro2", "hinata2", "homura", "ibuki", "kagami", "karasu", "kitsune", "koakuma", "kohaku", "komari", "kurenai", "m", "mao", "mei", "mirai", "nagisa", "nene", "ouka", "raijin", "ren", "ritsu", "ryu", "s", "shion", "taiga2", "tatsuomi", "tenshi", "tokin", "usagi", "youta"]);LK.bz=h=>BZ.has(h);
+const bgs=async(x,l,b)=>{const i=await img(BZ.has(l.h)?`bz-${l.h}.webp`:`bk-${IT.bg[l.b]?l.b:'none'}.webp`);x.save();const s=Math.max(b[2]/800,b[3]/1000);x.drawImage(i,b[0]+(b[2]-800*s)/2,b[1],800*s,1000*s);x.restore();};
 async function shot(l,q,box,W,H,bg=1){const c=cv(W,H),x=c.getContext('2d');x.imageSmoothingQuality='high';x.scale(W/box[2],H/box[3]);x.translate(-box[0],-box[1]);if(bg)await bgs(x,l,box);await fig(x,l,q);return c;}
 const sq=l=>{const f=LKM[l.h]?.f||[230,40,442],z=800/900;return[f[0]*z,6+f[1]*z,f[2]*z,f[2]*z];};
 LK.sheet=l=>`e-${l.im&&/^x[mf]-aw$/.test(l.im)?l.im:fid(l)}.webp`;
