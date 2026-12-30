@@ -391,3 +391,5 @@ nav button.g b,nav button.j b,nav .g b{background:radial-gradient(circle at 50% 
 .awl .now{border-color:var(--act)!important}
 
 .bls li:has(.avp){padding-right:52px;position:relative}.avp{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:linear-gradient(var(--bl1),var(--bl2));color:#fff;font-size:14px;padding:0 0 0 3px}
+
+.twh3{margin:14px 0 8px;font-size:15px}.twm{display:grid;gap:8px}.twm button{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:10px;min-height:52px;padding:8px 14px;border:1.5px solid var(--rim,#dfe3f5);border-radius:16px;background:light-dark(#ffffffd9,#262c4c);color:var(--ink);font:inherit;text-align:left}.twm small{font-weight:700;color:var(--act);font-size:12.5px}.twm b{font-size:15.5px}.twm button[aria-pressed=true]{border-color:var(--bl2);box-shadow:0 0 0 2px var(--bl2);background:light-dark(#eef2ff,#2c376b)}.twmp{margin:10px 0}.twmp .btn{display:inline;min-height:0;padding:0 0 0 8px;font-size:14px;width:auto}
