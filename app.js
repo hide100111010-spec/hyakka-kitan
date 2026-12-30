@@ -251,7 +251,7 @@ let gen=0;
 /* ---------- 対戦相手の表情と考える時間 ---------- */
 const moodOn=()=>D.prof.set.mood!==false;
 // 表情: norm 平静 / think 考え中 / fun 楽 / joy 喜 / angry むっ / sad 哀 / shock 驚き / sweat 焦り
-// 絵は VRoid のサンプルモデルを描画し、着物を描き足したもの。k: 口調, x,y: 小さく出すときの顔の位置
+// k: 口調, x,y: 小さく出すときの顔の位置
 const CH={a:{k:0,x:.12,y:.1},s:{k:0,x:.14,y:.13},c:{k:1,x:.12,y:.1},m:{k:1,x:.13,y:.1}},FM=['norm','think','fun','joy','angry','sad','shock','sweat'];
 // レーティング対局の相手は、慣れで点数が偏らないように毎回変える。最近当たった相手は外し、決まった相手は指すまで変わらない
 const rMode=()=>!S.ts&&D.prof.set.gmo!='p'&&D.prof.x!=null;
@@ -1288,7 +1288,7 @@ ${sndSet()}<section><h3>対局のしやすさ</h3><label class="sw"><input type=
 <label>今のあなたと互角なLv（自動で変わります）<select id="fxlv">${RANK.map((t,i)=>`<option value="${i}"${Math.round(clamp(p.x??3,0,MAXL))==i?' selected':''}>${t}</option>`).join('')}</select></label></section>
 <section><h3>感想戦</h3><label class="sw"><input type="checkbox" id="fqz"${s.qz===false?'':' checked'}>要点では、答えを見る前に自分で考える</label></section>
 <section><details class="gp hsd" id="hs"${S.hs?' open':''}><summary>ホーム画面に追加する方法</summary>${hsSec()}</details></section>${mvSec()}<section><h3>使い方</h3>${GUIDE}</section>
-<section><h3>保存とデータ</h3><p class="sub"><span id="smsg">${syncMsg}</span></p>${note('使っている素材と利用条件',`<p class="sub">エンジンは自作で、局面の評価に「水匠petite」（たややん＠水匠さん作、やねうら王 WASM版に同梱、GPLv3）を使っています。このページのプログラムも同じGPLv3です。<a href="engine-source.txt" target="_blank">エンジンのソースコード</a>、<a href="license-gpl3.txt" target="_blank">GPLv3の全文</a></p><p class="sub">「人らしい」AIは、GitHubで公開されている将棋倶楽部24の棋譜（tama4649/18gou_kifu）約8万7千局の、人間側の手から学習しました。棋譜そのものや対局者名は入れていません。</p><p class="sub">キャラクターの顔と髪は、VRoid Studioのサンプルモデル（pixiv）を加工したものです。12人のうち9人はCC0、3人はpixivの利用条件に従っています。衣装の多く、背景、駒、盤、曲は、このアプリのために作りました。pixivの公式アプリではありません。</p><p class="sub">駒音は ShogiHome の録音です（© 2022 Kubo Ryosuke、<a href="license-shogihome.txt" target="_blank">MIT License</a>）。BGMの楽器の音は <a href="https://github.com/gleitz/midi-js-soundfonts" target="_blank">FluidR3 GM</a>（CC BY 3.0）です。文字は Yuji Boku などのフォント（SIL Open Font License）を使っています。「将棋ウォーズ」などの名前は、段位の目安を説明するために使っています。</p><p class="sub"><a href="https://github.com/mizar/YaneuraOu.wasm">評価関数の配布元</a></p>`)}</section>
+<section><h3>保存とデータ</h3><p class="sub"><span id="smsg">${syncMsg}</span></p>${note('使っている素材と利用条件',`<p class="sub">エンジンは自作で、局面の評価に「水匠petite」（たややん＠水匠さん作、やねうら王 WASM版に同梱、GPLv3）を使っています。このページのプログラムも同じGPLv3です。<a href="engine-source.txt" target="_blank">エンジンのソースコード</a>、<a href="license-gpl3.txt" target="_blank">GPLv3の全文</a></p><p class="sub">「人らしい」AIは、GitHubで公開されている将棋倶楽部24の棋譜（tama4649/18gou_kifu）約8万7千局の、人間側の手から学習しました。棋譜そのものや対局者名は入れていません。</p><p class="sub">キャラクター、衣装、背景、駒と盤、アイコンの絵は、GoogleのAI（Gemini）で生成し、このアプリのために整えたものです。登場する人物は、すべて架空です。曲は、このアプリのために作りました。</p><p class="sub">駒音は ShogiHome の録音です（© 2022 Kubo Ryosuke、<a href="license-shogihome.txt" target="_blank">MIT License</a>）。BGMの楽器の音は <a href="https://github.com/gleitz/midi-js-soundfonts" target="_blank">FluidR3 GM</a>（CC BY 3.0）です。文字は Yuji Boku などのフォント（SIL Open Font License）を使っています。「将棋ウォーズ」などの名前は、段位の目安を説明するために使っています。</p><p class="sub"><a href="https://github.com/mizar/YaneuraOu.wasm">評価関数の配布元</a></p>`)}</section>
 ${btn('back2','設定を閉じる','p wide')}`);}
 ACT.back2=()=>go(S.pv&&S.pv!='set'?S.pv:'play');
 function drawMe(){const p=D.prof;{const f={hall:drawHall,mk:drawMk,ti:djTi}[S.mt];if(f){pan(f());fillPic();return;}}if(p.x==null){pan(`<h2>棋力はまだ測っていません</h2><p class="sub">対局を始めると、結果と指し手の正確さから推定します。</p>${btn('go','対局へ','p wide','play')}`);return;}
