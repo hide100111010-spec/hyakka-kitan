@@ -1,13 +1,13 @@
 {
- "job": "ex-DG",
- "at": "2026-12-30T05:01:10.994Z",
+ "job": "ex-HI",
+ "at": "2026-12-30T05:04:43.125Z",
  "asked": 8,
  "log": [
   {
-   "id": "D-joy",
-   "ok": 1970192,
+   "id": "H-joy",
+   "ok": 1884801,
    "usage": {
-    "total_tokens": 3323,
+    "total_tokens": 3628,
     "total_input_tokens": 1197,
     "input_tokens_by_modality": [
      {
@@ -20,7 +20,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2054,
+    "total_output_tokens": 2286,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -28,15 +28,15 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 72,
+    "total_thought_tokens": 145,
     "initial_input_tokens": 1197
    }
   },
   {
-   "id": "D-think",
-   "ok": 1966255,
+   "id": "H-think",
+   "ok": 1913288,
    "usage": {
-    "total_tokens": 3680,
+    "total_tokens": 3415,
     "total_input_tokens": 1201,
     "input_tokens_by_modality": [
      {
@@ -49,7 +49,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2123,
+    "total_output_tokens": 1994,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -57,28 +57,28 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 356,
+    "total_thought_tokens": 220,
     "initial_input_tokens": 1201
    }
   },
   {
-   "id": "D-shock",
-   "ok": 1890939,
+   "id": "H-shock",
+   "ok": 1954609,
    "usage": {
-    "total_tokens": 3265,
+    "total_tokens": 3218,
     "total_input_tokens": 1198,
     "input_tokens_by_modality": [
      {
-      "modality": "image",
-      "tokens": 1120
-     },
-     {
       "modality": "text",
       "tokens": 78
+     },
+     {
+      "modality": "image",
+      "tokens": 1120
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 1954,
+    "total_output_tokens": 1926,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -86,15 +86,15 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 113,
+    "total_thought_tokens": 94,
     "initial_input_tokens": 1198
    }
   },
   {
-   "id": "D-sad",
-   "ok": 1954545,
+   "id": "H-sad",
+   "ok": 1938764,
    "usage": {
-    "total_tokens": 3904,
+    "total_tokens": 4157,
     "total_input_tokens": 1205,
     "input_tokens_by_modality": [
      {
@@ -107,7 +107,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2014,
+    "total_output_tokens": 2817,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -115,20 +115,49 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 685,
+    "total_thought_tokens": 135,
     "initial_input_tokens": 1205
    }
   },
   {
-   "id": "G-joy",
-   "ok": 1605855,
+   "id": "I-joy",
+   "ok": 1888687,
    "usage": {
-    "total_tokens": 3343,
+    "total_tokens": 3259,
     "total_input_tokens": 1197,
     "input_tokens_by_modality": [
      {
+      "modality": "image",
+      "tokens": 1120
+     },
+     {
       "modality": "text",
       "tokens": 77
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1970,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 92,
+    "initial_input_tokens": 1197
+   }
+  },
+  {
+   "id": "I-think",
+   "ok": 1817733,
+   "usage": {
+    "total_tokens": 3328,
+    "total_input_tokens": 1201,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 81
      },
      {
       "modality": "image",
@@ -136,7 +165,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 1991,
+    "total_output_tokens": 2024,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -144,24 +173,24 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 155,
-    "initial_input_tokens": 1197
+    "total_thought_tokens": 103,
+    "initial_input_tokens": 1201
    }
   },
   {
-   "id": "G-think",
-   "ok": 1668146,
+   "id": "I-shock",
+   "ok": 1876878,
    "usage": {
-    "total_tokens": 3416,
-    "total_input_tokens": 1201,
+    "total_tokens": 3482,
+    "total_input_tokens": 1198,
     "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 78
+     },
      {
       "modality": "image",
       "tokens": 1120
-     },
-     {
-      "modality": "text",
-      "tokens": 81
      }
     ],
     "total_cached_tokens": 0,
@@ -173,28 +202,28 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 244,
-    "initial_input_tokens": 1201
+    "total_thought_tokens": 313,
+    "initial_input_tokens": 1198
    }
   },
   {
-   "id": "G-shock",
-   "ok": 1618624,
+   "id": "I-sad",
+   "ok": 1814185,
    "usage": {
-    "total_tokens": 3379,
-    "total_input_tokens": 1198,
+    "total_tokens": 3392,
+    "total_input_tokens": 1205,
     "input_tokens_by_modality": [
-     {
-      "modality": "text",
-      "tokens": 78
-     },
      {
       "modality": "image",
       "tokens": 1120
+     },
+     {
+      "modality": "text",
+      "tokens": 85
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2026,
+    "total_output_tokens": 2032,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -203,35 +232,6 @@
     ],
     "total_tool_use_tokens": 0,
     "total_thought_tokens": 155,
-    "initial_input_tokens": 1198
-   }
-  },
-  {
-   "id": "G-sad",
-   "ok": 1596305,
-   "usage": {
-    "total_tokens": 3334,
-    "total_input_tokens": 1205,
-    "input_tokens_by_modality": [
-     {
-      "modality": "text",
-      "tokens": 85
-     },
-     {
-      "modality": "image",
-      "tokens": 1120
-     }
-    ],
-    "total_cached_tokens": 0,
-    "total_output_tokens": 1987,
-    "output_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1680
-     }
-    ],
-    "total_tool_use_tokens": 0,
-    "total_thought_tokens": 142,
     "initial_input_tokens": 1205
    }
   }
