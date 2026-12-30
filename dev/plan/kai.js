@@ -1,0 +1,7 @@
+// 次の一手の解説（kaisetsu.json / jkai.json）と、実戦問題の「指したくなる手」の説明を作り直す
+const W='/home/claude/shogi/web/',fs=require('fs');Object.assign(globalThis,require(W+'core.js'),require(W+'explain.js'));const{YM,deepFacts}=require(W+'yomi.js'),{makeEngine}=require(W+'eng.js'),J=f=>JSON.parse(fs.readFileSync(W+f)),B=f=>Buffer.from(J(f),'base64');const pt=+process.argv[2],LIM=+process.argv[3]||1e9;
+(async()=>{const E=await makeEngine(B('engine.json'),new Uint8Array(B('nn.json'))),out=fs.createWriteStream(`kai${pt}.jsonl`,{flags:'a'}),done=new Set(fs.existsSync(`kai${pt}.jsonl`)?fs.readFileSync(`kai${pt}.jsonl`,'utf8').split('\n').filter(Boolean).map(l=>JSON.parse(l)).map(x=>x[0]+x[1]):[]);
+const PB=J('problems.json'),JP=J('jissen.json'),Q=[...PB.tac.map(q=>['k',q]),...JP.jis.map(q=>['j',q]),...JP.bk.map(q=>['j',q])];let n=0;
+for(let i=pt;i<Q.length;i+=2){const[k,q]=Q[i];if(done.has(k+q.s))continue;if(n++>=LIM)break;const p=Pos.sfen(q.s),m=unusi(q.m[0]),pv=q.pv?unusi(q.pv):null;let Y=null,al=null;try{const d=deepFacts(E,p,[],m,YM.must(p,m),200000);if(d&&d.R.length)Y=YM.text(p,d,pv);
+ if(k=='j'&&q.al&&q.w){const w=unusi(q.w);E.set(p,[]);E.e.push(w);const l=E.go(200000,1)[0];if(l){const a=YM.alt(p,m,pv,{m:w,sc:-l.sc,pv:[w,...l.pv]},null);al=a?.s||null;}}}catch(e){console.log(i,e.message);}
+ if(Y){delete Y.D;for(const v of Y.V)delete v.line;}out.write(JSON.stringify([k,q.s,Y,al])+'\n');}out.end();})();

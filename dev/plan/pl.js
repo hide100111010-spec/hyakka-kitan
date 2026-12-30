@@ -1,0 +1,6 @@
+const W='/home/claude/shogi/web/',fs=require('fs');Object.assign(globalThis,require(W+'core.js'));const{makeHum}=require(W+'hum.js'),{planCtx,planF}=require('./pf.js');const G=JSON.parse(fs.readFileSync('te.json')),pt=+process.argv[2],N=+process.argv[3];
+const{makeEngine}=require(W+'eng.js'),B=f=>Buffer.from(JSON.parse(fs.readFileSync(W+f)),'base64');
+(async()=>{const En=await makeEngine(B('engine.json'),new Uint8Array(B('nn.json')));const P0=Pos.sfen(START);const H=await makeHum(Buffer.from(JSON.parse(fs.readFileSync(W+'humw.json')),'base64'),JSON.parse(fs.readFileSync(W+'hum.json')));const o=fs.createWriteStream(`p${pt}.jsonl`);const T=Date.now();
+for(let g=pt;g<G.length&&g<N;g+=2){const[R,me,mv]=G[g],P=[Pos.sfen(START)];for(const m of mv)P.push(P.at(-1).play(m));
+ for(let i=me;i<mv.length;i+=2){if(i<10)continue;const p=P[i],h=mv.slice(0,i),lg=(En.set(P0,h),En.legal());if(lg.length<3)continue;const pr=H.prob(p,lg,h,R),ix=lg.map((_,k)=>k).sort((a,b)=>pr[b]-pr[a]).slice(0,12),t=lg.indexOf(mv[i]);if(t<0)continue;const hit=ix.indexOf(t);if(hit<0)continue;const C=planCtx(P,h,me);o.write(JSON.stringify([g,R,i,p.check()?1:0,hit,ix.map(k=>[+Math.log(pr[k]+1e-6).toFixed(3),...planF(p,lg[k],C).map(x=>+x.toFixed(3))])])+'\n');}}
+o.end();console.log((Date.now()-T)/1000);})();

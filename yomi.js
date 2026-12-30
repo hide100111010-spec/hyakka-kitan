@@ -14,13 +14,16 @@ YM.hung=(p,c)=>{const o=[];for(let s=0;s<81;s++){const x=p.b[s];if(x&&C(x)==c&&T
 // 玉が動ける場所
 YM.esc=(p,c)=>{const k=p.king(c);if(k<0)return[];const q=p.clone();q.b[k]=0;return p.reach(k).filter(s=>{if(p.b[s]&&C(p.b[s])==c)return false;const z=q.clone();z.b[s]=8|c<<4;return!z.attackers(s,c^1).length;});};
 // 手順を進め、得（bad なら損）がはっきりして、すぐ取り返されない所で切る。損得は root から数える
-function run(root,p,pv,prev,u,sc,bad=false,max=9){let q=p,ps=[p],L=[],who=[];for(let i=0;i<Math.min(pv.length,max);i++){const m=pv[i];if(!q.piece(m))break;L.push(mname(q,m,i?pv[i-1]:prev));who.push(q.s);q=q.play(m);ps.push(q);}
- const mate=sc>31000||sc<-31000,V=ps.map(x=>delta(root,x,u).v),g=bad?-1:1,side=bad?u^1:u;let n=0;if(mate)n=L.length;else{for(let i=1;i<=L.length&&!n;i++){if(who[i-1]!=side||V[i]*g<180)continue;const ok=k=>V[i+k]==null||V[i+k]*g>=Math.max(170,V[i]*g-100);if(ok(1)&&ok(2)&&(i<L.length||L.length<max))n=i;}
+function run(root,p,pv,prev,u,sc,bad=false,max=9){let q=p,ps=[p],L=[],who=[];for(let i=0;i<Math.min(pv.length,Math.max(max,12));i++){const m=pv[i];if(!q.piece(m))break;L.push(mname(q,m,i?pv[i-1]:prev));who.push(q.s);q=q.play(m);ps.push(q);}
+ const mate=sc>31000||sc<-31000,V=ps.map(x=>delta(root,x,u).v),g=bad?-1:1,side=bad?u^1:u,N=L.length,fin=Math.max(V[N]*g,N>1?V[N-1]*g:-1e9);let n=0;if(mate)n=Math.min(N,max);else{/* 途中だけの損得は数えない。読みの最後まで残るものだけ */if(fin>=120)for(let i=1;i<=Math.min(max,N)&&!n;i++){if(who[i-1]!=side||V[i]*g<180)continue;const ok=k=>V[i+k]==null||V[i+k]*g>=Math.max(170,V[i]*g-100);if(ok(1)&&ok(2)&&(i<L.length||L.length<max))n=i;}
+  /* 渡した駒を後で取り返す筋は、取り返す所まで見せる */if(!n&&!bad&&Math.min(...V.slice(1,5))<=-80&&fin>=-60)for(let i=2;i<=Math.min(max,N);i++)if(who[i-1]==side&&V[i]>=-60&&(V[i+1]??0)>=-60&&V.slice(1,i).some(v=>v<=-80)){n=i;break;}
   if(!n){n=Math.min(L.length,bad?2:3);for(let i=1;i<=Math.min(5,L.length);i++)if(who[i-1]==side&&!DROP(pv[i-1])&&PRO(pv[i-1])&&!(pv[i]!=null&&TO(pv[i])==TO(pv[i-1]))){n=i;break;}if(who[n-1]!=side&&n<L.length)n++;}}
- return{n,names:L.slice(0,n),pos:ps[n],mate,sc,d:delta(root,ps[n],u)};}
+ return{n,names:L.slice(0,n),pos:ps[n],mate,sc,d:delta(root,ps[n],u),bk:!bad&&!mate&&V[n]>=-60&&V.slice(1,n).some(v=>v<=-80)};}
 const cnt=(p,t,c)=>{let n=0;for(const y of p.b)if(y==(t|c<<4))n++;return n;},made=(a,b,c)=>cnt(b,14,c)>cnt(a,14,c)?'龍':cnt(b,13,c)>cnt(a,13,c)?'馬':cnt(b,9,c)>cnt(a,9,c)?'と金':'';
 function res(root,x,u){const{sc,d,pos}=x;if(sc>31000)return mateIn(sc)<=x.n+1?'までの詰みです':'以下、相手玉が詰みます';if(sc<-31000)return'以下、自玉が詰まされます';
  const one=a=>a.length==1&&a[0]==1,d2=d.v>=300&&one(d.l)?{...d,l:[]}:d.v<=-300&&one(d.g)?{...d,g:[]}:d;const mt=Math.abs(d.v)>=80||d.g.length&&d.l.length?matText(d2):'',dr=made(root,pos,u),od=made(root,pos,u^1);if(mt)return`と進んで${mt}${dr?`、${dr}もできます`:od?(d.v<0?`、相手に${od}もできます`:`、ただし相手にも${od}ができます`):'です'}`;return dr?`と進んで${dr}ができます`:od?`と進んで相手に${od}を作られます`:'';}
+// 自分の良い手の続き。駒損は書かず、残る得・できる駒・詰み・勝率だけを書く
+const resG=(root,y,u)=>{if(y.mate||y.d.v>=180)return res(root,y,u);const w=pct(wp(y.sc)),dr=made(root,y.pos,u);return dr?`と進んで${dr}ができます（勝率 約${w}%）`:y.bk?`と進み、渡した駒は取り返せます（勝率 約${w}%）`:`と進み、勝率は約${w}%です`;};
 const J=a=>a.join(' ')+(/と$/.test(a.at(-1)||'')?' ':'');
 // 手の呼び方
 function how(p,m,u){const to=TO(m),t=p.piece(m);if(!DROP(m)&&T(p.b[FR(m)])!=8&&seeV(p,FR(m),u^1)>250&&!p.b[to])return`と${NM(t)}を逃げる手`;if(p.b[to])return`と${NM(T(p.b[to]))}を取る手`;if(p.play(m).check())return'の王手';if(!DROP(m)&&PRO(m))return'と成る手';return'';}
@@ -62,7 +65,7 @@ YM.text=(p,D,prev)=>{const u=p.s,o=u^1,m=D.m,to=TO(m),f=FR(m),t=p.piece(m),p1=p.
  if(!DROP(m))for(let s=0;s<81;s++){const x=p.b[s];if(!x||C(x)!=u||s==f||![2,5,6,13,14].includes(T(x)))continue;const n=p1.reach(s).filter(q=>!p.reach(s).includes(q)&&p1.b[q]&&C(p1.b[q])==o&&T(p1.b[q])!=1);const g=n.find(q=>T(p1.b[q])==8||VAL[T(p1.b[q])]>VAL[T(x)]||!p1.attackers(q,o).length);if(g!=null){add(80,`${NM(t)}が${S(f)}から動いたことで、${at(p,s)}の利きが${T(p1.b[g])==8?'玉':at(p1,g)}まで通ります。`,`こちらの${at(p,s)}の利きの先に何があるかを見ます。${S(f)}の駒が邪魔をしています。`);break;}}
  // 当たっている大駒を放置する
  const hg=YM.hung(p,u),still=hg.filter(s=>s!=f&&p1.b[s]&&C(p1.b[s])==u&&T(p1.b[s])==T(p.b[s])&&seeV(p1,s,o)>250);if(still.length){const s=still[0],rp=D.R.filter(x=>TO(x.r)==s).sort((a,b)=>a.sc-b.sc)[0];
-  if(rp){const y=run(p,p1,[rp.r,...rp.pv],m,u,rp.sc),r=res(p,y,u);if(y.d.v>-80||y.mate&&y.sc>0)add(92,`${at(p,s)}は当たったままですが、${J(y.names.slice(0,1))}と取る余裕は相手にありません。取れば${J(y.names.slice(1))||'反撃'}${r||'と攻め合えます'}。`,`${at(p,s)}が取られそうです。ただ、逃げる前に、それより先に決まる攻めがないかを見ます。`);}}
+  if(rp){const y=run(p,p1,[rp.r,...rp.pv],m,u,rp.sc),r=y.mate||y.d.v>=180?res(p,y,u):'';if(y.d.v>-80||y.mate&&y.sc>0)add(92,`${at(p,s)}は当たったままですが、${J(y.names.slice(0,1))}と取る余裕は相手にありません。取れば${J(y.names.slice(1))||'反撃'}${r||'と攻め合えます'}。`,`${at(p,s)}が取られそうです。ただ、逃げる前に、それより先に決まる攻めがないかを見ます。`);}}
  // 玉の逃げ道
  if(ek>=0&&(chk&&YM.esc(p1,o).length<=2||D.nx?.sc>31000||bs>31000)){const a=YM.esc(p,o),b=YM.esc(p1,o),gone=a.filter(s=>!b.includes(s));if(gone.length&&a.length<=5)add(chk&&!b.length?83:66,b.length?`相手玉の逃げ道は${b.slice(0,3).map(S).join('・')}だけになります（${gone.slice(0,3).map(S).join('・')}がふさがりました）。`:'相手玉の逃げ道がなくなります。',`相手玉が逃げられるのは${a.map(S).join('・')}だけです。そこを先に押さえられないか考えます。`);}
  // 数の勝負
@@ -70,11 +73,11 @@ YM.text=(p,D,prev)=>{const u=p.s,o=u^1,m=D.m,to=TO(m),f=FR(m),t=p.piece(m),p1=p.
  // 相手の狙いを消す
  const th=D.thr;if(th&&!p.check()&&wp(th.sc)-wp(-D.A[0].sc)>.1){const np=p.clone();np.s^=1;const y=run(p,np,th.pv,null,u,-th.sc,true,7),r=y.sc<-31000||y.d.v<=-180||made(p,y.pos,o)?res(p,y,u):'';const r0=D.R.find(x=>x.r==th.m),stop=!RL.has(th.m)||r0&&r0.sc>bs+80||!r0;if(y.names.length&&r&&stop&&!chk&&!still.length&&!cap)add(78,`何もしないと、${J(y.names)}${r}。${nm}はこの筋を防いでいます。`,`相手の次の狙いは${y.names[0]}です。これを消しながら得をする手を探します。`);}
  // 狙い（相手が何もしなければ）
- let aim='';if(!chk&&D.nx&&D.nx.pv.length){const np=p1.clone();np.s^=1;const y=run(p,np,D.nx.pv,null,u,D.nx.sc),r=res(p,y,u);if(r&&(D.nx.sc>31000||y.n<=3&&y.d.v>-80&&wp(D.nx.sc)-wp(bs)>.05))aim={s:`放っておくと、${J(y.names)}${r}。`,f:y.names[0],r:D.nx.sc>31000?'詰みまで続きます':y.d.v>=80?matText(y.d)+'になります':'攻めがつながります'};}
+ let aim='';if(!chk&&D.nx&&D.nx.pv.length){const np=p1.clone();np.s^=1;const y=run(p,np,D.nx.pv,null,u,D.nx.sc),r=y.mate||y.d.v>=80||made(p,y.pos,u)?y.d.v<0&&!y.mate?`と進んで${made(p,y.pos,u)}ができます`:res(p,y,u):'';if(r&&(D.nx.sc>31000||y.n<=3&&y.d.v>-80&&wp(D.nx.sc)-wp(bs)>.05))aim={s:`放っておくと、${J(y.names)}${r}。`,f:y.names[0],r:D.nx.sc>31000?'詰みまで続きます':y.d.v>=80?matText(y.d)+'になります':'攻めがつながります'};}
  if(!e.length&&!aim&&bs<20000){const pv=[m,...best.pv.length?[best.r,...best.pv]:[]];let q=p,pr=prev,n=[];for(let i=0;i<Math.min(7,pv.length);i++){if(!q.piece(pv[i]))break;if(i%2==0&&i)n.push(mname(q,pv[i],pr));pr=pv[i];q=q.play(pv[i]);}if(n.length>1)e.push({w:20,s:`${nm}のあとは、${n.slice(0,3).join('、')}と続ける組み立てです。`});if(n.length&&!h.length)h.push({w:20,s:`この先で${n[0]}と指したい局面です。その前に入れておきたい1手を考えます。`});}
  // 相手の応手ごとの読み。続きと結果が同じ応手はまとめる
  const V=[],done=new Set(),tg=fk?fk.sq.filter(s=>T(p1.b[s])!=8):[];const kind=r=>{const a=FR(r),b=TO(r);if(b==to)return'取る';if(DROP(r))return chk?'合駒する':'受ける';const x=T(p1.b[a]);if(p1.b[b]&&hg.includes(b))return`${NM(T(p1.b[b]))}を取る`;if(x==8)return'玉が逃げる';if(tg.includes(a)||YM.hung(p1,o).includes(a))return`${NM(x)}が逃げる`;return p1.b[b]?`${NM(T(p1.b[b]))}を取る`:chk?'合駒する':'';};
- const vline=x=>{if(!x||done.has(x.r)||V.length>=3)return;if(!DROP(x.r)&&!PRO(x.r)&&V.some(v=>(v.r&0x3fff)==(x.r&0x3fff)))return;done.add(x.r);const y=run(p,p1,[x.r,...x.pv],m,u,x.sc),r=(y.d.v<-80&&wp(x.sc)>.5&&!y.mate?`と進みます。駒は損ですが攻めが続き、勝率は約${win(x.sc)}%です`:res(p,y,u))||`で、勝率は約${win(x.sc)}%です`,a=y.names[0],b=J(y.names.slice(1)),same=V.find(v=>v.b==b&&v.res==r);if(same){if(same.also.length<2)same.also.push(a);return;}V.push({r:x.r,k:kind(x.r),a,b,res:r,also:[],w:win(x.sc),line:[m,x.r,...x.pv].slice(0,y.n+1)});};
+ const vline=x=>{if(!x||done.has(x.r)||V.length>=3)return;if(!DROP(x.r)&&!PRO(x.r)&&V.some(v=>(v.r&0x3fff)==(x.r&0x3fff)))return;done.add(x.r);const y=run(p,p1,[x.r,...x.pv],m,u,x.sc),r=resG(p,y,u),a=y.names[0],b=J(y.names.slice(1)),same=V.find(v=>v.b==b&&v.res==r);if(same){if(same.also.length<2)same.also.push(a);return;}V.push({r:x.r,k:kind(x.r),a,b,res:r,also:[],w:win(x.sc),line:[m,x.r,...x.pv].slice(0,y.n+1)});};
  for(const x of cr)if(V.length<1)vline(x);vline(top);for(const x of D.R.slice(0,4))if(wp(x.sc)-wp(bs)<.25)vline(x);for(const x of cr)vline(x);
  // 指したくなる別の手
  const W=[];for(const a of D.A){if(a.m==m||wp(bs)-wp(a.sc)<.05)continue;const x=YM.alt(p,m,prev,a,th);if(x)W.push(x);}

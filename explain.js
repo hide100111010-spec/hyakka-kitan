@@ -22,7 +22,7 @@ function delta(a,b,u){const x=a.own(u),y=b.own(u),g=[],l=[];let v=0;for(let t=7;
 const plist=a=>{const n={};a.forEach(t=>n[t]=(n[t]||0)+1);return[6,5,7,4,3,2,1].filter(t=>n[t]).map(t=>NAME[t]+(n[t]>1?n[t]+'枚':'')).join('と');};
 // 読み筋を駒の取り合いが落ち着くまで進める
 function settle(pos,pv,max=11){let p=pos,last=0,ps=[pos];const n=Math.min(pv.length,max);for(let i=0;i<n;i++){const m=pv[i];if(!p.piece(m))break;if(p.b[TO(m)])last=i+1;p=p.play(m);ps.push(p);}
- let e=Math.min(ps.length-1,last);/* 直後に取り返しがあるなら含む */return{pos:ps[e],n:e,all:ps};}
+ let e=Math.min(ps.length-1,last);/* 直後に取り返しがあるなら含む。最後の一手が取っただけで終わっていて、取り返せる駒なら、その前で止める */if(e==ps.length-1&&e>1&&TO(pv[e-1])!=TO(pv[e-2])&&ps[e].attackers(TO(pv[e-1]),ps[e].s).length)e--;return{pos:ps[e],n:e,all:ps};}
 function swing(pos,pv,u){const s=settle(pos,pv),d=delta(pos,s.pos,u);return{...d,n:s.n,ps:s.all};}
 function matText(d,mine=true){const g=d.g.filter(t=>t!=1||d.g.length<2),l=d.l.filter(t=>t!=1||d.l.length<2);if(g.length&&l.length){return(g.length==1&&l.length==1?`${plist(l)}と${plist(g)}の交換`:`${plist(l)}を渡して${plist(g)}を取る交換`)+(d.v>150?'で得':d.v<-150?'で損':'');}if(l.length)return plist(l)+'の損';if(g.length)return plist(g)+'の得';return'';}
 function fork(pos,sq){const pc=pos.b[sq],c=C(pc),t=T(pc);const r=pos.reach(sq).filter(s=>pos.b[s]&&C(pos.b[s])!=c).filter(s=>{const x=T(pos.b[s]);if(x==1)return false;if(x==8)return true;return VAL[x]>VAL[t]+60||pos.attackers(s,c^1).length==0;});
@@ -42,11 +42,11 @@ function merits(pos,m,pv,ctx){const u=pos.s,o=[],to=TO(m),f=FR(m),t=pos.piece(m)
  if(sc!=null&&sc>31000){push('matemiss',mateIn(sc)==1?'この一手で詰みです。':`ここから${mateIn(sc)}手で相手玉が詰みます。`,100);return o;}
  const chk=p1.check();
  const fk=fork(p1,to);
- if(cap){const ct=T(cap),safe=!p1.attackers(to,u^1).length;const rec=prev!=null&&TO(prev)==to&&ctx.pcap;if(rec)push('trade',`取られた駒をすぐ取り返して、損得を戻す手です。`,40);
+ if(cap){const ct=T(cap),safe=!p1.attackers(to,u^1).length;const rec=prev!=null&&TO(prev)==to&&ctx.pcap;if(rec)push('trade','取られた駒を、すぐ取り返す手です。',40);
   else if(ct==1&&d.v<200)push('gain','歩を取って形を進めます。',15);
   else if(safe)push('gain',`${sqn(to)}の${NAME[ct]}を取れて、取り返される心配もありません。`,80);
   else if(d.v>150)push('gain',`${sqn(to)}の${NAME[ct]}を取る手から、${matText(d)}になります。`,75);
-  else if(d.g.length&&d.l.length)push('trade',`${matText(d)}に持ち込みます。`,35);
+  else if(d.g.length&&d.l.length&&d.v>=-60)push('trade',`${matText(d)}に持ち込みます。`,35);
   else push('gain',`${NAME[ct]}を取ります。`,25);}
  else if(d.v>250)push('gain',`読み筋どおりに進むと${matText(d)}になります。`,70);
  if(fk&&(d.v>150||chk))push('forkmiss',`${fk.nm}になります。片方を逃げても、もう片方が取れます。`,85);
