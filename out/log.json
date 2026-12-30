@@ -1,47 +1,18 @@
 {
- "job": "ishou1",
- "at": "2026-12-30T06:12:43.105Z",
+ "job": "kakusei2",
+ "at": "2026-12-30T06:19:23.640Z",
  "asked": 12,
  "log": [
   {
-   "id": "you-m-fudan",
-   "ok": 2009740,
+   "id": "hiyori-norm",
+   "ok": 2130754,
    "usage": {
-    "total_tokens": 5250,
-    "total_input_tokens": 1429,
-    "input_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1120
-     },
-     {
-      "modality": "text",
-      "tokens": 309
-     }
-    ],
-    "total_cached_tokens": 0,
-    "total_output_tokens": 2364,
-    "output_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1680
-     }
-    ],
-    "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1457,
-    "initial_input_tokens": 1429
-   }
-  },
-  {
-   "id": "you-f-fudan",
-   "ok": 2051413,
-   "usage": {
-    "total_tokens": 4501,
-    "total_input_tokens": 1430,
+    "total_tokens": 5230,
+    "total_input_tokens": 1439,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 310
+      "tokens": 319
      },
      {
       "modality": "image",
@@ -49,7 +20,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2349,
+    "total_output_tokens": 2422,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -57,20 +28,49 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 722,
-    "initial_input_tokens": 1430
+    "total_thought_tokens": 1369,
+    "initial_input_tokens": 1439
    }
   },
   {
-   "id": "you-m-wasou",
-   "ok": 1892318,
+   "id": "mao-norm",
+   "ok": 1747061,
    "usage": {
-    "total_tokens": 5396,
-    "total_input_tokens": 1434,
+    "total_tokens": 5145,
+    "total_input_tokens": 1468,
+    "input_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1120
+     },
+     {
+      "modality": "text",
+      "tokens": 348
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2332,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 1345,
+    "initial_input_tokens": 1468
+   }
+  },
+  {
+   "id": "shion-norm",
+   "ok": 1831720,
+   "usage": {
+    "total_tokens": 4771,
+    "total_input_tokens": 1466,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 314
+      "tokens": 346
      },
      {
       "modality": "image",
@@ -78,7 +78,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 3280,
+    "total_output_tokens": 2442,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -86,20 +86,20 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 682,
-    "initial_input_tokens": 1434
+    "total_thought_tokens": 863,
+    "initial_input_tokens": 1466
    }
   },
   {
-   "id": "you-f-wasou",
-   "ok": 2402965,
+   "id": "komari-norm",
+   "ok": 1708923,
    "usage": {
-    "total_tokens": 4769,
-    "total_input_tokens": 1427,
+    "total_tokens": 4863,
+    "total_input_tokens": 1453,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 307
+      "tokens": 333
      },
      {
       "modality": "image",
@@ -107,7 +107,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2351,
+    "total_output_tokens": 2396,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -115,20 +115,78 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 991,
-    "initial_input_tokens": 1427
+    "total_thought_tokens": 1014,
+    "initial_input_tokens": 1453
    }
   },
   {
-   "id": "you-m-kishi",
-   "ok": 2440320,
+   "id": "you-m-f4",
+   "ok": 1780831,
    "usage": {
-    "total_tokens": 5207,
-    "total_input_tokens": 1432,
+    "total_tokens": 4204,
+    "total_input_tokens": 1324,
+    "input_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1120
+     },
+     {
+      "modality": "text",
+      "tokens": 204
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2118,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 762,
+    "initial_input_tokens": 1324
+   }
+  },
+  {
+   "id": "you-f-f4",
+   "ok": 2069128,
+   "usage": {
+    "total_tokens": 3774,
+    "total_input_tokens": 1324,
+    "input_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1120
+     },
+     {
+      "modality": "text",
+      "tokens": 204
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2252,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 198,
+    "initial_input_tokens": 1324
+   }
+  },
+  {
+   "id": "akari-f4",
+   "ok": 2236085,
+   "usage": {
+    "total_tokens": 3901,
+    "total_input_tokens": 1324,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 312
+      "tokens": 204
      },
      {
       "modality": "image",
@@ -136,7 +194,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2497,
+    "total_output_tokens": 2204,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -144,28 +202,28 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1278,
-    "initial_input_tokens": 1432
+    "total_thought_tokens": 373,
+    "initial_input_tokens": 1324
    }
   },
   {
-   "id": "you-f-kishi",
-   "ok": 2161315,
+   "id": "you-m-aw",
+   "ok": 3084100,
    "usage": {
-    "total_tokens": 5284,
-    "total_input_tokens": 1444,
+    "total_tokens": 6130,
+    "total_input_tokens": 2661,
     "input_tokens_by_modality": [
      {
-      "modality": "text",
-      "tokens": 324
+      "modality": "image",
+      "tokens": 2240
      },
      {
-      "modality": "image",
-      "tokens": 1120
+      "modality": "text",
+      "tokens": 421
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2879,
+    "total_output_tokens": 3362,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -173,24 +231,49 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 961,
-    "initial_input_tokens": 1444
+    "total_thought_tokens": 107,
+    "initial_input_tokens": 2661
    }
   },
   {
-   "id": "you-m-ninja",
-   "ok": 1924304,
+   "id": "you-f-aw",
+   "ok": 3113834,
    "usage": {
-    "total_tokens": 4841,
-    "total_input_tokens": 1434,
+    "total_tokens": 6478,
+    "total_input_tokens": 2661,
+    "input_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 2240
+     },
+     {
+      "modality": "text",
+      "tokens": 421
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 3170,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 647,
+    "initial_input_tokens": 2661
+   }
+  },
+  {
+   "id": "fx-jin",
+   "ok": 3050697,
+   "usage": {
+    "total_tokens": 3708,
+    "total_input_tokens": 256,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 314
-     },
-     {
-      "modality": "image",
-      "tokens": 1120
+      "tokens": 256
      }
     ],
     "total_cached_tokens": 0,
@@ -202,28 +285,24 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1012,
-    "initial_input_tokens": 1434
+    "total_thought_tokens": 1057,
+    "initial_input_tokens": 256
    }
   },
   {
-   "id": "you-f-ninja",
-   "ok": 2046313,
+   "id": "fx-ki",
+   "ok": 2862089,
    "usage": {
-    "total_tokens": 5512,
-    "total_input_tokens": 1447,
+    "total_tokens": 3397,
+    "total_input_tokens": 241,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 327
-     },
-     {
-      "modality": "image",
-      "tokens": 1120
+      "tokens": 241
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2391,
+    "total_output_tokens": 2326,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -231,28 +310,24 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1674,
-    "initial_input_tokens": 1447
+    "total_thought_tokens": 830,
+    "initial_input_tokens": 241
    }
   },
   {
-   "id": "you-m-hoshi",
-   "ok": 2114957,
+   "id": "fx-hit",
+   "ok": 2679717,
    "usage": {
-    "total_tokens": 4640,
-    "total_input_tokens": 1432,
+    "total_tokens": 3844,
+    "total_input_tokens": 228,
     "input_tokens_by_modality": [
      {
-      "modality": "image",
-      "tokens": 1120
-     },
-     {
       "modality": "text",
-      "tokens": 312
+      "tokens": 228
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2448,
+    "total_output_tokens": 2497,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -260,95 +335,8 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 760,
-    "initial_input_tokens": 1432
-   }
-  },
-  {
-   "id": "you-f-hoshi",
-   "ok": 2182357,
-   "usage": {
-    "total_tokens": 4122,
-    "total_input_tokens": 1436,
-    "input_tokens_by_modality": [
-     {
-      "modality": "text",
-      "tokens": 316
-     },
-     {
-      "modality": "image",
-      "tokens": 1120
-     }
-    ],
-    "total_cached_tokens": 0,
-    "total_output_tokens": 2270,
-    "output_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1680
-     }
-    ],
-    "total_tool_use_tokens": 0,
-    "total_thought_tokens": 416,
-    "initial_input_tokens": 1436
-   }
-  },
-  {
-   "id": "you-m-sakura",
-   "ok": 2558884,
-   "usage": {
-    "total_tokens": 4174,
-    "total_input_tokens": 1465,
-    "input_tokens_by_modality": [
-     {
-      "modality": "text",
-      "tokens": 345
-     },
-     {
-      "modality": "image",
-      "tokens": 1120
-     }
-    ],
-    "total_cached_tokens": 0,
-    "total_output_tokens": 2358,
-    "output_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1680
-     }
-    ],
-    "total_tool_use_tokens": 0,
-    "total_thought_tokens": 351,
-    "initial_input_tokens": 1465
-   }
-  },
-  {
-   "id": "you-f-sakura",
-   "ok": 2790398,
-   "usage": {
-    "total_tokens": 5159,
-    "total_input_tokens": 1463,
-    "input_tokens_by_modality": [
-     {
-      "modality": "text",
-      "tokens": 343
-     },
-     {
-      "modality": "image",
-      "tokens": 1120
-     }
-    ],
-    "total_cached_tokens": 0,
-    "total_output_tokens": 3276,
-    "output_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1680
-     }
-    ],
-    "total_tool_use_tokens": 0,
-    "total_thought_tokens": 420,
-    "initial_input_tokens": 1463
+    "total_thought_tokens": 1119,
+    "initial_input_tokens": 228
    }
   }
  ]
