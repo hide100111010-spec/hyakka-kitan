@@ -1,35 +1,83 @@
 {
- "job": "icons",
- "at": "2026-12-30T07:06:05.984Z",
- "asked": 1,
+ "job": "voice",
+ "asked": 3,
  "log": [
   {
-   "id": "icons",
-   "ok": 2542436,
+   "id": "ouka",
+   "ok": 493040,
+   "mime": "audio/wav",
    "usage": {
-    "total_tokens": 6235,
-    "total_input_tokens": 1720,
+    "total_tokens": 293,
+    "total_input_tokens": 40,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 600
-     },
-     {
-      "modality": "image",
-      "tokens": 1120
+      "tokens": 40
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 3718,
+    "total_output_tokens": 253,
     "output_tokens_by_modality": [
      {
-      "modality": "image",
-      "tokens": 1680
+      "modality": "audio",
+      "tokens": 253
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 797,
-    "initial_input_tokens": 1720
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 40
+   }
+  },
+  {
+   "id": "karasu",
+   "ok": 672080,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 393,
+    "total_input_tokens": 47,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 47
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 346,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 346
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 47
+   }
+  },
+  {
+   "id": "youta",
+   "ok": 521360,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 307,
+    "total_input_tokens": 39,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 39
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 268,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 268
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 39
    }
   }
  ]
