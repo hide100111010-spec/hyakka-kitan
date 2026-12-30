@@ -1,18 +1,18 @@
 {
  "job": "bob",
- "at": "2026-12-30T08:41:38.907Z",
- "asked": 5,
+ "at": "2026-12-30T08:47:51.181Z",
+ "asked": 1,
  "log": [
   {
-   "id": "you-f-bob0",
-   "ok": 2611549,
+   "id": "you-f-bob5",
+   "ok": 2944304,
    "usage": {
-    "total_tokens": 8049,
-    "total_input_tokens": 4722,
+    "total_tokens": 8535,
+    "total_input_tokens": 4776,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 242
+      "tokens": 296
      },
      {
       "modality": "image",
@@ -20,65 +20,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2599,
-    "output_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1680
-     }
-    ],
-    "total_tool_use_tokens": 0,
-    "total_thought_tokens": 728,
-    "initial_input_tokens": 4722
-   }
-  },
-  {
-   "id": "you-f-bob1",
-   "ok": 2616020,
-   "usage": {
-    "total_tokens": 8626,
-    "total_input_tokens": 4722,
-    "input_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 4480
-     },
-     {
-      "modality": "text",
-      "tokens": 242
-     }
-    ],
-    "total_cached_tokens": 0,
-    "total_output_tokens": 2646,
-    "output_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1680
-     }
-    ],
-    "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1258,
-    "initial_input_tokens": 4722
-   }
-  },
-  {
-   "id": "you-f-bob2",
-   "ok": 2790348,
-   "usage": {
-    "total_tokens": 7131,
-    "total_input_tokens": 4722,
-    "input_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 4480
-     },
-     {
-      "modality": "text",
-      "tokens": 242
-     }
-    ],
-    "total_cached_tokens": 0,
-    "total_output_tokens": 2409,
+    "total_output_tokens": 3759,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -87,75 +29,7 @@
     ],
     "total_tool_use_tokens": 0,
     "total_thought_tokens": 0,
-    "initial_input_tokens": 4722
-   }
-  },
-  {
-   "id": "you-f-bob3",
-   "ok": 2880774,
-   "usage": {
-    "total_tokens": 9811,
-    "total_input_tokens": 4722,
-    "input_tokens_by_modality": [
-     {
-      "modality": "text",
-      "tokens": 242
-     },
-     {
-      "modality": "image",
-      "tokens": 4480
-     }
-    ],
-    "total_cached_tokens": 1586,
-    "cached_tokens_by_modality": [
-     {
-      "modality": "text",
-      "tokens": 81
-     },
-     {
-      "modality": "image",
-      "tokens": 1505
-     }
-    ],
-    "total_output_tokens": 3982,
-    "output_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1680
-     }
-    ],
-    "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1107,
-    "initial_input_tokens": 4722
-   }
-  },
-  {
-   "id": "you-f-bob4",
-   "ok": 2688852,
-   "usage": {
-    "total_tokens": 8948,
-    "total_input_tokens": 4722,
-    "input_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 4480
-     },
-     {
-      "modality": "text",
-      "tokens": 242
-     }
-    ],
-    "total_cached_tokens": 0,
-    "total_output_tokens": 3415,
-    "output_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1680
-     }
-    ],
-    "total_tool_use_tokens": 0,
-    "total_thought_tokens": 811,
-    "initial_input_tokens": 4722
+    "initial_input_tokens": 4776
    }
   }
  ]
