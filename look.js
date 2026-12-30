@@ -24,8 +24,8 @@ const load=async l=>{const s=await pack(`s-${NF[l.h]||l.h}.json`),c=await pack(`
 // 覚醒の光: 後光と、舞う粒
 const aura=(x,n,c)=>{x.save();x.translate(400,430);x.globalCompositeOperation='screen';const H=n>3?['#ff9ad8','#ffe27a','#8affd0','#8ac8ff','#d0a0ff']:['#ffd86a','#fff0b0'];let g=x.createRadialGradient(0,0,60,0,0,460);g.addColorStop(0,'#fff6d8d0');g.addColorStop(.45,(n>3?'#ffb8f0':'#ffcf60')+'70');g.addColorStop(1,'#ffcf6000');x.fillStyle=g;x.fillRect(-460,-460,920,920);for(let i=0;i<28;i++){const a=i/28*Math.PI*2+.1,w=i%2?.045:.022,L=i%2?430:520,q=x.createRadialGradient(0,0,150,0,0,L);q.addColorStop(0,H[i%H.length]+'b0');q.addColorStop(1,H[i%H.length]+'00');x.fillStyle=q;x.beginPath();x.moveTo(0,0);x.arc(0,0,L,a-w,a+w);x.fill();}for(const[r,w]of[[318,7],[340,2.5]]){x.strokeStyle=H[0]+'e0';x.lineWidth=w;x.beginPath();x.arc(0,-60,r,0,7);x.stroke();}let s=77;const R=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<46;i++){const a=R()*6.28,d=200+R()*300,z=3+R()*9,X=Math.cos(a)*d,Y=Math.sin(a)*d*1.15;x.fillStyle=H[i%H.length];x.beginPath();x.moveTo(X,Y-z*2);x.quadraticCurveTo(X,Y,X+z*2,Y);x.quadraticCurveTo(X,Y,X,Y+z*2);x.quadraticCurveTo(X,Y,X-z*2,Y);x.quadraticCurveTo(X,Y,X,Y-z*2);x.fill();}x.restore();};
 async function fig(x,l,q){const o=await load(l),P=async(p,W)=>{const i=await img(p.u);x.drawImage(i,...(W||p.b));};
- if(l.au>1)aura(x,l.au);if(l.w&&IT.wng[l.w])x.drawImage(await img(`w-${l.w}.webp`),0,0,800,1000);const bk=await back(l.h,l.hc||'',q);x.drawImage(bk.a,bk.sx,bk.sy,BW,BH,0,330,800,670);const C=(k)=>o.c[o.B+k]&&P(o.c[o.B+k]);await C('');await P(o.s.n);await C('f');
- const c=await cell(l.h,l.hc||'',l.ec||'',q);x.drawImage(c.a,c.sx,c.sy,CW,CH,...BX);
+ if(l.au>1)aura(x,l.au);if(l.w&&IT.wng[l.w])x.drawImage(await img(`w-${l.w}.webp`),0,0,800,1000);const bk=await back(l.h,'',q);x.drawImage(bk.a,bk.sx,bk.sy,BW,BH,0,330,800,670);const C=(k)=>o.c[o.B+k]&&P(o.c[o.B+k]);await C('');await P(o.s.n);await C('f');
+ const c=await cell(l.h,'','',q);x.drawImage(c.a,c.sx,c.sy,CW,CH,...BX);
  if(o.ha){const[a,b,w,h]=o.ha.b,z=BX[2]/CW;x.drawImage(await img(o.ha.u),(q%4)*w,(q>>2)*h,w,h,BX[0]+a*z,BX[1]+b*z,w*z,h*z);}
  if(o.s.h)await P(o.s.h);await C('h');if(o.ba)await P(o.ba);mark(x,q,l.h);}
 const bgs=async(x,l,b)=>{const i=await img(`bk-${IT.bg[l.b]?l.b:'none'}.webp`);x.save();const s=Math.max(b[2]/800,b[3]/1000);x.drawImage(i,b[0]+(b[2]-800*s)/2,b[1],800*s,1000*s);x.restore();};
@@ -33,7 +33,7 @@ const F0=new Map();
 // box: 切り出す範囲 [x,y,w,h]
 async function shot(l,q,box,W,H,bg=1){const c=cv(W,H),x=c.getContext('2d');x.imageSmoothingQuality='high';x.scale(W/box[2],H/box[3]);x.translate(-box[0],-box[1]);if(bg)await bgs(x,l,box);/* 先に別の紙に描き、途中の絵が見えないようにする */await fig(x,l,q);return c;}
 const sq=l=>TALL[IT.acc[l.a]?.d.f]?[80,-90,640,640]:[130,0,540,540];
-const SH=new Map(),lid=l=>[l.h,l.hc||'',l.ec||'',l.c||'',l.a||'',l.b||'',l.au||'',l.w||''].join('|');
+const SH=new Map(),lid=l=>[l.h,'','',l.c||'',l.a||'',l.b||'',l.au||'',l.w||''].join('|');
 // 12の表情をまとめた1枚。できるまでは null
 LK.sheet=(l,cb)=>{const k=lid(l),v=SH.get(k);if(typeof v=='string')return v;if(v){cb&&v.push(cb);return null;}const w=[];cb&&w.push(cb);SH.set(k,w);(async()=>{const c=cv(T*4,T*3),x=c.getContext('2d');for(let q=0;q<12;q++)x.drawImage(await shot(l,q,sq(l),T,T),(q%4)*T,(q>>2)*T);const b=await new Promise(r=>c.toBlob(r,'image/webp',.9)||0);const u=URL.createObjectURL(b);SH.set(k,u);if(SH.size>14)for(const d of SH.keys())if(d!=k&&typeof SH.get(d)=='string'){SH.delete(d);break;}w.forEach(f=>f(u));})().catch(e=>{SH.delete(k);console.warn(e);});return null;};
 const TL=new Map();
