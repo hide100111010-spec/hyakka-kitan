@@ -6,7 +6,7 @@ body{background:#1b0f36}
 #app.bon #bgw::after,#app.vset #bgw::after{background:#150a30b8}
 #app{padding-bottom:calc(var(--nv) + env(safe-area-inset-bottom,0px))}#app.rv{padding-bottom:calc(var(--nv) + 104px + env(safe-area-inset-bottom,0px))}
 #rb,#cf{bottom:calc(var(--nv) - 1px + env(safe-area-inset-bottom,0px))}#toast{bottom:calc(var(--nv) + 26px + env(safe-area-inset-bottom,0px))}
-.ic{display:inline-block;width:1.6em;height:1.6em;vertical-align:-.45em;flex:none;background:url(ic.webp) var(--x) var(--y)/800% 400% no-repeat;filter:drop-shadow(0 2px 2px #1a083060)}
+.ic{display:inline-block;width:1.6em;height:1.6em;vertical-align:-.45em;flex:none;background:url(ic4.webp) var(--x) var(--y)/800% 400% no-repeat;filter:drop-shadow(0 2px 2px #1a083060)}
 /* 上の帯 */
 header{background:linear-gradient(#3a1d6b,#1f0f42);border-bottom:2px solid var(--gold);box-shadow:0 2px 10px #0a031c80;gap:6px;min-height:54px;padding-bottom:5px;position:relative;z-index:5}
 #pl{flex:1 1 0;display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:8px;border:0;background:none;color:inherit;text-align:left;padding:0;height:44px}
