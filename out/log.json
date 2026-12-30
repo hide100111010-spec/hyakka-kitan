@@ -1,18 +1,18 @@
 {
- "job": "ichimaie",
- "at": "2026-12-30T11:17:08.169Z",
- "asked": 7,
+ "job": "zenshin",
+ "at": "2026-12-30T11:39:18.731Z",
+ "asked": 2,
  "log": [
   {
-   "id": "cg-mon",
-   "ok": 2603903,
+   "id": "fb-ouka-raijin",
+   "ok": 2310219,
    "usage": {
-    "total_tokens": 7299,
-    "total_input_tokens": 2592,
+    "total_tokens": 5078,
+    "total_input_tokens": 2566,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 352
+      "tokens": 326
      },
      {
       "modality": "image",
@@ -20,7 +20,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 3133,
+    "total_output_tokens": 2268,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -28,20 +28,20 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1574,
-    "initial_input_tokens": 2592
+    "total_thought_tokens": 244,
+    "initial_input_tokens": 2566
    }
   },
   {
-   "id": "cg-matsuri",
-   "ok": 2964852,
+   "id": "fb-kohaku-ren",
+   "ok": 1948513,
    "usage": {
-    "total_tokens": 6456,
-    "total_input_tokens": 2580,
+    "total_tokens": 6054,
+    "total_input_tokens": 2566,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 340
+      "tokens": 326
      },
      {
       "modality": "image",
@@ -49,7 +49,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2457,
+    "total_output_tokens": 2520,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -57,153 +57,8 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1419,
-    "initial_input_tokens": 2580
-   }
-  },
-  {
-   "id": "cg-tobira",
-   "ok": 2138482,
-   "usage": {
-    "total_tokens": 5145,
-    "total_input_tokens": 1478,
-    "input_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1120
-     },
-     {
-      "modality": "text",
-      "tokens": 358
-     }
-    ],
-    "total_cached_tokens": 0,
-    "total_output_tokens": 3043,
-    "output_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1680
-     }
-    ],
-    "total_tool_use_tokens": 0,
-    "total_thought_tokens": 624,
-    "initial_input_tokens": 1478
-   }
-  },
-  {
-   "id": "cg-tsugi",
-   "ok": 2808052,
-   "usage": {
-    "total_tokens": 4730,
-    "total_input_tokens": 1443,
-    "input_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1120
-     },
-     {
-      "modality": "text",
-      "tokens": 323
-     }
-    ],
-    "total_cached_tokens": 0,
-    "total_output_tokens": 2420,
-    "output_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1680
-     }
-    ],
-    "total_tool_use_tokens": 0,
-    "total_thought_tokens": 867,
-    "initial_input_tokens": 1443
-   }
-  },
-  {
-   "id": "cg-yoru",
-   "ok": 2446933,
-   "usage": {
-    "total_tokens": 7694,
-    "total_input_tokens": 2626,
-    "input_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 2240
-     },
-     {
-      "modality": "text",
-      "tokens": 386
-     }
-    ],
-    "total_cached_tokens": 0,
-    "total_output_tokens": 3267,
-    "output_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1680
-     }
-    ],
-    "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1801,
-    "initial_input_tokens": 2626
-   }
-  },
-  {
-   "id": "cg-saikai",
-   "ok": 2585693,
-   "usage": {
-    "total_tokens": 6931,
-    "total_input_tokens": 2583,
-    "input_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 2240
-     },
-     {
-      "modality": "text",
-      "tokens": 343
-     }
-    ],
-    "total_cached_tokens": 0,
-    "total_output_tokens": 2479,
-    "output_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1680
-     }
-    ],
-    "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1869,
-    "initial_input_tokens": 2583
-   }
-  },
-  {
-   "id": "cg-sakura",
-   "ok": 3262662,
-   "usage": {
-    "total_tokens": 8079,
-    "total_input_tokens": 3700,
-    "input_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 3360
-     },
-     {
-      "modality": "text",
-      "tokens": 340
-     }
-    ],
-    "total_cached_tokens": 0,
-    "total_output_tokens": 2361,
-    "output_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1680
-     }
-    ],
-    "total_tool_use_tokens": 0,
-    "total_thought_tokens": 2018,
-    "initial_input_tokens": 3700
+    "total_thought_tokens": 968,
+    "initial_input_tokens": 2566
    }
   }
  ]
