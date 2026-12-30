@@ -1,47 +1,18 @@
 {
  "job": "zenshin-me3",
- "at": "2026-12-30T22:12:01.806Z",
- "asked": 10,
+ "at": "2026-12-30T22:17:15.231Z",
+ "asked": 7,
  "log": [
   {
-   "id": "you-f-ms1",
-   "ok": 2387990,
+   "id": "you-f-s06",
+   "ok": 1893009,
    "usage": {
-    "total_tokens": 5812,
-    "total_input_tokens": 2863,
-    "input_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 2240
-     },
-     {
-      "modality": "text",
-      "tokens": 623
-     }
-    ],
-    "total_cached_tokens": 0,
-    "total_output_tokens": 2577,
-    "output_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1680
-     }
-    ],
-    "total_tool_use_tokens": 0,
-    "total_thought_tokens": 372,
-    "initial_input_tokens": 2863
-   }
-  },
-  {
-   "id": "you-f-ms2",
-   "ok": 2327669,
-   "usage": {
-    "total_tokens": 7099,
-    "total_input_tokens": 2860,
+    "total_tokens": 6055,
+    "total_input_tokens": 2668,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 620
+      "tokens": 428
      },
      {
       "modality": "image",
@@ -49,7 +20,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 3362,
+    "total_output_tokens": 2363,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -57,96 +28,38 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 877,
-    "initial_input_tokens": 2860
+    "total_thought_tokens": 1024,
+    "initial_input_tokens": 2668
    }
   },
   {
-   "id": "you-f-ms3",
-   "ok": 2474727,
+   "id": "you-f-bob7",
+   "ok": 2305796,
    "usage": {
-    "total_tokens": 6281,
-    "total_input_tokens": 2845,
+    "total_tokens": 10656,
+    "total_input_tokens": 6020,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 605
+      "tokens": 420
      },
      {
       "modality": "image",
-      "tokens": 2240
+      "tokens": 5600
      }
     ],
-    "total_cached_tokens": 0,
-    "total_output_tokens": 2463,
-    "output_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1680
-     }
-    ],
-    "total_tool_use_tokens": 0,
-    "total_thought_tokens": 973,
-    "initial_input_tokens": 2845
-   }
-  },
-  {
-   "id": "you-m-ms1",
-   "ok": 2314274,
-   "usage": {
-    "total_tokens": 6106,
-    "total_input_tokens": 2855,
-    "input_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 2240
-     },
-     {
-      "modality": "text",
-      "tokens": 615
-     }
-    ],
-    "total_cached_tokens": 0,
-    "total_output_tokens": 2646,
-    "output_tokens_by_modality": [
-     {
-      "modality": "image",
-      "tokens": 1680
-     }
-    ],
-    "total_tool_use_tokens": 0,
-    "total_thought_tokens": 605,
-    "initial_input_tokens": 2855
-   }
-  },
-  {
-   "id": "you-m-ms2",
-   "ok": 2201647,
-   "usage": {
-    "total_tokens": 7962,
-    "total_input_tokens": 2864,
-    "input_tokens_by_modality": [
-     {
-      "modality": "text",
-      "tokens": 624
-     },
-     {
-      "modality": "image",
-      "tokens": 2240
-     }
-    ],
-    "total_cached_tokens": 828,
+    "total_cached_tokens": 1797,
     "cached_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 180
+      "tokens": 125
      },
      {
       "modality": "image",
-      "tokens": 648
+      "tokens": 1672
      }
     ],
-    "total_output_tokens": 3715,
+    "total_output_tokens": 3397,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -154,28 +67,38 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1383,
-    "initial_input_tokens": 2864
+    "total_thought_tokens": 1239,
+    "initial_input_tokens": 6020
    }
   },
   {
-   "id": "you-m-ms3",
-   "ok": 2333746,
+   "id": "you-f-bob9",
+   "ok": 2370989,
    "usage": {
-    "total_tokens": 8280,
-    "total_input_tokens": 2850,
+    "total_tokens": 10575,
+    "total_input_tokens": 6020,
     "input_tokens_by_modality": [
      {
+      "modality": "image",
+      "tokens": 5600
+     },
+     {
       "modality": "text",
-      "tokens": 610
+      "tokens": 420
+     }
+    ],
+    "total_cached_tokens": 1807,
+    "cached_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 126
      },
      {
       "modality": "image",
-      "tokens": 2240
+      "tokens": 1681
      }
     ],
-    "total_cached_tokens": 0,
-    "total_output_tokens": 3205,
+    "total_output_tokens": 3791,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -183,28 +106,28 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 2225,
-    "initial_input_tokens": 2850
+    "total_thought_tokens": 764,
+    "initial_input_tokens": 6020
    }
   },
   {
-   "id": "bg-ms1",
-   "ok": 3188438,
+   "id": "fd-12-01",
+   "ok": 2463386,
    "usage": {
-    "total_tokens": 5306,
-    "total_input_tokens": 1417,
+    "total_tokens": 10803,
+    "total_input_tokens": 7230,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 297
+      "tokens": 510
      },
      {
       "modality": "image",
-      "tokens": 1120
+      "tokens": 6720
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2439,
+    "total_output_tokens": 2768,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -212,28 +135,28 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1450,
-    "initial_input_tokens": 1417
+    "total_thought_tokens": 805,
+    "initial_input_tokens": 7230
    }
   },
   {
-   "id": "bg-ms2",
-   "ok": 3666836,
+   "id": "fd-02-03",
+   "ok": 2326130,
    "usage": {
-    "total_tokens": 5086,
-    "total_input_tokens": 1406,
+    "total_tokens": 10557,
+    "total_input_tokens": 7230,
     "input_tokens_by_modality": [
      {
       "modality": "text",
-      "tokens": 286
+      "tokens": 510
      },
      {
       "modality": "image",
-      "tokens": 1120
+      "tokens": 6720
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2804,
+    "total_output_tokens": 2751,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -241,28 +164,28 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 876,
-    "initial_input_tokens": 1406
+    "total_thought_tokens": 576,
+    "initial_input_tokens": 7230
    }
   },
   {
-   "id": "bg-ms3",
-   "ok": 3014580,
+   "id": "fd-08-09",
+   "ok": 2361738,
    "usage": {
-    "total_tokens": 5053,
-    "total_input_tokens": 1396,
+    "total_tokens": 10148,
+    "total_input_tokens": 7230,
     "input_tokens_by_modality": [
      {
       "modality": "image",
-      "tokens": 1120
+      "tokens": 6720
      },
      {
       "modality": "text",
-      "tokens": 276
+      "tokens": 510
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2606,
+    "total_output_tokens": 2457,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -270,28 +193,28 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1051,
-    "initial_input_tokens": 1396
+    "total_thought_tokens": 461,
+    "initial_input_tokens": 7230
    }
   },
   {
-   "id": "komono3",
-   "ok": 2174565,
+   "id": "fd-10-11",
+   "ok": 2225723,
    "usage": {
-    "total_tokens": 5432,
-    "total_input_tokens": 1496,
+    "total_tokens": 10282,
+    "total_input_tokens": 7230,
     "input_tokens_by_modality": [
      {
-      "modality": "text",
-      "tokens": 376
+      "modality": "image",
+      "tokens": 6720
      },
      {
-      "modality": "image",
-      "tokens": 1120
+      "modality": "text",
+      "tokens": 510
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2493,
+    "total_output_tokens": 2448,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -299,8 +222,8 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 1443,
-    "initial_input_tokens": 1496
+    "total_thought_tokens": 604,
+    "initial_input_tokens": 7230
    }
   }
  ]
