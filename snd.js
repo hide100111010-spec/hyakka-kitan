@@ -50,6 +50,7 @@ const taiko=(c,t,v,o,r=1)=>{tone(c,t,128*r,.55,.55*v,o,'sine',62*r);tone(c,t,236
 // 琴: 曲と同じ弦の音。mは音の高さ（半音）
 const koto=(c,t,m,v,o)=>{const s=c.createBufferSource(),F=c.createBiquadFilter(),g=c.createGain();s.buffer=pluck(c,hz(m));F.type='lowpass';F.frequency.value=3600;g.gain.value=v;s.connect(F);F.connect(g);g.connect(o);s.start(t);};
 const moku=(c,t,f,v,o)=>{tone(c,t,f,.11,.30*v,o,'sine',f*.86);tone(c,t,f*1.52,.05,.10*v,o,'sine');noise(c,t,.008,1600,1,.10*v,o);};
+const pi=(c,t,f,v,o,d=.09)=>{tone(c,t,f,d,v,o,'sine',0,.004);tone(c,t,f*2,d*.7,v*.22,o,'sine',0,.004);noise(c,t,.005,2400,1,v*.12,o);};
 const fxp=(c,n,t,o)=>{
  if(n=='start'){taiko(c,t,.75,o);taiko(c,t+.34,1,o);[62,69,74].forEach((m,i)=>koto(c,t+.44+i*.10,m,.34,o));}
  else if(n=='win'){taiko(c,t,.8,o);[62,64,66,69,71,74,78].forEach((m,i)=>koto(c,t+.05+i*.085,m,.30+i*.02,o));[74,78,81].forEach(m=>koto(c,t+.86,m,.26,o));taiko(c,t+.86,.9,o);[74,81,86].forEach((m,i)=>tone(c,t+.88+i*.03,hz(m),1.3,.05,o,'sine',0,.03));}
@@ -58,6 +59,7 @@ const fxp=(c,n,t,o)=>{
  else if(n=='ote'){taiko(c,t,.50,o,2.3);taiko(c,t+.13,.68,o,2.5);}
  else if(n=='low'){moku(c,t,620,1,o);moku(c,t+.20,620,1,o);}
  else if(n=='low2'){for(let i=0;i<3;i++)moku(c,t+i*.15,760,1,o);}
+ /* 秒読み: 対局時計のような、丸く短い音 */else if(n=='by0'){pi(c,t,740,.30,o);pi(c,t+.16,740,.30,o);}else if(n=='by1')pi(c,t,880,.34,o);else if(n=='by3')pi(c,t,1245,.40,o,.15);else if(n=='byx'){for(let i=0;i<5;i++)pi(c,t+i*.5,i<2?880:1245,i<2?.34:.40,o,i<2?.09:.15);}
  else if(n=='ok')[784,1047].forEach((f,i)=>tone(c,t+i*.09,f,.35,.10,o,'sine',0,.006));else if(n=='ng')tone(c,t,233,.28,.10,o,'triangle',196,.01);
  else if(n=='don'){tone(c,t,120,.5,.6,o,'sine',55);noise(c,t,.06,300,.7,.25,o,'lowpass');}else if(n=='tap')tone(c,t,660,.06,.06,o);
  else if(/^r/.test(n)){const r=+n[1],N=[[523,659],[587,740,880],[523,659,784,1047],[523,659,784,988,1175,1568]][r];N.forEach((f,i)=>{tone(c,t+i*.085,f,.9,.11,o,'sine',0,.005);tone(c,t+i*.085,f*2.76,.35,.025,o);});if(r>1)for(let i=0;i<10;i++)tone(c,t+.35+i*.06,2000+Math.random()*2600,.3,.018,o);}};
@@ -93,7 +95,7 @@ const bar=(c,S,sec,bi,t)=>{const e=60/S.bpm/2,M_=parse(S.mel[sec%2]),b=M_[bi],B=
  return 8*e;};
 const tick=()=>{const c=C;if(!st||!c||c.state!='running')return;if(st.t<c.currentTime-.3)st.t=c.currentTime+.1;while(st.t<c.currentTime+1.4){const S=SONG[st.k];st.t+=bar(c,S,st.sec,st.bi,st.t);if(++st.bi==4){st.bi=0;st.sec++;if(st.sec%4==0){st.pass++;st.t+=60/S.bpm;}}}};
 // 曲は録音したファイル（m-*.json）を流す。読み込めないときだけ、その場の合成音で代わりに鳴らす
-const MF=["engawa", "asagiri", "seseragi", "tsukiyo", "matsuri", "yuki", "kessen", "hoshi", "harukaze", "tabidachi", "hanafubuki", "ame", "yozakura", "ryunoma"],ML=[88.4211, 104.0, 110.7692, 76.3636, 91.4286, 99.0476, 87.2727, 84.0, 102.8571, 117.551, 83.4783, 84.0, 90.0, 76.3636];let MB=null,SR_=[];
+const MF=["engawa", "asagiri", "seseragi", "tsukiyo", "matsuri", "yuki", "kessen", "hoshi", "harukaze", "tabidachi", "hanafubuki", "ame", "yozakura", "ryunoma", "hatsuharu", "hanaikada", "amanogawa", "momijimichi"],ML=[88.4211, 115.5556, 110.7692, 108.0, 91.4286, 107.5862, 87.2727, 84.0, 99.3103, 117.551, 80.0, 84.0, 90.0, 80.7692, 120.0, 76.3636, 96.0, 86.4];let MB=null,SR_=[];
 const mkill=(d=0)=>{for(const x of SR_)try{x.stop(C.currentTime+d);}catch(e){}SR_=[];};
 const msrc=(t,off=0)=>{const s=C.createBufferSource(),g=C.createGain();s.buffer=MB.b;g.gain.value=1.5;s.connect(g);g.connect(BG_);s.start(t,off);SR_.push(s);s.onended=()=>{SR_=SR_.filter(x=>x!=s);};};
 // 終わりの余韻に、次の周の頭を重ねてつなぐ
