@@ -1,218 +1,56 @@
 {
  "kind": "say",
- "name": "voice",
+ "name": "title",
  "model": "gemini-3.8-flash-lite-tts",
- "max": 45,
+ "max": 10,
  "items": [
   {
-   "id": "kohaku",
-   "voice": "Leda",
-   "style": "日本語のアニメの声優のような、短い掛け声。元気いっぱいの小柄な女の子。明るく弾む高い声。1つずつ区切って、間を空けて読む",
-   "text": "おねがいしますっ！\n<short pause>\nわっ！\n<short pause>\nやったあ！\n<short pause>\nまけました〜！"
-  },
-  {
-   "id": "ritsu",
-   "voice": "Achird",
-   "style": "日本語のアニメの声優のような、短い掛け声。まじめな17歳の青年。落ち着いた丁寧な声。1つずつ区切って、間を空けて読む",
-   "text": "お願いします。\n<short pause>\nえっ！\n<short pause>\nよし。\n<short pause>\n参りました。"
-  },
-  {
-   "id": "nene",
-   "voice": "Aoede",
-   "style": "日本語のアニメの声優のような、短い掛け声。今にも眠りそうな女の子。とろんとした小さな声。1つずつ区切って、間を空けて読む",
-   "text": "ふあぁ…よろしく。\n<short pause>\nんっ？\n<short pause>\nかってた？\n<short pause>\nまけちゃった…"
-  },
-  {
-   "id": "taiga2",
-   "voice": "Puck",
-   "style": "日本語のアニメの声優のような、短い掛け声。元気な16歳の少年。勢いのある声。1つずつ区切って、間を空けて読む",
-   "text": "よろしく！\n<short pause>\nうおっ！\n<short pause>\nよっしゃあ！\n<short pause>\nくっそー！"
-  },
-  {
-   "id": "mei",
-   "voice": "Erinome",
-   "style": "日本語のアニメの声優のような、短い掛け声。礼儀正しいメイドの女性。少しおっとり。1つずつ区切って、間を空けて読む",
-   "text": "失礼いたします。\n<short pause>\nあっ！\n<short pause>\nうれしいです。\n<short pause>\nお見事です。"
-  },
-  {
-   "id": "ren",
-   "voice": "Iapetus",
-   "style": "日本語のアニメの声優のような、短い掛け声。冷静で知的な青年。低めで淡々とした声。1つずつ区切って、間を空けて読む",
-   "text": "始めましょう。\n<short pause>\n…なに？\n<short pause>\n計算どおり。\n<short pause>\n…完敗です。"
-  },
-  {
-   "id": "hinata2",
-   "voice": "Fenrir",
-   "style": "日本語のアニメの声優のような、短い掛け声。祭り好きの陽気な青年。張りのある大きな声。1つずつ区切って、間を空けて読む",
-   "text": "祭りだ！\n<short pause>\nおおっ！\n<short pause>\n決まったぜ！\n<short pause>\nはっはっは、まいった！"
-  },
-  {
-   "id": "chitose",
-   "voice": "Autonoe",
-   "style": "日本語のアニメの声優のような、短い掛け声。気品のある令嬢。優雅な声。1つずつ区切って、間を空けて読む",
-   "text": "ごきげんよう。\n<short pause>\nまあ！\n<short pause>\n詰みですわ。\n<short pause>\nお見事。"
-  },
-  {
-   "id": "goro2",
-   "voice": "Algenib",
-   "style": "日本語のアニメの声優のような、短い掛け声。のんきな60代の茶屋のおやじ。しわがれた温かい声。1つずつ区切って、間を空けて読む",
-   "text": "はい、よろしく。\n<short pause>\nおやおや。\n<short pause>\nおっと、勝っちまった。\n<short pause>\nいやあ、負けた。"
-  },
-  {
-   "id": "mirai",
-   "voice": "Kore",
-   "style": "日本語のアニメの声優のような、短い掛け声。感情の少ないAIの女の子。平たく澄んだ声。1つずつ区切って、間を空けて読む",
-   "text": "対局、開始。\n<short pause>\n未登録です。\n<short pause>\n勝利、確認。\n<short pause>\n学習します。"
-  },
-  {
-   "id": "ibuki",
-   "voice": "Enceladus",
-   "style": "日本語のアニメの声優のような、短い掛け声。忍びの大人の男性。息まじりの、ささやくような甘い声。1つずつ区切って、間を空けて読む",
-   "text": "…いざ。\n<short pause>\n…っ！\n<short pause>\n逃がしませんよ。\n<short pause>\n…参りました。"
-  },
-  {
-   "id": "kurenai",
-   "voice": "Pulcherrima",
-   "style": "日本語のアニメの声優のような、短い掛け声。情熱的な大人の女性。芯のある艶やかな声。1つずつ区切って、間を空けて読む",
-   "text": "いざ、勝負！\n<short pause>\nっ、熱い！\n<short pause>\n燃えたわ！\n<short pause>\nふふ、最高ね。"
-  },
-  {
-   "id": "genbu",
-   "voice": "Zephyr",
-   "style": "日本語のアニメの声優のような、短い掛け声。人見知りの女の子が、無理に低く威厳のある声を作っている。1つずつ区切って、間を空けて読む",
-   "text": "い、いざ！\n<short pause>\nひゃっ！\n<short pause>\nう、うむ。勝った！\n<short pause>\nみ、見事じゃ…"
-  },
-  {
-   "id": "kitsune",
-   "voice": "Callirrhoe",
-   "style": "日本語のアニメの声優のような、短い掛け声。人をからかう狐の女性。含み笑いのまじる声。1つずつ区切って、間を空けて読む",
-   "text": "ふふ、よろしく。\n<short pause>\nあらっ！\n<short pause>\n引っかかった。\n<short pause>\nこーん…"
-  },
-  {
-   "id": "aoi2",
-   "voice": "Sulafat",
-   "style": "日本語のアニメの声優のような、短い掛け声。夜に現れる神秘的な大人の女性。低くゆったりした艶のある声。1つずつ区切って、間を空けて読む",
-   "text": "始めましょう。\n<short pause>\n…あら。\n<short pause>\nふふ、満ちました。\n<short pause>\nすてきでしたわ。"
-  },
-  {
-   "id": "ginga",
-   "voice": "Vindemiatrix",
-   "style": "日本語のアニメの声優のような、短い掛け声。星を読む静かな大人の女性。遠くを見るような穏やかな声。1つずつ区切って、間を空けて読む",
-   "text": "星が、見ています。\n<short pause>\n…まあ。\n<short pause>\n知っていました。\n<short pause>\n忘れません。"
-  },
-  {
-   "id": "raijin",
-   "voice": "Orus",
-   "style": "日本語のアニメの声優のような、短い掛け声。豪快で力強い大人の男性。腹から出る太い声。1つずつ区切って、間を空けて読む",
-   "text": "行くぞ！\n<short pause>\nぐっ！\n<short pause>\n轟け！\n<short pause>\n見事だ！"
-  },
-  {
-   "id": "tenshi",
-   "voice": "Leda",
-   "style": "日本語のアニメの声優のような、短い掛け声。清らかな天使の少女。透きとおった静かな声。1つずつ区切って、間を空けて読む",
-   "text": "祝福を。\n<short pause>\nまあ…！\n<short pause>\n光あれ。\n<short pause>\nおめでとう。"
-  },
-  {
-   "id": "koakuma",
-   "voice": "Laomedeia",
-   "style": "日本語のアニメの声優のような、短い掛け声。いたずら好きの小悪魔の女の子。甘えた弾む声。1つずつ区切って、間を空けて読む",
-   "text": "いたずら、開始〜！\n<short pause>\nうそでしょ！\n<short pause>\nかかった〜！\n<short pause>\nくやしい〜！"
-  },
-  {
-   "id": "usagi",
-   "voice": "Despina",
-   "style": "日本語のアニメの声優のような、短い掛け声。月のお姫さま。ふんわりした可憐な声。1つずつ区切って、間を空けて読む",
-   "text": "おねがいします。\n<short pause>\nひゃあっ！\n<short pause>\nぺったん、勝ちです！\n<short pause>\nしょんぼりです…"
-  },
-  {
-   "id": "ryu",
-   "voice": "Gacrux",
-   "style": "日本語のアニメの声優のような、短い掛け声。百年を生きる龍の女性。低く凛とした威厳のある声。1つずつ区切って、間を空けて読む",
-   "text": "参ろう。\n<short pause>\nほう…！\n<short pause>\n波は、静まった。\n<short pause>\n見事だ。"
-  },
-  {
-   "id": "ayane",
-   "voice": "Sulafat",
-   "style": "日本語のアニメの声優のような、短い掛け声。雲の上の妖艶な女王。ゆっくりと余裕のある艶やかな声。1つずつ区切って、間を空けて読む",
-   "text": "逃がしませんわよ。\n<short pause>\nあら…。\n<short pause>\nいい顔でしたわ。\n<short pause>\nまいりました…ふふ。"
-  },
-  {
-   "id": "tatsuomi",
-   "voice": "Algieba",
-   "style": "日本語のアニメの声優のような、短い掛け声。王座に就く大人の男性。低くなめらかで余裕のある声。1つずつ区切って、間を空けて読む",
-   "text": "来い。\n<short pause>\nほう…。\n<short pause>\n悪くなかった。\n<short pause>\n…見事だ。"
-  },
-  {
-   "id": "tokin",
-   "voice": "Umbriel",
-   "style": "日本語のアニメの声優のような、短い掛け声。ふてぶてしい大きな猫。人の言葉は話さず、猫の鳴きまねだけ。1つずつ区切って、間を空けて読む",
-   "text": "にゃあ。\n<short pause>\nにゃっ！？\n<short pause>\nごろごろごろ。\n<short pause>\nにゃー…。"
-  },
-  {
-   "id": "akari",
-   "voice": "Zephyr",
-   "style": "日本語のアニメの声優のような、短い掛け声。はつらつとした18歳の女の子。前向きで明るい声。1つずつ区切って、間を空けて読む",
-   "text": "お願いします！\n<short pause>\nわっ！\n<short pause>\n花丸です！\n<short pause>\n負けましたぁ！"
-  },
-  {
-   "id": "nagisa",
-   "voice": "Laomedeia",
-   "style": "日本語のアニメの声優のような、短い掛け声。ノリのいい明るい21歳の女性。くだけた声。1つずつ区切って、間を空けて読む",
-   "text": "よろしくー！\n<short pause>\nうわっ！\n<short pause>\n勝ったー！\n<short pause>\nやられたー！"
-  },
-  {
-   "id": "erika",
-   "voice": "Gacrux",
-   "style": "日本語のアニメの声優のような、短い掛け声。世話好きな大人の令嬢。上品で落ち着いた艶のある声。1つずつ区切って、間を空けて読む",
-   "text": "お願いしますわ。\n<short pause>\nまあ…！\n<short pause>\n勝ちましたわ。\n<short pause>\nお見事ですわ。"
-  },
-  {
-   "id": "homura",
-   "voice": "Fenrir",
-   "style": "日本語のアニメの声優のような、短い掛け声。熱血で頼もしい青年。まっすぐな力強い声。1つずつ区切って、間を空けて読む",
-   "text": "いくぞ！\n<short pause>\nうおっ！\n<short pause>\n勝ったぞー！\n<short pause>\nくーっ、悔しい！"
-  },
-  {
-   "id": "mao",
-   "voice": "Aoede",
-   "style": "日本語のアニメの声優のような、短い掛け声。猫のように気まぐれな女の子。気だるい声。1つずつ区切って、間を空けて読む",
-   "text": "よろしく。\n<short pause>\n…むっ。\n<short pause>\n勝った。\n<short pause>\nまけたぁ。"
-  },
-  {
-   "id": "shion",
-   "voice": "Schedar",
-   "style": "日本語のアニメの声優のような、短い掛け声。心を学ぶ不思議な人物。中性的で平静な声。1つずつ区切って、間を空けて読む",
-   "text": "開始します。\n<short pause>\n…異常値。\n<short pause>\nうれしい、です。\n<short pause>\nもう一局。"
-  },
-  {
-   "id": "komari",
+   "id": "title-ouka",
    "voice": "Achernar",
-   "style": "日本語のアニメの声優のような、短い掛け声。とても恥ずかしがりな女の子。小さく震える声。1つずつ区切って、間を空けて読む",
-   "text": "よ、よろしくですっ。\n<short pause>\nひゃっ…！\n<short pause>\nか、勝てた…！\n<short pause>\nうぅ…"
+   "style": "日本語のゲームのタイトルコール。題名「百花棋譚」を印象的に読み上げる。春のようにやさしい女性。慈しむ柔らかい声",
+   "text": "ひゃっか、きたん！"
   },
   {
-   "id": "a",
-   "voice": "Vindemiatrix",
-   "style": "日本語のアニメの声優のような、短い掛け声。おっとりした19歳の女性。ひなたのように温かい声。1つずつ区切って、間を空けて読む",
-   "text": "お願いしますね。\n<short pause>\nあらあら！\n<short pause>\nふふ、うれしい。\n<short pause>\nお見事です。"
+   "id": "title-tenshi",
+   "voice": "Leda",
+   "style": "日本語のゲームのタイトルコール。題名「百花棋譚」を印象的に読み上げる。清らかな天使の少女。透きとおった静かな声",
+   "text": "ひゃっか、きたん！"
   },
   {
-   "id": "s",
-   "voice": "Erinome",
-   "style": "日本語のアニメの声優のような、短い掛け声。クールでまじめな23歳の女性。抑えた涼しい声。1つずつ区切って、間を空けて読む",
-   "text": "お願いします。\n<short pause>\n…っ！\n<short pause>\n計算どおりです。\n<short pause>\n…悔しいです。"
+   "id": "title-koakuma",
+   "voice": "Laomedeia",
+   "style": "日本語のゲームのタイトルコール。題名「百花棋譚」を印象的に読み上げる。いたずら好きの小悪魔の女の子。甘えた弾む声",
+   "text": "ひゃっか、きたん！"
   },
   {
-   "id": "c",
-   "voice": "Rasalgethi",
-   "style": "日本語のアニメの声優のような、短い掛け声。物静かな28歳の男性。低く穏やかで美しい声。1つずつ区切って、間を空けて読む",
-   "text": "お願いいたします。\n<short pause>\n…おや。\n<short pause>\nよい一局でした。\n<short pause>\n参りました。"
+   "id": "title-raijin",
+   "voice": "Orus",
+   "style": "日本語のゲームのタイトルコール。題名「百花棋譚」を印象的に読み上げる。豪快で力強い大人の男性。腹から出る太い声",
+   "text": "ひゃっか、きたん！"
   },
   {
-   "id": "m",
-   "voice": "Sadaltager",
-   "style": "日本語のアニメの声優のような、短い掛け声。爽やかで自信のある20歳の青年。涼しげな声。1つずつ区切って、間を空けて読む",
-   "text": "よろしく。\n<short pause>\nおっと！\n<short pause>\n勝ち切ったな。\n<short pause>\nまいった。"
+   "id": "title-akari",
+   "voice": "Zephyr",
+   "style": "日本語のゲームのタイトルコール。題名「百花棋譚」を印象的に読み上げる。はつらつとした18歳の女の子。前向きで明るい声",
+   "text": "ひゃっか、きたん！"
+  },
+  {
+   "id": "title-kohaku",
+   "voice": "Leda",
+   "style": "日本語のゲームのタイトルコール。題名「百花棋譚」を印象的に読み上げる。元気いっぱいの小柄な女の子。明るく弾む高い声",
+   "text": "ひゃっか、きたん！"
+  },
+  {
+   "id": "title-aoi2",
+   "voice": "Sulafat",
+   "style": "日本語のゲームのタイトルコール。題名「百花棋譚」を印象的に読み上げる。夜に現れる神秘的な大人の女性。低くゆったりした艶のある声",
+   "text": "ひゃっか、きたん！"
+  },
+  {
+   "id": "title-tatsuomi",
+   "voice": "Algieba",
+   "style": "日本語のゲームのタイトルコール。題名「百花棋譚」を印象的に読み上げる。王座に就く大人の男性。低くなめらかで余裕のある声",
+   "text": "ひゃっか、きたん！"
   }
  ]
 }
