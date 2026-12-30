@@ -1,26 +1,26 @@
 {
  "job": "zenshin",
- "at": "2026-12-30T11:39:18.731Z",
- "asked": 2,
+ "at": "2026-12-30T11:46:28.689Z",
+ "asked": 12,
  "log": [
   {
-   "id": "fb-ouka-raijin",
-   "ok": 2310219,
+   "id": "fb-nene-goro2",
+   "ok": 2012437,
    "usage": {
-    "total_tokens": 5078,
+    "total_tokens": 5567,
     "total_input_tokens": 2566,
     "input_tokens_by_modality": [
      {
-      "modality": "text",
-      "tokens": 326
-     },
-     {
       "modality": "image",
       "tokens": 2240
+     },
+     {
+      "modality": "text",
+      "tokens": 326
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2268,
+    "total_output_tokens": 2527,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -28,15 +28,131 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 244,
+    "total_thought_tokens": 474,
     "initial_input_tokens": 2566
    }
   },
   {
-   "id": "fb-kohaku-ren",
-   "ok": 1948513,
+   "id": "fb-mei-ibuki",
+   "ok": 1915498,
    "usage": {
-    "total_tokens": 6054,
+    "total_tokens": 5510,
+    "total_input_tokens": 2566,
+    "input_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 2240
+     },
+     {
+      "modality": "text",
+      "tokens": 326
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2392,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 552,
+    "initial_input_tokens": 2566
+   }
+  },
+  {
+   "id": "fb-chitose-hinata2",
+   "ok": 1900663,
+   "usage": {
+    "total_tokens": 5867,
+    "total_input_tokens": 2566,
+    "input_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 2240
+     },
+     {
+      "modality": "text",
+      "tokens": 326
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2398,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 903,
+    "initial_input_tokens": 2566
+   }
+  },
+  {
+   "id": "fb-kurenai-ritsu",
+   "ok": 2059349,
+   "usage": {
+    "total_tokens": 5529,
+    "total_input_tokens": 2566,
+    "input_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 2240
+     },
+     {
+      "modality": "text",
+      "tokens": 326
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2432,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 531,
+    "initial_input_tokens": 2566
+   }
+  },
+  {
+   "id": "fb-kitsune-taiga2",
+   "ok": 2051089,
+   "usage": {
+    "total_tokens": 5593,
+    "total_input_tokens": 2566,
+    "input_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 2240
+     },
+     {
+      "modality": "text",
+      "tokens": 326
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2355,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 672,
+    "initial_input_tokens": 2566
+   }
+  },
+  {
+   "id": "fb-ginga-karasu",
+   "ok": 2178963,
+   "usage": {
+    "total_tokens": 5500,
     "total_input_tokens": 2566,
     "input_tokens_by_modality": [
      {
@@ -49,7 +165,7 @@
      }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 2520,
+    "total_output_tokens": 2719,
     "output_tokens_by_modality": [
      {
       "modality": "image",
@@ -57,7 +173,181 @@
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 968,
+    "total_thought_tokens": 215,
+    "initial_input_tokens": 2566
+   }
+  },
+  {
+   "id": "fb-koakuma-tenshi",
+   "ok": 1891287,
+   "usage": {
+    "total_tokens": 5823,
+    "total_input_tokens": 2566,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 326
+     },
+     {
+      "modality": "image",
+      "tokens": 2240
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2218,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 1039,
+    "initial_input_tokens": 2566
+   }
+  },
+  {
+   "id": "fb-ryu-tatsuomi",
+   "ok": 2501446,
+   "usage": {
+    "total_tokens": 5401,
+    "total_input_tokens": 2566,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 326
+     },
+     {
+      "modality": "image",
+      "tokens": 2240
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2155,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 680,
+    "initial_input_tokens": 2566
+   }
+  },
+  {
+   "id": "fb-ayane-homura",
+   "ok": 2313261,
+   "usage": {
+    "total_tokens": 7143,
+    "total_input_tokens": 2566,
+    "input_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 2240
+     },
+     {
+      "modality": "text",
+      "tokens": 326
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 3294,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 1283,
+    "initial_input_tokens": 2566
+   }
+  },
+  {
+   "id": "fb-usagi-aoi2",
+   "ok": 2182570,
+   "usage": {
+    "total_tokens": 6253,
+    "total_input_tokens": 2566,
+    "input_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 2240
+     },
+     {
+      "modality": "text",
+      "tokens": 326
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2681,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 1006,
+    "initial_input_tokens": 2566
+   }
+  },
+  {
+   "id": "fb-mirai-shion",
+   "ok": 2003313,
+   "usage": {
+    "total_tokens": 4972,
+    "total_input_tokens": 2566,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 326
+     },
+     {
+      "modality": "image",
+      "tokens": 2240
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2406,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 2566
+   }
+  },
+  {
+   "id": "fb-genbu-komari",
+   "ok": 2083070,
+   "usage": {
+    "total_tokens": 5411,
+    "total_input_tokens": 2566,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 326
+     },
+     {
+      "modality": "image",
+      "tokens": 2240
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2381,
+    "output_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 464,
     "initial_input_tokens": 2566
    }
   }
