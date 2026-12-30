@@ -1,12 +1,151 @@
 {
- "job": "icon",
- "at": "2026-12-30T10:39:10.586Z",
- "asked": 1,
+ "job": "kakusei-koe",
+ "asked": 6,
  "log": [
   {
-   "id": "appicon",
-   "status": 429,
-   "err": "{\"error\":{\"message\":\"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. Learn more at https://aistudio.google.com/docs/billing#project-spend-caps. \",\"code\":\"too_many_requests\"}}"
+   "id": "akari-k",
+   "skip": 1
+  },
+  {
+   "id": "aoi2-k",
+   "skip": 1
+  },
+  {
+   "id": "c-k",
+   "skip": 1
+  },
+  {
+   "id": "chitose-k",
+   "skip": 1
+  },
+  {
+   "id": "erika-k",
+   "skip": 1
+  },
+  {
+   "id": "genbu-k",
+   "skip": 1
+  },
+  {
+   "id": "ginga-k",
+   "skip": 1
+  },
+  {
+   "id": "goro2-k",
+   "skip": 1
+  },
+  {
+   "id": "hinata2-k",
+   "ok": 554480,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 318,
+    "total_input_tokens": 33,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 33
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 285,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 285
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 33
+   }
+  },
+  {
+   "id": "homura-k",
+   "ok": 431120,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 253,
+    "total_input_tokens": 32,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 32
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 221,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 221
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 32
+   }
+  },
+  {
+   "id": "ibuki-k",
+   "ok": 494960,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 293,
+    "total_input_tokens": 39,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 39
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 254,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 254
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 39
+   }
+  },
+  {
+   "id": "karasu-k",
+   "ok": 566000,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 327,
+    "total_input_tokens": 36,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 36
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 291,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 291
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 36
+   }
+  },
+  {
+   "id": "kitsune-k",
+   "note": "次のモデル gemini-3.1-flash-tts-preview"
+  },
+  {
+   "id": "kitsune-k",
+   "status": 400,
+   "err": "{\"error\":{\"message\":\"Speech metadata is not supported for this model.\",\"code\":\"invalid_request\"}}"
   }
  ]
 }
