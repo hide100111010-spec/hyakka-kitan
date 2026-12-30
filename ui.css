@@ -330,3 +330,6 @@ section>h3::before{background:linear-gradient(135deg,var(--bl1),#a9b8ff);box-sha
 nav button.g b,nav button.j b,nav .g b{background:radial-gradient(circle at 50% 28%,#fff,#e4eaff 60%,#b4c2fa)!important}
 #nx{background:light-dark(#ffffffd9,#151b3ae6)!important;border-top:1px solid var(--rim)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--ink)!important}#nx .nxt{color:var(--sub)!important}.ckr button[aria-pressed=true]{background:linear-gradient(var(--bl1),var(--bl2))!important;color:#fff!important;border-color:#fff8!important}
 .av2{display:grid!important;grid-template-columns:1fr 1fr;gap:12px}.av2 .ki{padding:8px}.av2 .t-cos{display:block;width:100%;border-radius:12px}
+
+.fc,.lk1{background-repeat:no-repeat;background-clip:padding-box}
+#app .fc,.gcard .fc,.kig .fc{background-repeat:no-repeat;background-clip:padding-box}
