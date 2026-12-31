@@ -1,45 +1,2423 @@
 {
- "job": "zenshin-me3",
- "at": "2026-12-30T22:21:42.276Z",
- "asked": 1,
+ "job": "koe-oute",
+ "asked": 98,
  "log": [
   {
-   "id": "you-f-bob10",
-   "ok": 2518841,
+   "id": "mb-f4-0",
+   "ok": 450800,
+   "mime": "audio/wav",
    "usage": {
-    "total_tokens": 11717,
-    "total_input_tokens": 6020,
+    "total_tokens": 270,
+    "total_input_tokens": 39,
     "input_tokens_by_modality": [
      {
-      "modality": "image",
-      "tokens": 5600
-     },
-     {
       "modality": "text",
-      "tokens": 420
+      "tokens": 39
      }
     ],
-    "total_cached_tokens": 1670,
-    "cached_tokens_by_modality": [
-     {
-      "modality": "text",
-      "tokens": 116
-     },
-     {
-      "modality": "image",
-      "tokens": 1554
-     }
-    ],
-    "total_output_tokens": 3620,
+    "total_cached_tokens": 0,
+    "total_output_tokens": 231,
     "output_tokens_by_modality": [
      {
-      "modality": "image",
-      "tokens": 1680
+      "modality": "audio",
+      "tokens": 231
      }
     ],
     "total_tool_use_tokens": 0,
-    "total_thought_tokens": 2077,
-    "initial_input_tokens": 6020
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 39
+   }
+  },
+  {
+   "id": "mb-f1-0",
+   "ok": 289520,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 178,
+    "total_input_tokens": 31,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 31
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 147,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 147
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 31
+   }
+  },
+  {
+   "id": "mb-f3-0",
+   "ok": 352880,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 211,
+    "total_input_tokens": 31,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 31
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 180,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 180
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 31
+   }
+  },
+  {
+   "id": "mh-f3-1",
+   "ok": 841040,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 502,
+    "total_input_tokens": 68,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 68
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 434,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 434
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 68
+   }
+  },
+  {
+   "id": "a-2",
+   "ok": 235760,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 136,
+    "total_input_tokens": 17,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 17
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 119,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 119
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 17
+   }
+  },
+  {
+   "id": "mirai-2",
+   "ok": 220400,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 132,
+    "total_input_tokens": 21,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 21
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 111,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 111
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 21
+   }
+  },
+  {
+   "id": "me-f2-0",
+   "ok": 107120,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 64,
+    "total_input_tokens": 12,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 12
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 52,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 52
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 12
+   }
+  },
+  {
+   "id": "kohaku-2",
+   "ok": 162320,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 99,
+    "total_input_tokens": 18,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 18
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 81,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 81
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 18
+   }
+  },
+  {
+   "id": "ritsu-2",
+   "ok": 190640,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 115,
+    "total_input_tokens": 19,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 19
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 96,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 96
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 19
+   }
+  },
+  {
+   "id": "taiga2-2",
+   "ok": 168560,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 100,
+    "total_input_tokens": 16,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 16
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 84,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 84
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 16
+   }
+  },
+  {
+   "id": "mei-2",
+   "ok": 219920,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 133,
+    "total_input_tokens": 22,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 22
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 111,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 111
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 22
+   }
+  },
+  {
+   "id": "ren-2",
+   "ok": 178160,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 107,
+    "total_input_tokens": 18,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 18
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 89,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 89
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 18
+   }
+  },
+  {
+   "id": "hinata2-2",
+   "ok": 204080,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 121,
+    "total_input_tokens": 18,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 18
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 103,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 103
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 18
+   }
+  },
+  {
+   "id": "chitose-2",
+   "ok": 250640,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 151,
+    "total_input_tokens": 24,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 24
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 127,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 127
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 24
+   }
+  },
+  {
+   "id": "goro2-2",
+   "ok": 368240,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 211,
+    "total_input_tokens": 23,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 23
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 188,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 188
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 23
+   }
+  },
+  {
+   "id": "ibuki-2",
+   "ok": 246320,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 147,
+    "total_input_tokens": 22,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 22
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 125,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 125
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 22
+   }
+  },
+  {
+   "id": "kurenai-2",
+   "ok": 235280,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 142,
+    "total_input_tokens": 23,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 23
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 119,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 119
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 23
+   }
+  },
+  {
+   "id": "genbu-2",
+   "ok": 282800,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 165,
+    "total_input_tokens": 21,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 21
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 144,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 144
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 21
+   }
+  },
+  {
+   "id": "kitsune-2",
+   "ok": 319280,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 185,
+    "total_input_tokens": 22,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 22
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 163,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 163
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 22
+   }
+  },
+  {
+   "id": "aoi2-2",
+   "ok": 276560,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 161,
+    "total_input_tokens": 21,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 21
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 140,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 140
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 21
+   }
+  },
+  {
+   "id": "ginga-2",
+   "ok": 241040,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 142,
+    "total_input_tokens": 20,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 20
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 122,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 122
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 20
+   }
+  },
+  {
+   "id": "ouka-2",
+   "ok": 178640,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 105,
+    "total_input_tokens": 16,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 16
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 89,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 89
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 16
+   }
+  },
+  {
+   "id": "raijin-2",
+   "ok": 246320,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 147,
+    "total_input_tokens": 22,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 22
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 125,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 125
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 22
+   }
+  },
+  {
+   "id": "tenshi-2",
+   "ok": 258320,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 149,
+    "total_input_tokens": 18,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 18
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 131,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 131
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 18
+   }
+  },
+  {
+   "id": "usagi-2",
+   "ok": 238640,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 144,
+    "total_input_tokens": 23,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 23
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 121,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 121
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 23
+   }
+  },
+  {
+   "id": "ryu-2",
+   "ok": 227600,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 135,
+    "total_input_tokens": 20,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 20
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 115,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 115
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 20
+   }
+  },
+  {
+   "id": "karasu-2",
+   "ok": 278000,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 163,
+    "total_input_tokens": 22,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 22
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 141,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 141
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 22
+   }
+  },
+  {
+   "id": "ayane-2",
+   "ok": 360080,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 210,
+    "total_input_tokens": 26,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 26
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 184,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 184
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 26
+   }
+  },
+  {
+   "id": "tatsuomi-2",
+   "ok": 214640,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 127,
+    "total_input_tokens": 19,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 19
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 108,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 108
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 19
+   }
+  },
+  {
+   "id": "akari-2",
+   "ok": 176720,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 107,
+    "total_input_tokens": 19,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 19
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 88,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 88
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 19
+   }
+  },
+  {
+   "id": "nagisa-2",
+   "ok": 180560,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 109,
+    "total_input_tokens": 19,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 19
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 90,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 90
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 19
+   }
+  },
+  {
+   "id": "erika-2",
+   "ok": 198800,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 119,
+    "total_input_tokens": 19,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 19
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 100,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 100
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 19
+   }
+  },
+  {
+   "id": "youta-2",
+   "ok": 233840,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 137,
+    "total_input_tokens": 19,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 19
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 118,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 118
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 19
+   }
+  },
+  {
+   "id": "homura-2",
+   "ok": 151280,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 93,
+    "total_input_tokens": 18,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 18
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 75,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 75
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 18
+   }
+  },
+  {
+   "id": "mao-2",
+   "ok": 327920,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 193,
+    "total_input_tokens": 26,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 26
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 167,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 167
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 26
+   }
+  },
+  {
+   "id": "shion-2",
+   "ok": 177680,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 106,
+    "total_input_tokens": 17,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 17
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 89,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 89
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 17
+   }
+  },
+  {
+   "id": "komari-2",
+   "ok": 416240,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 236,
+    "total_input_tokens": 23,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 23
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 213,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 213
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 23
+   }
+  },
+  {
+   "id": "s-2",
+   "ok": 196400,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 117,
+    "total_input_tokens": 18,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 18
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 99,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 99
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 18
+   }
+  },
+  {
+   "id": "c-2",
+   "ok": 169040,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 102,
+    "total_input_tokens": 18,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 18
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 84,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 84
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 18
+   }
+  },
+  {
+   "id": "m-2",
+   "ok": 178640,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 108,
+    "total_input_tokens": 19,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 19
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 89,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 89
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 19
+   }
+  },
+  {
+   "id": "me-m1-0",
+   "ok": 107600,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 64,
+    "total_input_tokens": 12,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 12
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 52,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 52
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 12
+   }
+  },
+  {
+   "id": "me-m2-0",
+   "ok": 147440,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 85,
+    "total_input_tokens": 12,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 12
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 73,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 73
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 12
+   }
+  },
+  {
+   "id": "me-m3-0",
+   "ok": 86960,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 54,
+    "total_input_tokens": 12,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 12
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 42,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 42
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 12
+   }
+  },
+  {
+   "id": "mb-f4-1",
+   "ok": 467600,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 283,
+    "total_input_tokens": 43,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 43
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 240,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 240
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 43
+   }
+  },
+  {
+   "id": "mh-f4-0",
+   "ok": 1103120,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 648,
+    "total_input_tokens": 77,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 77
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 571,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 571
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 77
+   }
+  },
+  {
+   "id": "mh-f4-1",
+   "ok": 1004720,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 590,
+    "total_input_tokens": 70,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 70
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 520,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 520
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 70
+   }
+  },
+  {
+   "id": "mh-f4-2",
+   "ok": 992720,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 594,
+    "total_input_tokens": 81,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 81
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 513,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 513
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 81
+   }
+  },
+  {
+   "id": "mh-f4-3",
+   "ok": 1083920,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 650,
+    "total_input_tokens": 89,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 89
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 561,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 561
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 89
+   }
+  },
+  {
+   "id": "mh-f4-4",
+   "ok": 943280,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 554,
+    "total_input_tokens": 66,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 66
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 488,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 488
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 66
+   }
+  },
+  {
+   "id": "mh-f4-5",
+   "ok": 591920,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 367,
+    "total_input_tokens": 62,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 62
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 305,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 305
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 62
+   }
+  },
+  {
+   "id": "mei-k",
+   "ok": 575120,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 333,
+    "total_input_tokens": 37,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 37
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 296,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 296
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 37
+   }
+  },
+  {
+   "id": "nagisa-k",
+   "ok": 364880,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 218,
+    "total_input_tokens": 32,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 32
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 186,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 186
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 32
+   }
+  },
+  {
+   "id": "nene-k",
+   "ok": 561680,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 320,
+    "total_input_tokens": 31,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 31
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 289,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 289
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 31
+   }
+  },
+  {
+   "id": "ouka-k",
+   "ok": 575600,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 330,
+    "total_input_tokens": 34,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 34
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 296,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 296
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 34
+   }
+  },
+  {
+   "id": "raijin-k",
+   "ok": 469040,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 281,
+    "total_input_tokens": 40,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 40
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 241,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 241
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 40
+   }
+  },
+  {
+   "id": "ren-k",
+   "ok": 574640,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 335,
+    "total_input_tokens": 39,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 39
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 296,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 296
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 39
+   }
+  },
+  {
+   "id": "ritsu-k",
+   "ok": 577040,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 335,
+    "total_input_tokens": 38,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 38
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 297,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 297
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 38
+   }
+  },
+  {
+   "id": "ryu-k",
+   "ok": 603920,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 348,
+    "total_input_tokens": 37,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 37
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 311,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 311
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 37
+   }
+  },
+  {
+   "id": "s-k",
+   "ok": 602480,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 348,
+    "total_input_tokens": 38,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 38
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 310,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 310
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 38
+   }
+  },
+  {
+   "id": "tatsuomi-k",
+   "ok": 516560,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 296,
+    "total_input_tokens": 31,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 31
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 265,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 265
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 31
+   }
+  },
+  {
+   "id": "tenshi-k",
+   "ok": 561680,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 324,
+    "total_input_tokens": 35,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 35
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 289,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 289
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 35
+   }
+  },
+  {
+   "id": "tokin-k",
+   "ok": 279440,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 162,
+    "total_input_tokens": 20,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 20
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 142,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 142
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 20
+   }
+  },
+  {
+   "id": "usagi-k",
+   "ok": 482960,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 283,
+    "total_input_tokens": 35,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 35
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 248,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 248
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 35
+   }
+  },
+  {
+   "id": "youta-k",
+   "ok": 469520,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 277,
+    "total_input_tokens": 36,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 36
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 241,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 241
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 36
+   }
+  },
+  {
+   "id": "a-k",
+   "ok": 590480,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 343,
+    "total_input_tokens": 39,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 39
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 304,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 304
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 39
+   }
+  },
+  {
+   "id": "mirai-k",
+   "ok": 506000,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 295,
+    "total_input_tokens": 35,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 35
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 260,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 260
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 35
+   }
+  },
+  {
+   "id": "kohaku-k",
+   "ok": 498800,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 297,
+    "total_input_tokens": 41,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 41
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 256,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 256
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 41
+   }
+  },
+  {
+   "id": "komari-k",
+   "ok": 609680,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 349,
+    "total_input_tokens": 35,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 35
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 314,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 314
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 35
+   }
+  },
+  {
+   "id": "ayane-k",
+   "ok": 494000,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 287,
+    "total_input_tokens": 33,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 33
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 254,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 254
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 33
+   }
+  },
+  {
+   "id": "mh-f2-0",
+   "ok": 666800,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 405,
+    "total_input_tokens": 61,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 61
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 344,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 344
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 61
+   }
+  },
+  {
+   "id": "mh-f2-1",
+   "ok": 798800,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 475,
+    "total_input_tokens": 63,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 63
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 412,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 412
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 63
+   }
+  },
+  {
+   "id": "mh-f2-2",
+   "ok": 865040,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 517,
+    "total_input_tokens": 70,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 70
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 447,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 447
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 70
+   }
+  },
+  {
+   "id": "mh-f2-3",
+   "ok": 1017680,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 613,
+    "total_input_tokens": 87,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 87
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 526,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 526
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 87
+   }
+  },
+  {
+   "id": "mh-f2-4",
+   "ok": 817520,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 489,
+    "total_input_tokens": 67,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 67
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 422,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 422
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 67
+   }
+  },
+  {
+   "id": "mh-f2-5",
+   "ok": 579920,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 354,
+    "total_input_tokens": 56,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 56
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 298,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 298
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 56
+   }
+  },
+  {
+   "id": "mh-m1-0",
+   "ok": 898640,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 534,
+    "total_input_tokens": 70,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 70
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 464,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 464
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 70
+   }
+  },
+  {
+   "id": "mh-m1-1",
+   "ok": 1041680,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 612,
+    "total_input_tokens": 73,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 73
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 539,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 539
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 73
+   }
+  },
+  {
+   "id": "mh-m1-2",
+   "ok": 842000,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 507,
+    "total_input_tokens": 72,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 72
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 435,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 435
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 72
+   }
+  },
+  {
+   "id": "mh-m1-3",
+   "ok": 919760,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 560,
+    "total_input_tokens": 85,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 85
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 475,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 475
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 85
+   }
+  },
+  {
+   "id": "mh-m1-4",
+   "ok": 869360,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 522,
+    "total_input_tokens": 73,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 73
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 449,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 449
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 73
+   }
+  },
+  {
+   "id": "mh-m1-5",
+   "ok": 646640,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 393,
+    "total_input_tokens": 60,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 60
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 333,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 333
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 60
+   }
+  },
+  {
+   "id": "mh-m2-0",
+   "ok": 812720,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 486,
+    "total_input_tokens": 66,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 66
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 420,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 420
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 66
+   }
+  },
+  {
+   "id": "mh-m2-1",
+   "ok": 1119920,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 648,
+    "total_input_tokens": 68,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 68
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 580,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 580
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 68
+   }
+  },
+  {
+   "id": "mh-m2-2",
+   "ok": 837680,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 505,
+    "total_input_tokens": 72,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 72
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 433,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 433
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 72
+   }
+  },
+  {
+   "id": "mh-m2-3",
+   "ok": 1027760,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 615,
+    "total_input_tokens": 83,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 83
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 532,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 532
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 83
+   }
+  },
+  {
+   "id": "mh-m2-4",
+   "ok": 972560,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 573,
+    "total_input_tokens": 70,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 70
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 503,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 503
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 70
+   }
+  },
+  {
+   "id": "mh-m2-5",
+   "ok": 833360,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 483,
+    "total_input_tokens": 53,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 53
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 430,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 430
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 53
+   }
+  },
+  {
+   "id": "mh-m3-0",
+   "ok": 652880,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 400,
+    "total_input_tokens": 64,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 64
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 336,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 336
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 64
+   }
+  },
+  {
+   "id": "mh-m3-1",
+   "ok": 890480,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 528,
+    "total_input_tokens": 68,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 68
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 460,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 460
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 68
+   }
+  },
+  {
+   "id": "mh-m3-2",
+   "ok": 696080,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 426,
+    "total_input_tokens": 67,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 67
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 359,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 359
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 67
+   }
+  },
+  {
+   "id": "mh-m3-3",
+   "ok": 865040,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 531,
+    "total_input_tokens": 84,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 84
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 447,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 447
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 84
+   }
+  },
+  {
+   "id": "mh-m3-4",
+   "ok": 714320,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 434,
+    "total_input_tokens": 66,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 66
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 368,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 368
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 66
+   }
+  },
+  {
+   "id": "mh-m3-5",
+   "ok": 665360,
+   "mime": "audio/wav",
+   "usage": {
+    "total_tokens": 396,
+    "total_input_tokens": 53,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 53
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 343,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 343
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 53
    }
   }
  ]
